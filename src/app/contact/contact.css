@@ -1,0 +1,18 @@
+/* The shared Homepage section owns the card, fields and responsive layout. */
+.companyPage .contactPage {
+  font-size: 16px;
+  line-height: normal;
+}
+.companyPage .contactPage .contactIntro h1 {
+  margin: 20px 0 0;
+  font-size: clamp(48px, 5.2vw, 78px);
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+  text-wrap: initial;
+}
+.companyPage .contactPage .contactIntro p {
+  margin: 28px 0 0;
+}
+.companyPage .contactPage .status {
+  margin: 0;
+}

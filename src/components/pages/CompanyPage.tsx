@@ -21,11 +21,11 @@ export function CompanyPage({
       </a>
       <div className="scrollProgress" id="scrollProgress" aria-hidden="true" />
       <div className="topSignal" aria-hidden="true" />
-      <SiteHeader contactHref="/#contact" />
+      <SiteHeader />
       <main id="main" tabIndex={-1} className="companyPage">
         {children}
       </main>
-      <SiteFooter contactHref="/#contact" />
+      <SiteFooter />
       <HomepageMotion key={route} />
       <DesktopScroll />
     </>

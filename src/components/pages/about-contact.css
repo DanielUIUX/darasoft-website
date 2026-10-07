@@ -1,0 +1,124 @@
+.aboutPosition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 12%;
+  border-top: 1px solid var(--line);
+}
+.aboutPosition > .sectionMarker {
+  grid-column: 1/-1;
+}
+.aboutWhite {
+  background: #fff;
+}
+.aboutWorkHeading {
+  max-width: 750px;
+  margin-bottom: 60px;
+}
+.aboutSteps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.aboutSteps li {
+  display: grid;
+  grid-template-columns: 50px 1fr 1.2fr;
+  gap: 30px;
+  border-top: 1px solid var(--line);
+  padding-block: 35px;
+  margin: 0;
+}
+.aboutSteps li > span {
+  font-size: 16px;
+  color: var(--blue);
+}
+.aboutSteps p {
+  margin-bottom: 0;
+}
+.aboutDisciplines {
+  background: var(--navy);
+  color: #fff;
+}
+.aboutDisciplines .sectionMarker {
+  color: #b8d1f2;
+}
+.aboutDisciplines > .shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+}
+.disciplineList > div {
+  padding-block: 28px;
+  border-top: 1px solid #567196;
+}
+.disciplineList p {
+  color: #d1ddef;
+  margin-bottom: 0;
+}
+.companyPage .disciplineList h3 {
+  font-size: 28px;
+}
+.teamProfiles {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.teamProfiles article {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+.aboutPrinciples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+}
+.aboutPrinciple + .aboutPrinciple {
+  margin-top: 48px;
+}
+.aboutCapabilities {
+  background: #eaf0f8;
+}
+.aboutCapabilities ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 8%;
+  margin: 45px 0 0;
+}
+.aboutCapabilities li {
+  margin: 0;
+  border-top: 1px solid #c3d2e5;
+}
+.aboutCapabilities a {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 23px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.aboutCapabilities a > span {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+@media (max-width: 860px) {
+  .aboutPosition,
+  .aboutDisciplines > .shell,
+  .aboutPrinciples {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .aboutSteps li {
+    grid-template-columns: 35px 1fr;
+    gap: 20px;
+  }
+  .aboutSteps li p {
+    grid-column: 2;
+  }
+}
+@media (max-width: 560px) {
+  .aboutCapabilities ul,
+  .teamProfiles {
+    grid-template-columns: 1fr;
+  }
+}

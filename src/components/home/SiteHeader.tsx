@@ -105,6 +105,7 @@ export function SiteHeader({
           <Link href="/solutions">Solutions</Link>
           <Link href="/work">Work</Link>
           <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
         <div className="headerActions">
           <div className="language">
