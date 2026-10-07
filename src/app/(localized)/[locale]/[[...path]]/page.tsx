@@ -1,0 +1,47 @@
+import { notFound } from "next/navigation";
+import { isLocale, locales, defaultLocale } from "@/lib/i18n";
+import { pageMetadata, publicPaths } from "@/lib/metadata";
+import { getProject } from "@/lib/projects";
+import { CaseStudy } from "@/components/work/CaseStudy";
+import HomePage from "@/components/screens/HomePage";
+import ServicesPage from "@/components/screens/ServicesPage";
+import SolutionsPage from "@/components/screens/SolutionsPage";
+import WorkPage from "@/components/screens/WorkPage";
+import AboutPage from "@/components/screens/AboutPage";
+import ContactPage from "@/components/screens/ContactPage";
+const pages = {
+  "/": HomePage,
+  "/services": ServicesPage,
+  "/solutions": SolutionsPage,
+  "/work": WorkPage,
+  "/about": AboutPage,
+  "/contact": ContactPage,
+};
+type Props = { params: Promise<{ locale: string; path?: string[] }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return locales
+    .filter((locale) => locale !== defaultLocale)
+    .flatMap((locale) =>
+      publicPaths.map((path) => ({
+        locale,
+        path: path === "/" ? [] : path.slice(1).split("/"),
+      })),
+    );
+}
+export async function generateMetadata({ params }: Props) {
+  const { locale, path = [] } = await params;
+  if (!isLocale(locale)) notFound();
+  return pageMetadata("/" + path.join("/"), locale);
+}
+export default async function Route({ params }: Props) {
+  const { locale, path = [] } = await params;
+  if (!isLocale(locale) || locale === defaultLocale) notFound();
+  const pathname = "/" + path.join("/");
+  const Page = pages[pathname as keyof typeof pages];
+  if (Page) return <Page locale={locale} />;
+  const project =
+    path.length === 2 && path[0] === "work" ? getProject(path[1]) : undefined;
+  if (!project) notFound();
+  return <CaseStudy project={project} locale={locale} />;
+}

@@ -1,37 +1,46 @@
-export function Partnership() {
+import { getTranslator } from "@/lib/translations";
+import { type Locale, localizedPath } from "@/lib/i18n";
+export function Partnership({
+  locale = "en",
+}: {
+  locale?: Locale;
+} = {}) {
+  const t = getTranslator(locale);
   return (
     <section className="partner">
       <div className="shell partnerCard scrollFade">
         <div className="partnerSignal">
           <div className="partnerLock">
-            <b>DaraSoft</b>
-            <span>×</span>
-            <strong>Check8ge</strong>
+            <b>{t("DaraSoft")}</b>
+            <span>{"\u00D7"}</span>
+            <strong>{t("Check8ge")}</strong>
           </div>
           <div className="flow">
             <i className="flowLine l1"></i>
             <i className="flowLine l2"></i>
             <i className="flowLine l3"></i>
-            <div className="flowNode n1">Input</div>
-            <div className="flowNode n2">Check</div>
-            <div className="flowNode n3">Proof</div>
-            <div className="flowNode n4">Improve</div>
+            <div className="flowNode n1">{t("Input")}</div>
+            <div className="flowNode n2">{t("Check")}</div>
+            <div className="flowNode n3">{t("Proof")}</div>
+            <div className="flowNode n4">{t("Improve")}</div>
           </div>
         </div>
         <div className="partnerCopy">
-          <p className="eyebrow">Strategic collaboration</p>
-          <h2>DaraSoft × Check8ge</h2>
+          <p className="eyebrow">{t("Strategic collaboration")}</p>
+          <h2>{t("DaraSoft \u00D7 Check8ge")}</h2>
           <p>
-            A long-term partnership focused on digital solutions and smart
-            compliance. Check8ge turns operational requirements into digital
-            checklists and workflows that teams can run, document and improve.
+            {t(
+              "A long-term partnership focused on digital solutions and smart compliance. Check8ge turns operational requirements into digital checklists and workflows that teams can run, document and improve.",
+            )}
           </p>
           <div className="partnerChips">
-            <span>Smart compliance</span>
-            <span>Digital workflows</span>
-            <span>Operational clarity</span>
+            <span>{t("Smart compliance")}</span>
+            <span>{t("Digital workflows")}</span>
+            <span>{t("Operational clarity")}</span>
           </div>
-          <a href="https://check8ge.com/">Discover Check8ge ↗</a>
+          <a href={localizedPath("https://check8ge.com/", locale)}>
+            {t("Discover Check8ge \u2197")}
+          </a>
         </div>
       </div>
     </section>

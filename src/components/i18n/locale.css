@@ -1,0 +1,19 @@
+.language a[aria-current="page"],
+.footerLanguages a[aria-current="page"] {
+  color: var(--blue);
+  font-weight: 700;
+}
+.mobileLang a[aria-current="page"] {
+  color: #b8d1f2;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.footerLanguages a[aria-current="page"] {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.footerLanguages {
+  display: inline-flex;
+  gap: 5px;
+}

@@ -1,89 +1,82 @@
-import type { Metadata } from "next";
+import { getTranslator } from "@/lib/translations";
+import { type Locale, localizedPath } from "@/lib/i18n";
 import Link from "next/link";
 import { CompanyPage } from "@/components/pages/CompanyPage";
 import { disciplines, teamMembers } from "@/lib/company";
 import "@/components/pages/about-contact.css";
-
-const description =
-  "Meet DaraSoft’s approach to software: product strategy, design, engineering, QA, automation and infrastructure working together.";
-export const metadata: Metadata = {
-  title: "About DaraSoft — Software, Design & Engineering",
-  description,
-  ...(process.env.NEXT_PUBLIC_SITE_URL
-    ? { alternates: { canonical: "/about" } }
-    : {}),
-  openGraph: {
-    title: "About DaraSoft — Software, Design & Engineering",
-    description,
-    type: "website",
-    siteName: "DaraSoft",
-    locale: "en_GB",
-  },
-};
-
-export default function AboutPage() {
+export default function AboutPage({
+  locale = "en",
+}: {
+  locale?: Locale;
+} = {}) {
+  const t = getTranslator(locale);
   return (
-    <CompanyPage route="about">
+    <CompanyPage route="about" locale={locale}>
       <div className="aboutPage">
         <section className="shell companyHero">
           <p className="eyebrow" data-reveal>
-            About / One connected product team
+            {t("About / One connected product team")}
           </p>
           <h1 data-reveal>
-            Software is a<br />
-            <em>team effort.</em>
+            {t("Software is a")}
+            <br />
+            <em>{t("team effort.")}</em>
           </h1>
           <div className="companyHeroBottom" data-reveal>
             <p>
-              DaraSoft brings product thinking, design and engineering together
-              to build software around the way a business works.
+              {t(
+                "DaraSoft brings product thinking, design and engineering together to build software around the way a business works.",
+              )}
             </p>
-            <Link className="companyAction" href="/contact">
-              Start a conversation <span aria-hidden="true">↗</span>
+            <Link
+              className="companyAction"
+              href={localizedPath("/contact", locale)}
+            >
+              {t("Start a conversation ")}
+              <span aria-hidden="true">{"\u2197"}</span>
             </Link>
           </div>
         </section>
         <section className="shell companySection aboutPosition">
           <p className="sectionMarker" data-reveal>
-            Who we are
+            {t("Who we are")}
           </p>
           <h2 data-reveal>
-            From the first question
+            {t("From the first question")}
             <br />
-            to the next release.
+            {t("to the next release.")}
           </h2>
           <div data-reveal>
             <p>
-              DaraSoft is a software and product engineering company based in
-              Romania, working across Europe and remotely. We build custom web
-              platforms, mobile applications, commerce experiences and tools
-              that connect everyday operations.
+              {t(
+                "DaraSoft is a software and product engineering company based in Romania, working across Europe and remotely. We build custom web platforms, mobile applications, commerce experiences and tools that connect everyday operations.",
+              )}
             </p>
             <p>
-              Our work covers the decisions around the software as well as its
-              implementation: what to build, how people will use it, how to test
-              it and how to keep it running.
+              {t(
+                "Our work covers the decisions around the software as well as its implementation: what to build, how people will use it, how to test it and how to keep it running.",
+              )}
             </p>
             <p>
-              Design and engineering work on the same problem. An interface
-              decision has implications for data, performance and maintenance; a
-              technical decision changes what people can do with the product.
+              {t(
+                "Design and engineering work on the same problem. An interface decision has implications for data, performance and maintenance; a technical decision changes what people can do with the product.",
+              )}
             </p>
           </div>
         </section>
         <section className="aboutWhite">
           <div className="shell companySection">
             <div className="aboutWorkHeading" data-reveal>
-              <p className="sectionMarker">How clients work with us</p>
+              <p className="sectionMarker">{t("How clients work with us")}</p>
               <h2>
-                Shared context.
+                {t("Shared context.")}
                 <br />
-                Clear next steps.
+                {t("Clear next steps.")}
               </h2>
               <p>
-                Start with the business problem, even if you do not have a
-                complete specification. We can shape a new product or contribute
-                to an existing one.
+                {t(
+                  "Start with the business problem, even if you do not have a complete specification. We can shape a new product or contribute to an existing one.",
+                )}
               </p>
             </div>
             <ol className="aboutSteps">
@@ -106,9 +99,12 @@ export default function AboutPage() {
                 ],
               ].map(([title, text], i) => (
                 <li key={title} data-reveal>
-                  <span>0{i + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <span>
+                    {"0"}
+                    {i + 1}
+                  </span>
+                  <h3>{t(title)}</h3>
+                  <p>{t(text)}</p>
                 </li>
               ))}
             </ol>
@@ -117,21 +113,25 @@ export default function AboutPage() {
         <section className="aboutDisciplines">
           <div className="shell companySection">
             <div data-reveal>
-              <p className="sectionMarker">The disciplines behind the work</p>
+              <p className="sectionMarker">
+                {t("The disciplines behind the work")}
+              </p>
               <h2>
-                Different expertise.
-                <br />A shared product.
+                {t("Different expertise.")}
+                <br />
+                {t("A shared product.")}
               </h2>
               <p>
-                These are the areas of practice that connect across a project,
-                from discovery through operation.
+                {t(
+                  "These are the areas of practice that connect across a project, from discovery through operation.",
+                )}
               </p>
             </div>
             <div className="disciplineList">
               {disciplines.map((item) => (
                 <div key={item.name} data-reveal>
-                  <h3>{item.name}</h3>
-                  <p>{item.text}</p>
+                  <h3>{t(item.name)}</h3>
+                  <p>{t(item.text)}</p>
                 </div>
               ))}
             </div>
@@ -140,15 +140,15 @@ export default function AboutPage() {
         {teamMembers.length > 0 && (
           <section className="shell companySection">
             <p className="sectionMarker" data-reveal>
-              The people
+              {t("The people")}
             </p>
-            <h2 data-reveal>Meet the team.</h2>
+            <h2 data-reveal>{t("Meet the team.")}</h2>
             <div className="teamProfiles">
               {teamMembers.map((member) => (
                 <article key={member.name} data-reveal>
-                  <h3>{member.name}</h3>
-                  <p className="eyebrow">{member.role}</p>
-                  <p>{member.bio}</p>
+                  <h3>{t(member.name)}</h3>
+                  <p className="eyebrow">{t(member.role)}</p>
+                  <p>{t(member.bio)}</p>
                 </article>
               ))}
             </div>
@@ -156,11 +156,11 @@ export default function AboutPage() {
         )}
         <section className="shell companySection aboutPrinciples">
           <div data-reveal>
-            <p className="sectionMarker">What guides the work</p>
+            <p className="sectionMarker">{t("What guides the work")}</p>
             <h2>
-              Useful decisions
+              {t("Useful decisions")}
               <br />
-              over easy promises.
+              {t("over easy promises.")}
             </h2>
           </div>
           <div>
@@ -179,8 +179,8 @@ export default function AboutPage() {
               ],
             ].map(([title, text]) => (
               <div className="aboutPrinciple" key={title} data-reveal>
-                <h3>{title}</h3>
-                <p>{text}</p>
+                <h3>{t(title)}</h3>
+                <p>{t(text)}</p>
               </div>
             ))}
           </div>
@@ -188,12 +188,12 @@ export default function AboutPage() {
         <section className="aboutCapabilities">
           <div className="shell companySection">
             <p className="sectionMarker" data-reveal>
-              What we bring
+              {t("What we bring")}
             </p>
             <h2 data-reveal>
-              Expertise across
+              {t("Expertise across")}
               <br />
-              the product lifecycle.
+              {t("the product lifecycle.")}
             </h2>
             <ul>
               {[
@@ -208,9 +208,9 @@ export default function AboutPage() {
                 ["Maintenance & Support", "support"],
               ].map(([label, id]) => (
                 <li key={id} data-reveal>
-                  <Link href={`/services#${id}`}>
-                    {label}
-                    <span aria-hidden="true">↗</span>
+                  <Link href={localizedPath(`/services#${id}`, locale)}>
+                    {t(label)}
+                    <span aria-hidden="true">{"\u2197"}</span>
                   </Link>
                 </li>
               ))}
@@ -218,19 +218,24 @@ export default function AboutPage() {
           </div>
         </section>
         <section className="shell companyClosing" data-reveal>
-          <p className="eyebrow">Let’s start with your context</p>
+          <p className="eyebrow">{t("Let\u2019s start with your context")}</p>
           <h2>
-            Where does your
+            {t("Where does your")}
             <br />
-            project stand today?
+            {t("project stand today?")}
           </h2>
           <div>
             <p>
-              A new idea, a difficult workflow or an existing product that needs
-              attention. Tell us what you want to change.
+              {t(
+                "A new idea, a difficult workflow or an existing product that needs attention. Tell us what you want to change.",
+              )}
             </p>
-            <Link className="companyAction" href="/contact">
-              Start a project <span aria-hidden="true">↗</span>
+            <Link
+              className="companyAction"
+              href={localizedPath("/contact", locale)}
+            >
+              {t("Start a project ")}
+              <span aria-hidden="true">{"\u2197"}</span>
             </Link>
           </div>
         </section>

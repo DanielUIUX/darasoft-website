@@ -1,4 +1,6 @@
 "use client";
+import { localizedPath } from "@/lib/i18n";
+import { useLocale, useTranslator } from "@/components/i18n/LocaleProvider";
 
 import {
   useId,
@@ -15,9 +17,10 @@ import {
   type EnquiryErrors,
 } from "@/lib/enquiry";
 import "./contact-form.css";
-
 const subscribe = () => () => {};
 export function ContactForm() {
+  const locale = useLocale();
+  const t = useTranslator();
   const id = useId();
   const hydrated = useSyncExternalStore(
     subscribe,
@@ -37,10 +40,9 @@ export function ContactForm() {
   const error = (name: keyof EnquiryErrors) =>
     errors[name] ? (
       <span className="contactFieldError" id={fieldId(`${name}-error`)}>
-        {errors[name]}
+        {t(errors[name])}
       </span>
     ) : null;
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
@@ -75,10 +77,10 @@ export function ContactForm() {
       sending.current = false;
     }
   }
-
   return (
     <div className="formShell" data-reveal="right">
       <form
+        noValidate
         onSubmit={submit}
         aria-busy={status === "submitting"}
         onChange={() => {
@@ -89,7 +91,9 @@ export function ContactForm() {
         }}
       >
         <div className="contactTrap" aria-hidden="true" inert>
-          <label htmlFor={fieldId("website")}>Leave this field empty</label>
+          <label htmlFor={fieldId("website")}>
+            {t("Leave this field empty")}
+          </label>
           <input
             id={fieldId("website")}
             name="website"
@@ -98,15 +102,15 @@ export function ContactForm() {
           />
         </div>
         <fieldset className="contactFields" disabled={status === "submitting"}>
-          <legend className="srOnly">Project enquiry</legend>
+          <legend className="srOnly">{t("Project enquiry")}</legend>
           <div className="formGrid">
             <div className="field">
-              <label htmlFor={fieldId("name")}>Name</label>
+              <label htmlFor={fieldId("name")}>{t("Name")}</label>
               <input
                 id={fieldId("name")}
                 name="name"
                 autoComplete="name"
-                placeholder="Your name"
+                placeholder={t("Your name")}
                 maxLength={120}
                 required
                 {...validation("name")}
@@ -114,13 +118,13 @@ export function ContactForm() {
               {error("name")}
             </div>
             <div className="field">
-              <label htmlFor={fieldId("email")}>Work email</label>
+              <label htmlFor={fieldId("email")}>{t("Work email")}</label>
               <input
                 id={fieldId("email")}
                 name="email"
                 type="email"
                 autoComplete="email"
-                placeholder="name@company.com"
+                placeholder={t("name@company.com")}
                 maxLength={254}
                 required
                 {...validation("email")}
@@ -128,19 +132,21 @@ export function ContactForm() {
               {error("email")}
             </div>
             <div className="field">
-              <label htmlFor={fieldId("company")}>Company</label>
+              <label htmlFor={fieldId("company")}>{t("Company")}</label>
               <input
                 id={fieldId("company")}
                 name="company"
                 autoComplete="organization"
-                placeholder="Company name"
+                placeholder={t("Company name")}
                 maxLength={200}
                 {...validation("company")}
               />
               {error("company")}
             </div>
             <div className="field">
-              <label htmlFor={fieldId("projectType")}>What do you need?</label>
+              <label htmlFor={fieldId("projectType")}>
+                {t("What do you need?")}
+              </label>
               <select
                 id={fieldId("projectType")}
                 name="projectType"
@@ -149,19 +155,21 @@ export function ContactForm() {
                 {...validation("projectType")}
               >
                 {projectTypes.map((option) => (
-                  <option key={option}>{option}</option>
+                  <option key={option} value={option}>
+                    {t(option)}
+                  </option>
                 ))}
               </select>
               {error("projectType")}
             </div>
             <div className="field full">
               <label htmlFor={fieldId("message")}>
-                Tell us about the problem
+                {t("Tell us about the problem")}
               </label>
               <textarea
                 id={fieldId("message")}
                 name="message"
-                placeholder="A few lines are enough to start."
+                placeholder={t("A few lines are enough to start.")}
                 minLength={10}
                 maxLength={3000}
                 required
@@ -177,8 +185,8 @@ export function ContactForm() {
             type="submit"
             disabled={!hydrated || status === "submitting"}
           >
-            {status === "submitting" ? "Sending..." : "Send project details"}{" "}
-            <span aria-hidden="true">↗</span>
+            {t(status === "submitting" ? "Sending..." : "Send project details")}{" "}
+            <span aria-hidden="true">{"\u2197"}</span>
           </button>
           <p
             className={`status${status === "error" ? " contactFieldError" : ""}`}
@@ -186,23 +194,30 @@ export function ContactForm() {
             aria-live="polite"
             aria-atomic="true"
           >
-            {status === "success" ? (
-              "Thanks — your project details were sent. We’ll get back to you soon."
-            ) : status === "error" ? (
-              contactError
-            ) : status === "submitting" ? (
-              "Sending your project details…"
-            ) : (
-              <>
-                Prefer email?{" "}
-                <a href={`mailto:${enquiryAddress}`}>{enquiryAddress}</a>
-              </>
+            {t(
+              status === "success" ? (
+                "Thanks — your project details were sent. We’ll get back to you soon."
+              ) : status === "error" ? (
+                contactError
+              ) : status === "submitting" ? (
+                "Sending your project details…"
+              ) : (
+                <>
+                  {t("Prefer email?")}{" "}
+                  <a href={localizedPath(`mailto:${enquiryAddress}`, locale)}>
+                    {t(enquiryAddress)}
+                  </a>
+                </>
+              ),
             )}
           </p>
           <noscript>
             <p className="bodyMd">
-              Please email your project details to{" "}
-              <a href={`mailto:${enquiryAddress}`}>{enquiryAddress}</a>.
+              {t("Please email your project details to")}{" "}
+              <a href={localizedPath(`mailto:${enquiryAddress}`, locale)}>
+                {t(enquiryAddress)}
+              </a>
+              {"."}
             </p>
           </noscript>
         </div>

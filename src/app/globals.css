@@ -2533,7 +2533,7 @@ body.menu-open {
   z-index: 130;
 }
 .menuLabel {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 750;
   color: var(--navy);
 }
@@ -2572,13 +2572,6 @@ body.menu-open {
   top: 8px;
   width: 24px;
   transform: rotate(-45deg);
-}
-.siteHeader.open .menuLabel {
-  font-size: 0;
-}
-.siteHeader.open .menuLabel::after {
-  content: "Close";
-  font-size: 16px;
 }
 .mobilePanel {
   display: block;

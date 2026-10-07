@@ -2,8 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
-  width: calc(100% - 88px);
-  max-width: 1800px;
+  width: var(--shell);
   padding-block: 30px 90px;
   border-top: 1px solid var(--line);
 }
@@ -13,7 +12,7 @@
   grid-template-rows: subgrid;
   grid-row: span 6;
   grid-column: auto;
-  row-gap: 18px;
+  row-gap: 8px;
   min-width: 0;
   width: auto;
   margin: 0;
@@ -30,22 +29,18 @@
   line-height: 1.1;
   margin: 0;
   grid-row: auto;
-  min-height: 2.2em;
 }
 .workGrid .projectType {
-  min-height: 3em;
   margin: 0;
   font-size: 16px;
   line-height: 1.5;
 }
 .workGrid .gridDescription {
-  min-height: 3.2em;
   margin: 0;
   font-size: 18px;
   line-height: 1.6;
 }
 .workGrid .gridTags {
-  min-height: 3.5em;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -62,12 +57,13 @@
 .workGrid .companyAction {
   justify-self: start;
   align-self: end;
-  margin: 0;
+  margin: 16px 0 0;
   font-size: 18px;
   font-weight: 700;
 }
 .workGrid .gridVisual {
   width: 100%;
+  margin-bottom: 24px;
   aspect-ratio: 4 / 3;
   overflow: hidden;
 }
@@ -193,13 +189,13 @@
 }
 @media (max-width: 767px) {
   .workGrid {
-    width: calc(100% - 28px);
+    width: var(--shell);
   }
 }
 @media (min-width: 768px) {
   .workGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: calc(100% - 48px);
+    width: var(--shell);
   }
   .workGrid .projectFeature:nth-child(2n + 1) {
     --grid-delay: 0ms;
@@ -211,7 +207,7 @@
 @media (min-width: 1100px) {
   .workGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: calc(100% - 88px);
+    width: var(--shell);
   }
   .workGrid .projectFeature:nth-child(3n + 1) {
     --grid-delay: 0ms;

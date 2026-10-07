@@ -1,15 +1,24 @@
+import { getTranslator } from "@/lib/translations";
+import { type Locale } from "@/lib/i18n";
 /** Lightweight interface composition, with no client data or invented metrics. */
-export function ProductVisual() {
+export function ProductVisual({
+  locale = "en",
+}: {
+  locale?: Locale;
+} = {}) {
+  const t = getTranslator(locale);
   return (
     <div
       className="productStage"
       id="productStage"
       role="group"
-      aria-label="Custom web platform, mobile application and AI automation"
+      aria-label={t(
+        "Custom web platform, mobile application and AI automation",
+      )}
       data-reveal=""
     >
       <div className="productBackdrop" aria-hidden="true" />
-      <p className="productOverline">From idea to product</p>
+      <p className="productOverline">{t("From idea to product")}</p>
       <div className="productBrowser productLayer">
         <div className="productChrome">
           <span className="windowDots" aria-hidden="true">
@@ -17,65 +26,65 @@ export function ProductVisual() {
             <i />
             <i />
           </span>
-          <span>Platform</span>
-          <span aria-hidden="true">↗</span>
+          <span>{t("Platform")}</span>
+          <span aria-hidden="true">{"\u2197"}</span>
         </div>
         <div className="platformBody">
-          <p className="productLabel">Custom web platform</p>
+          <p className="productLabel">{t("Custom web platform")}</p>
           <div className="platformHeading">
-            <strong>Workflow</strong>
+            <strong>{t("Workflow")}</strong>
             <span className="interfaceSymbol" aria-hidden="true">
-              ↗
+              {"\u2197"}
             </span>
           </div>
           <div className="platformTabs">
-            <span>Workspace</span>
-            <span>Activity</span>
+            <span>{t("Workspace")}</span>
+            <span>{t("Activity")}</span>
           </div>
           <div className="platformRow">
             <span>
               <i aria-hidden="true" />
-              Design
+              {t("Design")}
             </span>
-            <span>Interface</span>
+            <span>{t("Interface")}</span>
           </div>
           <div className="platformRow active">
             <span>
               <i aria-hidden="true" />
-              Build
+              {t("Build")}
             </span>
-            <span>Development</span>
+            <span>{t("Development")}</span>
           </div>
           <div className="platformRow">
             <span>
               <i aria-hidden="true" />
-              Deploy
+              {t("Deploy")}
             </span>
-            <span>Release</span>
+            <span>{t("Release")}</span>
           </div>
         </div>
       </div>
       <div className="productPhone productLayer">
         <div className="phoneSpeaker" aria-hidden="true" />
-        <p className="productLabel">Mobile application</p>
-        <strong className="phoneTitle">Workflow</strong>
+        <p className="productLabel">{t("Mobile application")}</p>
+        <strong className="phoneTitle">{t("Workflow")}</strong>
         <div className="phoneTask">
           <span className="phoneCheck" aria-hidden="true">
-            ✓
+            {"\u2713"}
           </span>
-          <span>Design</span>
+          <span>{t("Design")}</span>
         </div>
         <div className="phoneTask current">
           <span className="phoneCheck" aria-hidden="true">
-            ↗
+            {"\u2197"}
           </span>
-          <span>Build</span>
+          <span>{t("Build")}</span>
         </div>
         <div className="phoneTask">
           <span className="phoneCheck" aria-hidden="true">
-            ○
+            {"\u25CB"}
           </span>
-          <span>Deploy</span>
+          <span>{t("Deploy")}</span>
         </div>
         <div className="phoneNavigation" aria-hidden="true">
           <i />
@@ -86,14 +95,14 @@ export function ProductVisual() {
       <div className="productAutomation productLayer">
         <div className="automationHeading">
           <span className="automationIndicator" aria-hidden="true" />
-          <strong>AI / Automation</strong>
+          <strong>{t("AI / Automation")}</strong>
         </div>
         <div className="automationFlow">
-          <span>Input</span>
-          <i aria-hidden="true">→</i>
-          <span className="aiNode">AI</span>
-          <i aria-hidden="true">→</i>
-          <span>Action</span>
+          <span>{t("Input")}</span>
+          <i aria-hidden="true">{"\u2192"}</i>
+          <span className="aiNode">{t("AI")}</span>
+          <i aria-hidden="true">{"\u2192"}</i>
+          <span>{t("Action")}</span>
         </div>
         <div className="automationSignal" aria-hidden="true">
           <i />

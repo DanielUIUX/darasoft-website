@@ -1,122 +1,131 @@
+import { getTranslator } from "@/lib/translations";
+import { type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
-
 export function ProjectVisual({
   project,
   detail = false,
+  locale = "en",
 }: {
   project: Project;
   detail?: boolean;
+} & {
+  locale?: Locale;
 }) {
+  const t = getTranslator(locale);
   return (
     <figure
       className={`portfolioVisual visual-${project.visual}${detail ? " visual-detail" : ""}`}
     >
       <div className="portfolioCanvas" aria-hidden="true">
-        {project.visual === "transport" ? (
-          <div className="fleetInterface">
-            <div className="fleetChrome">
-              <strong>DaraSoft Transport</strong>
-              <span>Operations workspace</span>
-            </div>
-            <div className="fleetBody">
-              <div className="fleetSidebar">
-                <span>Dashboard</span>
-                <strong>Fleet control</strong>
-                <span>Trips</span>
-                <span>Fleet</span>
-                <span>Drivers</span>
-                <span>Documents</span>
+        {t(
+          project.visual === "transport" ? (
+            <div className="fleetInterface">
+              <div className="fleetChrome">
+                <strong>{t("DaraSoft Transport")}</strong>
+                <span>{t("Operations workspace")}</span>
               </div>
-              <div className="fleetMap">
-                <div className="mapHeading">
-                  <strong>Fleet control</strong>
-                  <span>Map / Operations</span>
+              <div className="fleetBody">
+                <div className="fleetSidebar">
+                  <span>{t("Dashboard")}</span>
+                  <strong>{t("Fleet control")}</strong>
+                  <span>{t("Trips")}</span>
+                  <span>{t("Fleet")}</span>
+                  <span>{t("Drivers")}</span>
+                  <span>{t("Documents")}</span>
                 </div>
-                <div className="mapRoute" />
-                <div className="mapPoint pointOne" />
-                <div className="mapPoint pointTwo" />
-                <div className="mapPoint pointThree" />
-                <span className="mapLabel">Trips ↗</span>
-                <div className="mapLegend">
-                  <span>Planning</span>
-                  <span>Operations</span>
+                <div className="fleetMap">
+                  <div className="mapHeading">
+                    <strong>{t("Fleet control")}</strong>
+                    <span>{t("Map / Operations")}</span>
+                  </div>
+                  <div className="mapRoute" />
+                  <div className="mapPoint pointOne" />
+                  <div className="mapPoint pointTwo" />
+                  <div className="mapPoint pointThree" />
+                  <span className="mapLabel">{t("Trips \u2197")}</span>
+                  <div className="mapLegend">
+                    <span>{t("Planning")}</span>
+                    <span>{t("Operations")}</span>
+                  </div>
                 </div>
               </div>
+              <div className="fleetDock">
+                <span>{t("Maintenance")}</span>
+                <span>{t("Compliance")}</span>
+                <span>{t("Costs & reports")}</span>
+              </div>
             </div>
-            <div className="fleetDock">
-              <span>Maintenance</span>
-              <span>Compliance</span>
-              <span>Costs &amp; reports</span>
-            </div>
-          </div>
-        ) : project.visual === "tiles" ? (
-          <div className="tileComposition">
-            <div className="tileSample">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="tileProduct">
-              <span>Pin Tiler</span>
-              <strong>
-                Product.
-                <br />
-                Pattern.
-                <br />
-                Perspective.
-              </strong>
-              <div className="tileSwatches">
+          ) : project.visual === "tiles" ? (
+            <div className="tileComposition">
+              <div className="tileSample">
+                <i />
+                <i />
+                <i />
                 <i />
                 <i />
                 <i />
               </div>
-              <span>Commerce / Product experience</span>
+              <div className="tileProduct">
+                <span>{t("Pin Tiler")}</span>
+                <strong>
+                  {t("Product.")}
+                  <br />
+                  {t("Pattern.")}
+                  <br />
+                  {t("Perspective.")}
+                </strong>
+                <div className="tileSwatches">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <span>{t("Commerce / Product experience")}</span>
+              </div>
             </div>
-          </div>
-        ) : project.visual === "botanical" ? (
-          <div className="botanicalComposition">
-            <span>Bulbi de Crini</span>
-            <div className="botanicalShape">
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <strong>
-              Room
-              <br />
-              to grow.
-            </strong>
-            <span>Digital commerce</span>
-          </div>
-        ) : (
-          <div className="mediaComposition">
-            <div className="mediaChrome">
-              <span>Eldad</span>
-              <span>Web / Media</span>
-            </div>
-            <div className="mediaFrame">
-              <span className="mediaSymbol">↗</span>
+          ) : project.visual === "botanical" ? (
+            <div className="botanicalComposition">
+              <span>{t("Bulbi de Crini")}</span>
+              <div className="botanicalShape">
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
               <strong>
-                A space
+                {t("Room")}
                 <br />
-                for media.
+                {t("to grow.")}
               </strong>
+              <span>{t("Digital commerce")}</span>
             </div>
-            <div className="mediaBaseline">
-              <span>Streaming experience</span>
-              <span>—</span>
+          ) : (
+            <div className="mediaComposition">
+              <div className="mediaChrome">
+                <span>{t("Eldad")}</span>
+                <span>{t("Web / Media")}</span>
+              </div>
+              <div className="mediaFrame">
+                <span className="mediaSymbol">{"\u2197"}</span>
+                <strong>
+                  {t("A space")}
+                  <br />
+                  {t("for media.")}
+                </strong>
+              </div>
+              <div className="mediaBaseline">
+                <span>{t("Streaming experience")}</span>
+                <span>{"\u2014"}</span>
+              </div>
             </div>
-          </div>
+          ),
         )}
       </div>
       <figcaption>
-        {project.visual === "transport"
-          ? "UI-inspired concept composition — not a live fleet or production screenshot."
-          : "Editorial composition — not a product screenshot."}
+        {t(
+          project.visual === "transport"
+            ? "UI-inspired concept composition — not a live fleet or production screenshot."
+            : "Editorial composition — not a product screenshot.",
+        )}
       </figcaption>
     </figure>
   );

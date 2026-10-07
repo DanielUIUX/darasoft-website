@@ -1,34 +1,44 @@
-export function Positioning() {
+import { getTranslator } from "@/lib/translations";
+import { type Locale } from "@/lib/i18n";
+export function Positioning({
+  locale = "en",
+}: {
+  locale?: Locale;
+} = {}) {
+  const t = getTranslator(locale);
   return (
     <section className="positioning">
       <div className="shell positioningGrid">
         <div className="positioningSide" data-reveal="left">
-          <p className="eyebrow">How we think</p>
+          <p className="eyebrow">{t("How we think")}</p>
           <p className="bodyMd">
-            The technology changes. The job stays simple: understand the
-            business, design the right system, build it well and keep improving
-            it.
+            {t(
+              "The technology changes. The job stays simple: understand the business, design the right system, build it well and keep improving it.",
+            )}
           </p>
         </div>
         <div className="positioningStatement scrollFade">
           <div className="positioningLine">
-            <span>01</span>
+            <span>{"01"}</span>
             <strong>
-              We start with the <em>workflow</em>, not the framework.
+              {t("We start with the ")}
+              <em>{t("workflow")}</em>
+              {t(", not the framework.")}
             </strong>
           </div>
           <div className="positioningLine">
-            <span>02</span>
+            <span>{"02"}</span>
             <strong>
-              Design and engineering work <em>together</em>, not in separate
-              silos.
+              {t("Design and engineering work ")}
+              <em>{t("together")}</em>
+              {t(", not in separate silos.")}
             </strong>
           </div>
           <div className="positioningLine">
-            <span>03</span>
+            <span>{"03"}</span>
             <strong>
-              The result should feel specific to your company —{" "}
-              <em>not like a template.</em>
+              {t("The result should feel specific to your company \u2014")}{" "}
+              <em>{t("not like a template.")}</em>
             </strong>
           </div>
         </div>

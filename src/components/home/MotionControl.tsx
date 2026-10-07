@@ -1,4 +1,5 @@
 "use client";
+import { useTranslator } from "@/components/i18n/LocaleProvider";
 
 import { useEffect, useSyncExternalStore } from "react";
 import {
@@ -6,8 +7,8 @@ import {
   isMotionStopped,
   subscribeMotion,
 } from "@/lib/motion";
-
 export function MotionControl() {
+  const t = useTranslator();
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem("darasoft-motion");
@@ -48,7 +49,9 @@ export function MotionControl() {
   }
   return (
     <button type="button" className="motionControl" onClick={toggleMotion}>
-      {reduced ? "Enable motion" : stopped ? "Resume motion" : "Pause motion"}
+      {t(
+        reduced ? "Enable motion" : stopped ? "Resume motion" : "Pause motion",
+      )}
     </button>
   );
 }

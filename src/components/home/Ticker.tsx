@@ -1,41 +1,19 @@
-import type { ReactNode } from "react";
-
-type TickerProps = {
-  trackClass: string;
-  setClass: string;
-  items: readonly ReactNode[];
-};
-
-/** Two identical groups form one seamless CSS-only loop. */
-export function Ticker({ trackClass, setClass, items }: TickerProps) {
+import { getTranslator } from "@/lib/translations";
+import { type Locale } from "@/lib/i18n";
+import { Ticker } from "./TickerTrack";
+export function CapabilityRibbon({
+  locale = "en",
+}: {
+  locale?: Locale;
+} = {}) {
+  const t = getTranslator(locale);
   return (
-    <div className={trackClass} data-ticker="">
-      {[false, true].map((duplicate) => (
-        <div
-          key={String(duplicate)}
-          className={setClass}
-          aria-hidden={duplicate || undefined}
-        >
-          {[0, 1].map((repeat) =>
-            items.map((item, index) => (
-              <span
-                key={repeat + "-" + index}
-                data-ticker-repeat={repeat || undefined}
-                aria-hidden={repeat === 1 || undefined}
-              >
-                {item}
-              </span>
-            )),
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function CapabilityRibbon() {
-  return (
-    <div className="ribbon" role="region" tabIndex={0} aria-label="Services">
+    <div
+      className="ribbon"
+      role="region"
+      tabIndex={0}
+      aria-label={t("Services")}
+    >
       <Ticker
         trackClass="ribbonTrack"
         setClass="ribbonSet"
@@ -49,31 +27,42 @@ export function CapabilityRibbon() {
           "Integrations & Automation",
           "Technology Consulting",
           "Maintenance & Support",
-        ]}
+        ].map(t)}
       />
     </div>
   );
 }
-
-export function DeliveryRail() {
+export function DeliveryRail({
+  locale = "en",
+}: {
+  locale?: Locale;
+} = {}) {
+  const t = getTranslator(locale);
   return (
-    <section className="motionRail" aria-label="DaraSoft delivery rhythm">
+    <section className="motionRail" aria-label={t("DaraSoft delivery rhythm")}>
       <div
         className="motionRailRow primary"
         role="group"
-        aria-label="Delivery steps"
+        aria-label={t("Delivery steps")}
         tabIndex={0}
       >
         <Ticker
           trackClass="motionRailTrack"
           setClass="motionRailSet"
-          items={["Discover", "Design", "Build", "Test", "Launch", "Improve"]}
+          items={[
+            "Discover",
+            "Design",
+            "Build",
+            "Test",
+            "Launch",
+            "Improve",
+          ].map(t)}
         />
       </div>
       <div
         className="motionRailRow secondary"
         role="group"
-        aria-label="Delivery disciplines"
+        aria-label={t("Delivery disciplines")}
         tabIndex={0}
       >
         <Ticker
@@ -87,7 +76,7 @@ export function DeliveryRail() {
             "AI",
             "Cloud",
             "Automation",
-          ]}
+          ].map(t)}
         />
       </div>
     </section>

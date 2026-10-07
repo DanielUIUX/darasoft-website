@@ -1,14 +1,19 @@
 "use client";
-import { Ticker } from "./Ticker";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { localizedPath } from "@/lib/i18n";
+import { useLocale, useTranslator } from "@/components/i18n/LocaleProvider";
+
+import { Ticker } from "./TickerTrack";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
 export function SiteHeader({
   contactHref = "/contact",
 }: {
   contactHref?: string;
 }) {
+  const locale = useLocale();
+  const t = useTranslator();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -89,7 +94,11 @@ export function SiteHeader({
       id="siteHeader"
     >
       <div className="shell headerInner">
-        <Link className="logoLink" href="/" aria-label="DaraSoft home">
+        <Link
+          className="logoLink"
+          href={localizedPath("/", locale)}
+          aria-label={t("DaraSoft home")}
+        >
           <Image
             className="logo"
             src="/brand/darasoft-logo.png"
@@ -97,25 +106,23 @@ export function SiteHeader({
             sizes="(max-width: 560px) 150px, (max-width: 860px) 158px, 205px"
             width={470}
             height={114}
-            alt="DaraSoft"
+            alt={t("DaraSoft")}
           />
         </Link>
-        <nav className="desktopNav" aria-label="Primary navigation">
-          <Link href="/services">Services</Link>
-          <Link href="/solutions">Solutions</Link>
-          <Link href="/work">Work</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+        <nav className="desktopNav" aria-label={t("Primary navigation")}>
+          <Link href={localizedPath("/services", locale)}>{t("Services")}</Link>
+          <Link href={localizedPath("/solutions", locale)}>
+            {t("Solutions")}
+          </Link>
+          <Link href={localizedPath("/work", locale)}>{t("Work")}</Link>
+          <Link href={localizedPath("/about", locale)}>{t("About")}</Link>
+          <Link href={localizedPath("/contact", locale)}>{t("Contact")}</Link>
         </nav>
         <div className="headerActions">
-          <div className="language">
-            <Link href="/" aria-current="page">
-              EN
-            </Link>{" "}
-            <span>/</span> <Link href="/ro">RO</Link>
-          </div>
-          <Link className="cta" href={contactHref}>
-            Start a project <span>↗</span>
+          <LanguageSwitcher />
+          <Link className="cta" href={localizedPath(contactHref, locale)}>
+            {t("Start a project ")}
+            <span>{"\u2197"}</span>
           </Link>
         </div>
         <button
@@ -124,11 +131,11 @@ export function SiteHeader({
           type="button"
           className="menuButton"
           id="menuButton"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={t(open ? "Close menu" : "Open menu")}
           aria-expanded={open}
           aria-controls="mobilePanel"
         >
-          <span className="menuLabel">Menu</span>
+          <span className="menuLabel">{t(open ? "Close" : "Menu")}</span>
           <span className="menuGlyph" aria-hidden="true">
             <i></i>
             <i></i>
@@ -144,62 +151,65 @@ export function SiteHeader({
         className="mobilePanel"
         id="mobilePanel"
         data-lenis-prevent=""
-        aria-label="Mobile navigation"
+        aria-label={t("Mobile navigation")}
         aria-hidden={!open}
       >
         <div className="mobilePanelGrid shell">
           <div className="mobilePrimary">
-            <Link href="/">
-              <span>01</span>
-              <strong>Home</strong>
-              <b>↗</b>
+            <Link href={localizedPath("/", locale)}>
+              <span>{"01"}</span>
+              <strong>{t("Home")}</strong>
+              <b>{"\u2197"}</b>
             </Link>
-            <Link href="/services">
-              <span>02</span>
-              <strong>Services</strong>
-              <b>↗</b>
+            <Link href={localizedPath("/services", locale)}>
+              <span>{"02"}</span>
+              <strong>{t("Services")}</strong>
+              <b>{"\u2197"}</b>
             </Link>
-            <Link href="/solutions">
-              <span>03</span>
-              <strong>Solutions</strong>
-              <b>↗</b>
+            <Link href={localizedPath("/solutions", locale)}>
+              <span>{"03"}</span>
+              <strong>{t("Solutions")}</strong>
+              <b>{"\u2197"}</b>
             </Link>
-            <Link href="/work">
-              <span>04</span>
-              <strong>Work</strong>
-              <b>↗</b>
+            <Link href={localizedPath("/work", locale)}>
+              <span>{"04"}</span>
+              <strong>{t("Work")}</strong>
+              <b>{"\u2197"}</b>
             </Link>
-            <Link href="/about">
-              <span>05</span>
-              <strong>About</strong>
-              <b>↗</b>
+            <Link href={localizedPath("/about", locale)}>
+              <span>{"05"}</span>
+              <strong>{t("About")}</strong>
+              <b>{"\u2197"}</b>
             </Link>
-            <Link href={contactHref}>
-              <span>06</span>
-              <strong>Contact</strong>
-              <b>↗</b>
+            <Link href={localizedPath(contactHref, locale)}>
+              <span>{"06"}</span>
+              <strong>{t("Contact")}</strong>
+              <b>{"\u2197"}</b>
             </Link>
           </div>
           <div className="mobileSecondary">
             <div>
-              <p className="menuOverline">Capabilities</p>
+              <p className="menuOverline">{t("Capabilities")}</p>
               <p>
-                Custom software · Web platforms · Mobile apps · UI/UX · QA · AI
-                · Automation · Cloud
+                {t(
+                  "Custom software \u00B7 Web platforms \u00B7 Mobile apps \u00B7 UI/UX \u00B7 QA \u00B7 AI \u00B7 Automation \u00B7 Cloud",
+                )}
               </p>
             </div>
             <div>
-              <p className="menuOverline">Direct</p>
-              <a href="mailto:contact@dara-soft.com">contact@dara-soft.com ↗</a>
-              <p>Romania · Europe · Remote</p>
+              <p className="menuOverline">{t("Direct")}</p>
+              <a href={localizedPath("mailto:contact@dara-soft.com", locale)}>
+                {t("contact@dara-soft.com \u2197")}
+              </a>
+              <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
             </div>
-            <div className="mobileLang">
-              <Link href="/">EN</Link>
-              <span>/</span>
-              <Link href="/ro">RO</Link>
-            </div>
-            <Link className="mobileMenuCta" href={contactHref}>
-              Start a project <span>↗</span>
+            <LanguageSwitcher className="mobileLang" />
+            <Link
+              className="mobileMenuCta"
+              href={localizedPath(contactHref, locale)}
+            >
+              {t("Start a project ")}
+              <span>{"\u2197"}</span>
             </Link>
           </div>
         </div>
@@ -216,7 +226,7 @@ export function SiteHeader({
               "CLOUD",
               "AI",
               "AUTOMATION",
-            ]}
+            ].map(t)}
           />
         </div>
       </nav>

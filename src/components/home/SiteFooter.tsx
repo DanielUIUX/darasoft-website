@@ -1,13 +1,19 @@
+import { getTranslator } from "@/lib/translations";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { type Locale, localizedPath } from "@/lib/i18n";
 import { MotionControl } from "./MotionControl";
-import { Ticker } from "./Ticker";
+import { Ticker } from "./TickerTrack";
 import Link from "next/link";
 import Image from "next/image";
-
 export function SiteFooter({
   contactHref = "/contact",
+  locale = "en",
 }: {
   contactHref?: string;
+} & {
+  locale?: Locale;
 }) {
+  const t = getTranslator(locale);
   return (
     <footer className="footer">
       <div className="shell footerTop">
@@ -19,55 +25,81 @@ export function SiteFooter({
               sizes="(max-width: 560px) 178px, (max-width: 860px) 190px, 205px"
               width={470}
               height={114}
-              alt="DaraSoft"
+              alt={t("DaraSoft")}
             />
           </div>
           <p className="footerDescriptor">
-            Software engineering · Product design · AI & automation
+            {t(
+              "Software engineering \u00B7 Product design \u00B7 AI & automation",
+            )}
           </p>
           <h2 className="footerLead">
-            One team from first idea to production.
+            {t("One team from first idea to production.")}
           </h2>
-          <Link className="cta ctaLight footerCta" href={contactHref}>
-            Start a project <span>↗</span>
+          <Link
+            className="cta ctaLight footerCta"
+            href={localizedPath(contactHref, locale)}
+          >
+            {t("Start a project ")}
+            <span>{"\u2197"}</span>
           </Link>
         </div>
         <div className="footerCols">
           <div className="footerCol">
-            <span>Explore</span>
-            <Link href="/services">Services</Link>
-            <Link href="/solutions">Solutions</Link>
-            <Link href="/work">Work</Link>
-            <Link href="/about">About</Link>
-            <Link href={contactHref}>Contact</Link>
+            <span>{t("Explore")}</span>
+            <Link href={localizedPath("/services", locale)}>
+              {t("Services")}
+            </Link>
+            <Link href={localizedPath("/solutions", locale)}>
+              {t("Solutions")}
+            </Link>
+            <Link href={localizedPath("/work", locale)}>{t("Work")}</Link>
+            <Link href={localizedPath("/about", locale)}>{t("About")}</Link>
+            <Link href={localizedPath(contactHref, locale)}>
+              {t("Contact")}
+            </Link>
           </div>
           <div className="footerCol">
-            <span>Capabilities</span>
-            <Link href="/services#web">Web Development</Link>
-            <Link href="/services#mobile">Mobile Apps</Link>
-            <Link href="/services#design">UI / UX</Link>
-            <Link href="/services#ai">AI & Automation</Link>
-            <Link href="/services#qa">QA & Cloud</Link>
+            <span>{t("Capabilities")}</span>
+            <Link href={localizedPath("/services#web", locale)}>
+              {t("Web Development")}
+            </Link>
+            <Link href={localizedPath("/services#mobile", locale)}>
+              {t("Mobile Apps")}
+            </Link>
+            <Link href={localizedPath("/services#design", locale)}>
+              {t("UI / UX")}
+            </Link>
+            <Link href={localizedPath("/services#ai", locale)}>
+              {t("AI & Automation")}
+            </Link>
+            <Link href={localizedPath("/services#qa", locale)}>
+              {t("QA & Cloud")}
+            </Link>
           </div>
           <div className="footerCol">
-            <span>Contact</span>
-            <a href="mailto:contact@dara-soft.com">contact@dara-soft.com</a>
-            <a href="https://check8ge.com/">Check8ge ↗</a>
-            <p>Romania · Europe · Remote</p>
+            <span>{t("Contact")}</span>
+            <a href={localizedPath("mailto:contact@dara-soft.com", locale)}>
+              {t("contact@dara-soft.com")}
+            </a>
+            <a href={localizedPath("https://check8ge.com/", locale)}>
+              {t("Check8ge \u2197")}
+            </a>
+            <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
           </div>
         </div>
       </div>
       <div
         className="footerSignal"
         role="region"
-        aria-label="DaraSoft capabilities"
+        aria-label={t("DaraSoft capabilities")}
         tabIndex={0}
       >
         <Ticker
           trackClass="footerSignalTrack"
           setClass="footerSignalSet"
           items={[
-            <strong key="brand">DARASOFT</strong>,
+            <strong key="brand">{t("DARASOFT")}</strong>,
             "SOFTWARE",
             "PRODUCT DESIGN",
             "ENGINEERING",
@@ -75,20 +107,21 @@ export function SiteFooter({
             "CLOUD",
             "AI",
             "AUTOMATION",
-          ]}
+          ].map(t)}
         />
       </div>
       <div className="shell footerBottom">
         <div className="footerStatus">
           <i></i>
-          <span>Software, design and technology — built together.</span>
+          <span>
+            {t("Software, design and technology \u2014 built together.")}
+          </span>
         </div>
         <div className="footerLinks">
-          <a href="#top">↑ Top</a>
-          <Link href="/">EN</Link>
-          <Link href="/ro">RO</Link>
-          <span>DaraSoft SRL · Romania</span>
-          <span>© 2026 DaraSoft</span>
+          <a href={localizedPath("#top", locale)}>{t("\u2191 Top")}</a>
+          <LanguageSwitcher className="footerLanguages" />
+          <span>{t("DaraSoft SRL \u00B7 Romania")}</span>
+          <span>{t("\u00A9 2026 DaraSoft")}</span>
           <MotionControl />
         </div>
       </div>
