@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type Lenis from "lenis";
+import { isMotionStopped } from "@/lib/motion";
 
 export function DesktopScroll() {
   useEffect(() => {
@@ -15,12 +16,13 @@ export function DesktopScroll() {
 
     async function configure() {
       const current = ++generation;
+      instance?.stop();
       instance?.destroy();
       instance = undefined;
       if (
         disposed ||
         !desktop.matches ||
-        reduced.matches ||
+        isMotionStopped() ||
         document.body.dataset.menuOpen === "true"
       )
         return;
@@ -31,6 +33,8 @@ export function DesktopScroll() {
         lerp: 0.18,
         smoothWheel: true,
         syncTouch: false,
+        // The shared gate above honors the OS unless the visitor explicitly opts in.
+        respectReducedMotion: false,
         orientation: "vertical",
         gestureOrientation: "vertical",
         anchors: { offset: -100 },
@@ -47,14 +51,17 @@ export function DesktopScroll() {
     desktop.addEventListener("change", onChange);
     reduced.addEventListener("change", onChange);
     document.addEventListener("darasoft:menu", onChange);
+    document.addEventListener("darasoft:motion", onChange);
     void configure();
     return () => {
       disposed = true;
       generation++;
+      instance?.stop();
       instance?.destroy();
       desktop.removeEventListener("change", onChange);
       reduced.removeEventListener("change", onChange);
       document.removeEventListener("darasoft:menu", onChange);
+      document.removeEventListener("darasoft:motion", onChange);
     };
   }, []);
   return null;

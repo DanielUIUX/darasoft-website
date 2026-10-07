@@ -319,6 +319,9 @@ html.lenis {
     animation: workflowSignal 6s linear infinite;
   }
 }
+html[data-motion-enabled="true"] .productStage.is-in .automationSignal i {
+  animation: workflowSignal 6s linear infinite;
+}
 @media (min-width: 861px) and (max-width: 1180px) {
   .productStage {
     height: 810px;
@@ -384,7 +387,7 @@ html.lenis {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .productLayer {
+  html:not([data-motion-enabled="true"]) .productLayer {
     transform: none;
   }
 }

@@ -1144,6 +1144,10 @@ img {
     animation: partnerScan 8s linear infinite;
   }
 }
+html[data-motion-enabled="true"] .partnerSignal::after {
+  will-change: transform;
+  animation: partnerScan 8s linear infinite;
+}
 @keyframes partnerScan {
   from {
     transform: translate3d(-12%, 0, 0);
@@ -2861,12 +2865,12 @@ body.menu-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion-enabled="true"]) {
     scroll-behavior: auto;
   }
-  *:not([data-ticker]),
-  *::before,
-  *::after {
+  html:not([data-motion-enabled="true"]) *:not([data-ticker]),
+  html:not([data-motion-enabled="true"]) *::before,
+  html:not([data-motion-enabled="true"]) *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -3118,24 +3122,26 @@ html[data-motion-paused="true"] *::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js .motionReveal,
-  .js .heroCopy > *,
-  .js .signalStage,
-  .js .siteHeader .logoLink,
-  .js .desktopNav a,
-  .js .headerActions,
-  .scrollFade {
+  html:not([data-motion-enabled="true"])
+    :is(
+      [data-reveal],
+      .motionReveal,
+      .heroCopy > *,
+      .signalStage,
+      .siteHeader .logoLink,
+      .desktopNav a,
+      .headerActions,
+      .scrollFade
+    ) {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
     clip-path: none !important;
   }
-  .caseVisual > div,
-  .signalHalo {
+  html:not([data-motion-enabled="true"]) :is(.caseVisual > div, .signalHalo) {
     transform: none !important;
   }
-  .processLine::before {
+  html:not([data-motion-enabled="true"]) .processLine::before {
     width: 100%;
   }
 }
