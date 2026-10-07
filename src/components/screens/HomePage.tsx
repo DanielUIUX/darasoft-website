@@ -26,7 +26,6 @@ export default function HomePage({
         {t("Skip to content")}
       </a>
       <div className="scrollProgress" id="scrollProgress" aria-hidden="true" />
-      <div className="topSignal" aria-hidden="true" />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero locale={locale} />

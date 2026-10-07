@@ -107,37 +107,6 @@ img {
   color: var(--muted);
 }
 
-/* top signal */
-.topSignal {
-  height: 14px;
-  background: var(--navy);
-  position: relative;
-  overflow: hidden;
-}
-.topSignal::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 -20%;
-  width: 38%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.18),
-    transparent
-  );
-  animation: topscan 8s ease-in-out infinite;
-}
-@keyframes topscan {
-  0%,
-  48% {
-    transform: translateX(0);
-  }
-  80%,
-  100% {
-    transform: translateX(330%);
-  }
-}
-
 /* NAV */
 .siteHeader {
   position: sticky;
@@ -1936,9 +1905,6 @@ html[data-motion-enabled="true"] .partnerSignal::after {
 @media (max-width: 860px) {
   :root {
     --shell: calc(100vw - 36px);
-  }
-  .topSignal {
-    height: 10px;
   }
   .headerInner {
     height: 78px;
