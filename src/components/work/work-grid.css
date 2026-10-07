@@ -1,0 +1,264 @@
+.workGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  width: calc(100% - 88px);
+  max-width: 1800px;
+  padding-block: 30px 90px;
+  border-top: 1px solid var(--line);
+}
+.workGrid .projectFeature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  grid-row: span 6;
+  grid-column: auto;
+  row-gap: 18px;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 0 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.workGrid .projectFeatureCopy {
+  display: contents;
+}
+.workGrid .projectFeature h2 {
+  font-size: clamp(28px, 2.2vw, 36px);
+  line-height: 1.1;
+  margin: 0;
+  grid-row: auto;
+  min-height: 2.2em;
+}
+.workGrid .projectType {
+  min-height: 3em;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.workGrid .gridDescription {
+  min-height: 3.2em;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.workGrid .gridTags {
+  min-height: 3.5em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.workGrid .gridTags li {
+  margin: 0;
+}
+.workGrid .companyAction {
+  justify-self: start;
+  align-self: end;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.workGrid .gridVisual {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.workGrid .portfolioVisual {
+  height: 100%;
+  position: relative;
+}
+.workGrid .portfolioVisual figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.workGrid .portfolioCanvas {
+  height: 100%;
+  min-height: 0;
+  padding: 16px;
+}
+.workGrid .portfolioCanvas > div {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.workGrid .fleetInterface {
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+}
+.workGrid .fleetChrome {
+  padding: 10px 12px;
+}
+.workGrid .fleetChrome strong {
+  font-size: 16px;
+}
+.workGrid .fleetChrome > span,
+.workGrid .fleetSidebar,
+.workGrid .fleetDock {
+  display: none;
+}
+.workGrid .fleetBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.workGrid .fleetMap {
+  width: 100%;
+  min-height: 0;
+}
+.workGrid .mapHeading {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+.workGrid .mapHeading > span,
+.workGrid .mapLabel {
+  display: none;
+}
+.workGrid .mapLegend {
+  bottom: 12px;
+  left: 12px;
+  gap: 16px;
+}
+.workGrid .tileComposition {
+  display: block;
+  padding: 10px;
+}
+.workGrid .tileSample {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  grid-template-columns: repeat(3, 1fr);
+  transform: rotate(-3deg);
+}
+.workGrid .tileProduct {
+  display: none;
+}
+.workGrid .botanicalComposition {
+  min-height: 0;
+}
+.workGrid .botanicalComposition strong {
+  font-size: clamp(32px, 3vw, 44px);
+}
+.workGrid .botanicalComposition > span:last-child {
+  display: none;
+}
+.workGrid .botanicalShape {
+  top: 25%;
+  right: 0;
+  width: 155px;
+  height: 155px;
+}
+.workGrid .mediaComposition {
+  display: flex;
+  flex-direction: column;
+}
+.workGrid .mediaChrome {
+  padding: 10px 12px;
+}
+.workGrid .mediaChrome > span:last-child,
+.workGrid .mediaBaseline {
+  display: none;
+}
+.workGrid .mediaFrame {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  gap: 15px;
+  border-bottom: 0;
+}
+.workGrid .mediaFrame strong {
+  font-size: 30px;
+}
+.workGrid .mediaSymbol {
+  font-size: 36px;
+}
+.motion-ready .workGrid .projectFeature {
+  transition-delay: var(--grid-delay, 0ms);
+}
+.motion-ready .workGrid .projectFeature:not(.is-in) {
+  transform: translate3d(0, 32px, 0);
+}
+@media (max-width: 767px) {
+  .workGrid {
+    width: calc(100% - 28px);
+  }
+}
+@media (min-width: 768px) {
+  .workGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 48px);
+  }
+  .workGrid .projectFeature:nth-child(2n + 1) {
+    --grid-delay: 0ms;
+  }
+  .workGrid .projectFeature:nth-child(2n) {
+    --grid-delay: 65ms;
+  }
+}
+@media (min-width: 1100px) {
+  .workGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: calc(100% - 88px);
+  }
+  .workGrid .projectFeature:nth-child(3n + 1) {
+    --grid-delay: 0ms;
+  }
+  .workGrid .projectFeature:nth-child(3n + 2) {
+    --grid-delay: 65ms;
+  }
+  .workGrid .projectFeature:nth-child(3n) {
+    --grid-delay: 130ms;
+  }
+}
+@media (min-width: 1440px) {
+  .workGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .workGrid .projectFeature:nth-child(4n + 1) {
+    --grid-delay: 0ms;
+  }
+  .workGrid .projectFeature:nth-child(4n + 2) {
+    --grid-delay: 65ms;
+  }
+  .workGrid .projectFeature:nth-child(4n + 3) {
+    --grid-delay: 130ms;
+  }
+  .workGrid .projectFeature:nth-child(4n) {
+    --grid-delay: 195ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .workGrid .portfolioCanvas > div {
+    transition: transform 0.7s var(--ease-fluid);
+  }
+  .workGrid .companyAction > span {
+    transition: transform 0.3s var(--ease-fluid);
+  }
+  .workGrid .projectFeature:is(:hover, :focus-within) {
+    border-bottom-color: var(--blue);
+  }
+  .workGrid .projectFeature:is(:hover, :focus-within) .portfolioCanvas > div {
+    transform: translate3d(0, -2px, 0) scale(1.03);
+  }
+  .workGrid .companyAction:hover > span {
+    transform: translate3d(3px, -3px, 0);
+  }
+}
+html[data-motion-paused="true"] .workGrid .portfolioCanvas > div,
+html[data-motion-paused="true"] .workGrid .companyAction > span {
+  transform: none;
+  transition: none;
+}

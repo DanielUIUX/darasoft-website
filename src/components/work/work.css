@@ -1,0 +1,664 @@
+.portfolioPage {
+  --work-line: #ccd8e7;
+}
+.portfolioSelection {
+  padding-bottom: 70px;
+}
+.projectFeature {
+  padding-block: 70px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 7%;
+  align-items: center;
+}
+.projectFeatureCopy {
+  padding-block: 20px;
+}
+.companyPage .projectFeature .projectType {
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 700;
+}
+.feature-transport {
+  grid-template-columns: 1fr;
+  gap: 35px;
+}
+.feature-transport .projectFeatureCopy {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 0 10%;
+}
+.feature-transport .sectionMarker {
+  grid-column: 1/-1;
+}
+.feature-transport h2 {
+  grid-row: span 3;
+}
+.feature-transport .companyAction {
+  justify-self: start;
+}
+.feature-tiles {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+.feature-tiles .projectFeatureCopy {
+  order: 2;
+}
+.feature-botanical {
+  width: 88%;
+  margin-left: auto;
+  grid-template-columns: 0.85fr 1.15fr;
+}
+.feature-media {
+  padding-top: 90px;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+.feature-media .projectFeatureCopy {
+  max-width: 720px;
+}
+.portfolioVisual {
+  margin: 0;
+  min-width: 0;
+}
+.portfolioVisual figcaption {
+  font-size: 16px;
+  color: var(--muted);
+  padding-top: 16px;
+  line-height: 1.5;
+}
+.portfolioCanvas {
+  background: #e8eef6;
+  padding: clamp(22px, 4vw, 70px);
+  min-height: 440px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.fleetInterface {
+  background: #fff;
+  border: 1px solid #bbcce2;
+  box-shadow: 0 24px 55px #04234f15;
+}
+.fleetChrome {
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--work-line);
+  color: var(--navy);
+  font-size: 16px;
+}
+.fleetChrome strong {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+.fleetBody {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+}
+.fleetSidebar {
+  padding: 25px 20px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.fleetSidebar strong {
+  color: var(--blue);
+  background: var(--soft);
+  padding: 8px;
+  margin-inline: -8px;
+}
+.fleetMap {
+  min-height: 330px;
+  position: relative;
+  overflow: hidden;
+  background-color: #eef3f8;
+  background-image:
+    linear-gradient(#d8e3ef 1px, transparent 1px),
+    linear-gradient(90deg, #d8e3ef 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+.mapHeading {
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  justify-content: space-between;
+  color: var(--navy);
+  font-size: 16px;
+}
+.mapRoute {
+  position: absolute;
+  left: 20%;
+  top: 36%;
+  width: 57%;
+  height: 33%;
+  border-left: 3px solid var(--blue);
+  border-bottom: 3px solid var(--blue);
+  transform: skewY(-14deg);
+  border-radius: 0 0 0 22px;
+}
+.mapPoint {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--blue);
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #004aad60;
+  border-radius: 50%;
+}
+.pointOne {
+  left: 19%;
+  top: 30%;
+}
+.pointTwo {
+  left: 42%;
+  top: 64%;
+}
+.pointThree {
+  left: 76%;
+  top: 54%;
+}
+.mapLabel {
+  position: absolute;
+  left: 44%;
+  top: 34%;
+  padding: 8px 15px;
+  background: #fff;
+  border: 1px solid var(--work-line);
+  color: var(--navy);
+  font-size: 16px;
+}
+.mapLegend {
+  position: absolute;
+  bottom: 18px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  gap: 24px;
+  color: var(--navy);
+  font-size: 16px;
+}
+.fleetDock {
+  padding: 19px 25px;
+  border-top: 1px solid var(--work-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 35px;
+  color: var(--navy);
+  font-size: 16px;
+}
+.visual-tiles .portfolioCanvas {
+  background: #e7e4de;
+}
+.tileComposition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+.tileSample {
+  aspect-ratio: 0.72;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  transform: rotate(-6deg);
+}
+.tileSample i {
+  background: linear-gradient(135deg, #c4bbb0 50%, #f6f3ed 50%);
+}
+.tileSample i:nth-child(3n) {
+  background: linear-gradient(45deg, #54677f 50%, #d9d1c5 50%);
+}
+.tileProduct {
+  display: grid;
+  gap: 25px;
+  color: var(--navy);
+  font-size: 16px;
+}
+.tileProduct strong {
+  font-size: clamp(28px, 3vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.tileSwatches {
+  display: flex;
+  gap: 8px;
+}
+.tileSwatches i {
+  width: 23px;
+  height: 23px;
+  border: 1px solid #988d80;
+  background: #c4bbb0;
+}
+.tileSwatches i:nth-child(2) {
+  background: #54677f;
+}
+.tileSwatches i:nth-child(3) {
+  background: #f6f3ed;
+}
+.visual-botanical .portfolioCanvas {
+  background: #e9eee7;
+}
+.botanicalComposition {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  color: var(--navy);
+  font-size: 16px;
+}
+.botanicalComposition strong {
+  position: relative;
+  font-size: clamp(48px, 5vw, 78px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+.botanicalShape {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -10px;
+  top: 80px;
+  transform: rotate(25deg);
+}
+.botanicalShape i {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  border-radius: 100% 0;
+  background: #8da08b;
+}
+.botanicalShape i:nth-child(2) {
+  right: 0;
+  transform: rotate(90deg);
+  background: #bdcdb9;
+}
+.botanicalShape i:nth-child(3) {
+  bottom: 0;
+  transform: rotate(90deg);
+  background: #cfdacb;
+}
+.botanicalShape i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  background: #aaba9f;
+}
+.visual-media .portfolioCanvas {
+  background: var(--navy);
+  color: #fff;
+}
+.mediaComposition {
+  width: 100%;
+  border: 1px solid #718ba9;
+}
+.mediaChrome,
+.mediaBaseline {
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+.mediaFrame {
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 30px;
+  padding: 35px;
+  background: #0d3265;
+  border-block: 1px solid #718ba9;
+}
+.mediaFrame strong {
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.mediaSymbol {
+  font-size: 76px;
+  color: #b8d1f2;
+}
+.caseBack {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 35px;
+}
+.caseHero > .eyebrow {
+  margin-bottom: 30px;
+}
+.caseHeroSummary {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 12%;
+  font-size: 22px;
+}
+.caseHeroSummary > p:first-child {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.visual-detail .portfolioCanvas {
+  min-height: 570px;
+}
+.visual-detail .fleetMap {
+  min-height: 390px;
+}
+.visual-detail .tileComposition {
+  max-width: 850px;
+  width: 100%;
+  margin-inline: auto;
+}
+.visual-detail .tileSample {
+  max-height: 430px;
+}
+.visual-detail .botanicalComposition {
+  max-width: 850px;
+  width: 100%;
+  margin-inline: auto;
+}
+.caseOverview {
+  display: grid;
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 12%;
+  align-items: start;
+}
+.caseFacts {
+  position: sticky;
+  top: 130px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.caseFacts dl {
+  margin: 0;
+}
+.caseFacts dl > div {
+  padding-block: 23px;
+  border-bottom: 1px solid var(--line);
+}
+.caseFacts dt {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.caseFacts dd {
+  margin: 0;
+  font-weight: 700;
+}
+.caseNarrative > div + div {
+  margin-top: 55px;
+}
+.caseScope {
+  background: var(--navy);
+  color: #fff;
+}
+.caseScope .sectionMarker {
+  color: #b8d1f2;
+}
+.scopeHeading {
+  max-width: 980px;
+  margin-bottom: 70px;
+}
+.scopeRows {
+  border-top: 1px solid #557095;
+}
+.scopeRow {
+  display: grid;
+  grid-template-columns: 60px 1fr 1.2fr;
+  gap: 40px;
+  padding-block: 40px;
+  border-bottom: 1px solid #557095;
+}
+.scopeRow > span {
+  color: #b8d1f2;
+  font-size: 16px;
+}
+.scopeRow p {
+  color: #d1ddef;
+  margin-bottom: 0;
+}
+.decisionLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+}
+.decision + .decision {
+  margin-top: 45px;
+}
+.productAreas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  font-size: 16px;
+}
+.productAreas span {
+  background: #eaf0f8;
+  padding: 12px 18px;
+}
+.productAreas i {
+  font-style: normal;
+  color: var(--blue);
+}
+.caseCapabilities {
+  background: #eaf0f8;
+  padding-block: 65px;
+}
+.companyPage .caseCapabilities h2 {
+  font-size: 28px;
+}
+.caseCapabilities ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.outcomeLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 12%;
+}
+.outcomeLayout .sectionMarker {
+  grid-column: 1/-1;
+}
+.outcomeLayout h2 {
+  white-space: pre-line;
+}
+.nextProject {
+  padding-block: 65px;
+  background: #fff;
+  border-block: 1px solid var(--line);
+}
+.nextProject a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  color: var(--blue);
+}
+.nextProject p:last-child {
+  margin: 25px 0 0;
+  font-size: 16px;
+}
+@media (max-width: 1024px) {
+  .feature-botanical {
+    width: 100%;
+  }
+  .projectFeature,
+  .feature-tiles {
+    gap: 5%;
+  }
+  .tileComposition {
+    gap: 20px;
+  }
+  .portfolioCanvas {
+    padding: 28px;
+  }
+  .fleetBody {
+    grid-template-columns: 145px 1fr;
+  }
+  .fleetSidebar {
+    padding-inline: 15px;
+  }
+  .scopeRow {
+    grid-template-columns: 35px 1fr 1fr;
+    gap: 25px;
+  }
+  .caseOverview {
+    gap: 7%;
+  }
+}
+@media (max-width: 860px) {
+  .projectFeature,
+  .feature-tiles {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .feature-tiles .projectFeatureCopy {
+    order: 0;
+  }
+  .feature-transport .projectFeatureCopy {
+    display: block;
+  }
+  .caseHeroSummary,
+  .caseOverview,
+  .decisionLayout,
+  .outcomeLayout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .caseFacts {
+    position: static;
+  }
+  .caseFacts dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 30px;
+  }
+  .scopeRow {
+    grid-template-columns: 35px 1fr;
+  }
+  .scopeRow p {
+    grid-column: 2;
+  }
+  .visual-detail .portfolioCanvas {
+    min-height: 450px;
+  }
+}
+@media (max-width: 560px) {
+  .projectFeature {
+    padding-block: 45px;
+  }
+  .portfolioCanvas {
+    padding: 18px;
+    min-height: 340px;
+  }
+  .fleetChrome {
+    padding: 16px;
+  }
+  .fleetBody {
+    grid-template-columns: 1fr;
+  }
+  .fleetSidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+  }
+  .fleetSidebar strong {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .fleetMap,
+  .visual-detail .fleetMap {
+    min-height: 290px;
+  }
+  .fleetDock {
+    padding: 18px;
+    gap: 12px 18px;
+  }
+  .mapHeading {
+    left: 15px;
+    right: 15px;
+  }
+  .mapLabel {
+    left: 40%;
+    top: 39%;
+  }
+  .mapLegend {
+    left: 15px;
+    gap: 15px;
+  }
+  .tileComposition {
+    gap: 18px;
+  }
+  .tileProduct strong {
+    font-size: 28px;
+  }
+  .tileProduct {
+    gap: 18px;
+  }
+  .botanicalComposition {
+    min-height: 330px;
+  }
+  .botanicalShape {
+    width: 190px;
+    height: 190px;
+    right: -5px;
+  }
+  .mediaFrame {
+    padding: 24px 18px;
+    gap: 15px;
+    min-height: 260px;
+  }
+  .mediaSymbol {
+    font-size: 40px;
+  }
+  .mediaChrome,
+  .mediaBaseline {
+    padding: 18px;
+  }
+  .caseFacts dl {
+    grid-template-columns: 1fr;
+  }
+  .scopeRow {
+    gap: 18px;
+  }
+  .scopeHeading {
+    margin-bottom: 40px;
+  }
+  .scopeRow h3 {
+    font-size: 27px;
+  }
+  .caseHeroSummary {
+    font-size: 20px;
+  }
+  .visual-detail .portfolioCanvas {
+    min-height: 340px;
+  }
+  .nextProject a {
+    font-size: 36px;
+  }
+}
