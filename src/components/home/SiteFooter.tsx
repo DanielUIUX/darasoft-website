@@ -3,7 +3,11 @@ import { Ticker } from "./Ticker";
 import Link from "next/link";
 import Image from "next/image";
 
-export function SiteFooter() {
+export function SiteFooter({
+  contactHref = "/contact",
+}: {
+  contactHref?: string;
+}) {
   return (
     <footer className="footer">
       <div className="shell footerTop">
@@ -24,7 +28,7 @@ export function SiteFooter() {
           <h2 className="footerLead">
             One team from first idea to production.
           </h2>
-          <Link className="cta ctaLight footerCta" href="/contact">
+          <Link className="cta ctaLight footerCta" href={contactHref}>
             Start a project <span>↗</span>
           </Link>
         </div>
@@ -35,7 +39,7 @@ export function SiteFooter() {
             <Link href="/solutions">Solutions</Link>
             <Link href="/work">Work</Link>
             <Link href="/about">About</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href={contactHref}>Contact</Link>
           </div>
           <div className="footerCol">
             <span>Capabilities</span>

@@ -4,7 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export function SiteHeader() {
+export function SiteHeader({
+  contactHref = "/contact",
+}: {
+  contactHref?: string;
+}) {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -109,7 +113,7 @@ export function SiteHeader() {
             </Link>{" "}
             <span>/</span> <Link href="/ro">RO</Link>
           </div>
-          <Link className="cta" href="/contact">
+          <Link className="cta" href={contactHref}>
             Start a project <span>↗</span>
           </Link>
         </div>
@@ -169,7 +173,7 @@ export function SiteHeader() {
               <strong>About</strong>
               <b>↗</b>
             </Link>
-            <Link href="/contact">
+            <Link href={contactHref}>
               <span>06</span>
               <strong>Contact</strong>
               <b>↗</b>
@@ -193,7 +197,7 @@ export function SiteHeader() {
               <span>/</span>
               <Link href="/ro">RO</Link>
             </div>
-            <Link className="mobileMenuCta" href="/contact">
+            <Link className="mobileMenuCta" href={contactHref}>
               Start a project <span>↗</span>
             </Link>
           </div>
