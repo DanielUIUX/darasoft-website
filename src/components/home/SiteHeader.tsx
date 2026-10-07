@@ -125,6 +125,7 @@ export function SiteHeader({
             <span>{"\u2197"}</span>
           </Link>
         </div>
+        <LanguageSwitcher className="mobileHeaderLang" />
         <button
           ref={buttonRef}
           onClick={() => setOpen(!open)}
@@ -154,80 +155,93 @@ export function SiteHeader({
         aria-label={t("Mobile navigation")}
         aria-hidden={!open}
       >
-        <div className="mobilePanelGrid shell">
-          <div className="mobilePrimary">
-            <Link href={localizedPath("/", locale)}>
-              <span>{"01"}</span>
-              <strong>{t("Home")}</strong>
-              <b>{"\u2197"}</b>
-            </Link>
-            <Link href={localizedPath("/services", locale)}>
-              <span>{"02"}</span>
-              <strong>{t("Services")}</strong>
-              <b>{"\u2197"}</b>
-            </Link>
-            <Link href={localizedPath("/solutions", locale)}>
-              <span>{"03"}</span>
-              <strong>{t("Solutions")}</strong>
-              <b>{"\u2197"}</b>
-            </Link>
-            <Link href={localizedPath("/work", locale)}>
-              <span>{"04"}</span>
-              <strong>{t("Work")}</strong>
-              <b>{"\u2197"}</b>
-            </Link>
-            <Link href={localizedPath("/about", locale)}>
-              <span>{"05"}</span>
-              <strong>{t("About")}</strong>
-              <b>{"\u2197"}</b>
-            </Link>
-            <Link href={localizedPath(contactHref, locale)}>
-              <span>{"06"}</span>
-              <strong>{t("Contact")}</strong>
-              <b>{"\u2197"}</b>
-            </Link>
-          </div>
-          <div className="mobileSecondary">
-            <div>
-              <p className="menuOverline">{t("Capabilities")}</p>
-              <p>
-                {t(
-                  "Custom software \u00B7 Web platforms \u00B7 Mobile apps \u00B7 UI/UX \u00B7 QA \u00B7 AI \u00B7 Automation \u00B7 Cloud",
-                )}
-              </p>
+        <div className="mobilePanelBody">
+          <div className="mobilePanelGrid shell">
+            <div className="mobilePrimary">
+              <Link href={localizedPath("/", locale)}>
+                <span>{"01"}</span>
+                <strong>{t("Home")}</strong>
+                <b>{"\u2197"}</b>
+              </Link>
+              <Link href={localizedPath("/services", locale)}>
+                <span>{"02"}</span>
+                <strong>{t("Services")}</strong>
+                <b>{"\u2197"}</b>
+              </Link>
+              <Link href={localizedPath("/solutions", locale)}>
+                <span>{"03"}</span>
+                <strong>{t("Solutions")}</strong>
+                <b>{"\u2197"}</b>
+              </Link>
+              <Link href={localizedPath("/work", locale)}>
+                <span>{"04"}</span>
+                <strong>{t("Work")}</strong>
+                <b>{"\u2197"}</b>
+              </Link>
+              <Link href={localizedPath("/about", locale)}>
+                <span>{"05"}</span>
+                <strong>{t("About")}</strong>
+                <b>{"\u2197"}</b>
+              </Link>
+              <Link href={localizedPath(contactHref, locale)}>
+                <span>{"06"}</span>
+                <strong>{t("Contact")}</strong>
+                <b>{"\u2197"}</b>
+              </Link>
             </div>
-            <div>
-              <p className="menuOverline">{t("Direct")}</p>
-              <a href={localizedPath("mailto:contact@dara-soft.com", locale)}>
-                {t("contact@dara-soft.com \u2197")}
-              </a>
-              <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
+            <div className="mobileSecondary">
+              <div>
+                <p className="menuOverline">{t("Capabilities")}</p>
+                <p>
+                  {t(
+                    "Custom software \u00B7 Web platforms \u00B7 Mobile apps \u00B7 UI/UX \u00B7 QA \u00B7 AI \u00B7 Automation \u00B7 Cloud",
+                  )}
+                </p>
+              </div>
+              <div>
+                <p className="menuOverline">{t("Direct")}</p>
+                <a
+                  href={localizedPath("mailto:contact@dara-soft.com", locale)}
+                >
+                  {t("contact@dara-soft.com \u2197")}
+                </a>
+                <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
+              </div>
+              <LanguageSwitcher className="mobileLang" />
+              <Link
+                className="mobileMenuCta"
+                href={localizedPath(contactHref, locale)}
+              >
+                {t("Start a project ")}
+                <span>{"\u2197"}</span>
+              </Link>
             </div>
-            <LanguageSwitcher className="mobileLang" />
-            <Link
-              className="mobileMenuCta"
-              href={localizedPath(contactHref, locale)}
-            >
-              {t("Start a project ")}
-              <span>{"\u2197"}</span>
-            </Link>
           </div>
         </div>
-        <div className="mobileMenuRail" aria-hidden="true">
-          <Ticker
-            trackClass="menuTickerTrack"
-            setClass="menuTickerSet"
-            items={[
-              "DARASOFT",
-              "SOFTWARE",
-              "PRODUCT DESIGN",
-              "ENGINEERING",
-              "QA",
-              "CLOUD",
-              "AI",
-              "AUTOMATION",
-            ].map(t)}
-          />
+        <div className="mobileMenuBottom">
+          <Link
+            className="mobileMenuCta mobileMenuCtaFixed"
+            href={localizedPath(contactHref, locale)}
+          >
+            {t("Start a project ")}
+            <span aria-hidden="true">{"\u2197"}</span>
+          </Link>
+          <div className="mobileMenuRail" aria-hidden="true">
+            <Ticker
+              trackClass="menuTickerTrack"
+              setClass="menuTickerSet"
+              items={[
+                "DARASOFT",
+                "SOFTWARE",
+                "PRODUCT DESIGN",
+                "ENGINEERING",
+                "QA",
+                "CLOUD",
+                "AI",
+                "AUTOMATION",
+              ].map(t)}
+            />
+          </div>
         </div>
       </nav>
     </header>
