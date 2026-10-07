@@ -1,3 +1,5 @@
+@import "lenis/dist/lenis.css";
+
 :root {
   --blue: #004aad;
   --blue2: #0b5ed7;
@@ -1120,30 +1122,34 @@ img {
 .partnerSignal::after {
   content: "";
   position: absolute;
-  width: 2px;
+  width: 100%;
   top: 0;
   bottom: 0;
-  left: 16%;
-  background: linear-gradient(transparent, #5eabff, transparent);
-  animation: partnerScan 7s ease-in-out infinite;
+  left: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 74, 173, 0.06) 7%,
+    rgba(155, 198, 255, 0.12) calc(12% - 2px),
+    rgba(155, 198, 255, 0.55) calc(12% - 1px),
+    transparent 12%
+  );
+  mask-image: linear-gradient(transparent 12%, #000 35%, #000 75%, transparent);
+  transform: translate3d(38%, 0, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .partnerSignal::after {
+    will-change: transform;
+    animation: partnerScan 8s linear infinite;
+  }
 }
 @keyframes partnerScan {
-  0%,
-  25% {
-    left: 16%;
-    opacity: 0;
+  from {
+    transform: translate3d(-12%, 0, 0);
   }
-  35% {
-    opacity: 1;
-  }
-  72% {
-    left: 84%;
-    opacity: 1;
-  }
-  90%,
-  100% {
-    left: 84%;
-    opacity: 0;
+  to {
+    transform: translate3d(100%, 0, 0);
   }
 }
 .partnerLock {
@@ -1663,46 +1669,6 @@ img {
   color: #fff;
 }
 
-/* motion */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.js [data-reveal].visible {
-  opacity: 1;
-  transform: none;
-}
-.js [data-reveal="left"] {
-  transform: translateX(-28px);
-}
-.js [data-reveal="right"] {
-  transform: translateX(28px);
-}
-.js [data-reveal="left"].visible,
-.js [data-reveal="right"].visible {
-  transform: none;
-}
-@supports (animation-timeline: view()) {
-  .scrollFade {
-    animation: scrollFade linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 34%;
-  }
-  @keyframes scrollFade {
-    from {
-      opacity: 0.15;
-      transform: translateY(34px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
 /* 2026 motion system */
 :root {
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1735,112 +1701,6 @@ img {
 }
 .siteHeader.scrolled .headerInner {
   height: 82px;
-}
-
-/* first-load sequence */
-.js .siteHeader .logoLink,
-.js .desktopNav a,
-.js .headerActions {
-  opacity: 0;
-  transform: translateY(-12px);
-}
-.js.page-ready .siteHeader .logoLink,
-.js.page-ready .desktopNav a,
-.js.page-ready .headerActions {
-  animation: navIn 0.8s var(--ease-fluid) forwards;
-}
-.js.page-ready .desktopNav a:nth-child(1) {
-  animation-delay: 0.08s;
-}
-.js.page-ready .desktopNav a:nth-child(2) {
-  animation-delay: 0.13s;
-}
-.js.page-ready .desktopNav a:nth-child(3) {
-  animation-delay: 0.18s;
-}
-.js.page-ready .desktopNav a:nth-child(4) {
-  animation-delay: 0.23s;
-}
-.js.page-ready .headerActions {
-  animation-delay: 0.28s;
-}
-@keyframes navIn {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.js .heroCopy > * {
-  opacity: 0;
-  transform: translateY(34px);
-  filter: blur(7px);
-}
-.js.page-ready .heroCopy > * {
-  animation: heroEnter 1.05s var(--ease-fluid) forwards;
-}
-.js.page-ready .heroCopy > :nth-child(1) {
-  animation-delay: 0.16s;
-}
-.js.page-ready .heroCopy > :nth-child(2) {
-  animation-delay: 0.24s;
-}
-.js.page-ready .heroCopy > :nth-child(3) {
-  animation-delay: 0.34s;
-}
-.js.page-ready .heroCopy > :nth-child(4) {
-  animation-delay: 0.44s;
-}
-.js.page-ready .heroCopy > :nth-child(5) {
-  animation-delay: 0.54s;
-}
-@keyframes heroEnter {
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-.js .signalStage {
-  opacity: 0;
-  transform: translate3d(28px, 22px, 0) scale(0.975);
-  clip-path: inset(0 0 12% 0);
-}
-.js.page-ready .signalStage {
-  animation: stageEnter 1.25s 0.34s var(--ease-fluid) forwards;
-}
-@keyframes stageEnter {
-  to {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0);
-  }
-}
-
-/* richer section entrances */
-.js .motionReveal {
-  opacity: 0;
-  transform: translate3d(0, 44px, 0) scale(0.985);
-  filter: blur(7px);
-  transition:
-    opacity 1s var(--ease-fluid),
-    transform 1s var(--ease-fluid),
-    filter 0.9s var(--ease-fluid);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: transform, opacity, filter;
-}
-.js .motionReveal.from-left {
-  transform: translate3d(-46px, 0, 0) scale(0.985);
-}
-.js .motionReveal.from-right {
-  transform: translate3d(46px, 0, 0) scale(0.985);
-}
-.js .motionReveal.is-in {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
-}
-.js .scrollFade.motionReveal {
-  animation: none !important;
 }
 
 /* continuous text rails */
@@ -2930,45 +2790,6 @@ body.menu-open {
   margin-top: 44px;
 }
 
-/* Desktop first-load motion is CSS-native too. */
-@media (min-width: 861px) {
-  .js .siteHeader .logoLink {
-    animation: navIn 0.8s 0.04s var(--ease-fluid) both;
-  }
-  .js .desktopNav a:nth-child(1) {
-    animation: navIn 0.8s 0.1s var(--ease-fluid) both;
-  }
-  .js .desktopNav a:nth-child(2) {
-    animation: navIn 0.8s 0.16s var(--ease-fluid) both;
-  }
-  .js .desktopNav a:nth-child(3) {
-    animation: navIn 0.8s 0.22s var(--ease-fluid) both;
-  }
-  .js .desktopNav a:nth-child(4) {
-    animation: navIn 0.8s 0.28s var(--ease-fluid) both;
-  }
-  .js .headerActions {
-    animation: navIn 0.8s 0.34s var(--ease-fluid) both;
-  }
-  .js .heroCopy > :nth-child(1) {
-    animation: heroEnter 1s 0.1s var(--ease-fluid) both;
-  }
-  .js .heroCopy > :nth-child(2) {
-    animation: heroEnter 1.05s 0.18s var(--ease-fluid) both;
-  }
-  .js .heroCopy > :nth-child(3) {
-    animation: heroEnter 1.05s 0.28s var(--ease-fluid) both;
-  }
-  .js .heroCopy > :nth-child(4) {
-    animation: heroEnter 1.05s 0.38s var(--ease-fluid) both;
-  }
-  .js .heroCopy > :nth-child(5) {
-    animation: heroEnter 1.05s 0.48s var(--ease-fluid) both;
-  }
-  .js .signalStage {
-    animation: stageEnter 1.18s 0.24s var(--ease-fluid) both;
-  }
-}
 .siteHeader.open .mobilePanel {
   display: block;
 }

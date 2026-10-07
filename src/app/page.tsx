@@ -1,3 +1,5 @@
+import { DesktopScroll } from "@/components/home/DesktopScroll";
+import "@/components/home/homepage-refinement.css";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { HomepageMotion } from "@/components/home/HomepageMotion";
@@ -33,6 +35,7 @@ export default function HomePage() {
       </main>
       <SiteFooter />
       <HomepageMotion />
+      <DesktopScroll />
     </>
   );
 }

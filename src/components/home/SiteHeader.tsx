@@ -1,4 +1,5 @@
 "use client";
+import { Ticker } from "./Ticker";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,6 +14,8 @@ export function SiteHeader() {
     const previousFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.dataset.menuOpen = "true";
+    document.dispatchEvent(new Event("darasoft:menu"));
     const background = [
       document.querySelector("main"),
       document.querySelector("footer"),
@@ -65,6 +68,8 @@ export function SiteHeader() {
     document.addEventListener("keydown", keydown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      delete document.body.dataset.menuOpen;
+      document.dispatchEvent(new Event("darasoft:menu"));
       background.forEach((el) => {
         el.inert = false;
       });
@@ -133,6 +138,7 @@ export function SiteHeader() {
         }}
         className="mobilePanel"
         id="mobilePanel"
+        data-lenis-prevent=""
         aria-label="Mobile navigation"
         aria-hidden={!open}
       >
@@ -193,12 +199,20 @@ export function SiteHeader() {
           </div>
         </div>
         <div className="mobileMenuRail" aria-hidden="true">
-          <span>DARASOFT</span>
-          <span>SOFTWARE</span>
-          <span>PRODUCT DESIGN</span>
-          <span>ENGINEERING</span>
-          <span>AI</span>
-          <span>CLOUD</span>
+          <Ticker
+            trackClass="menuTickerTrack"
+            setClass="menuTickerSet"
+            items={[
+              "DARASOFT",
+              "SOFTWARE",
+              "PRODUCT DESIGN",
+              "ENGINEERING",
+              "QA",
+              "CLOUD",
+              "AI",
+              "AUTOMATION",
+            ]}
+          />
         </div>
       </nav>
     </header>

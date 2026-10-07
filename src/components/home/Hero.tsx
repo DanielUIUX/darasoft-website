@@ -1,10 +1,11 @@
+import { ProductVisual } from "./ProductVisual";
 import Link from "next/link";
 
 export function Hero() {
   return (
     <section className="hero">
       <div className="shell heroGrid">
-        <div className="heroCopy" data-reveal="">
+        <div className="heroCopy">
           <p className="eyebrow">Software / Product / AI / Design</p>
           <h1 className="display">
             Software that fits the way your business{" "}
@@ -42,48 +43,7 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <div
-          className="signalStage"
-          id="signalStage"
-          role="group"
-          data-reveal="right"
-          aria-label="DaraSoft product engineering visual"
-        >
-          <div className="signalGrid"></div>
-          <div className="signalHalo"></div>
-          <div className="signalCore">
-            <div className="signalTop">
-              <span>DaraSoft / Build system</span>
-              <span className="liveDot">
-                <i></i> active
-              </span>
-            </div>
-            <div className="circuit">
-              <div className="cLine c1"></div>
-              <div className="cLine c2"></div>
-              <div className="cLine c3"></div>
-              <div className="cLine c4"></div>
-              <div className="cLine c5"></div>
-            </div>
-            <span className="signalTag t1">Strategy</span>
-            <span className="signalTag t2">Design</span>
-            <span className="signalTag t3">Engineering</span>
-            <div className="signalStatement">
-              <small>From idea to production</small>
-              <strong>
-                One system.
-                <br />
-                One team.
-                <br />
-                Built to fit.
-              </strong>
-              <p>
-                We connect product thinking, design and engineering around the
-                way the business actually runs.
-              </p>
-            </div>
-          </div>
-        </div>
+        <ProductVisual />
       </div>
     </section>
   );

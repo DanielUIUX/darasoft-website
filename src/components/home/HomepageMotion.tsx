@@ -12,24 +12,35 @@ export function HomepageMotion() {
     const options = { passive: true, signal: controller.signal };
     const header = document.getElementById("siteHeader");
     const progress = document.getElementById("scrollProgress");
-    const stage = document.getElementById("signalStage");
-    const core = stage?.querySelector<HTMLElement>(".signalCore");
+    const stage = document.getElementById("productStage");
     const partner = document.querySelector<HTMLElement>(".partnerSignal");
     const process = document.querySelector<HTMLElement>(".processLine");
     const cases = Array.from(document.querySelectorAll<HTMLElement>(".case"));
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".positioningLine,.serviceItem,.case,.step,.aboutItem,.servicesHead>*,.workHeader>*,.processHead>*,.partnerCard,.contactIntro,.formShell,.footerTop>*,.servicesFooter,[data-reveal]",
+        ".heroCopy>*,.productStage,.siteHeader .logoLink,.desktopNav>a,.headerActions,.positioningLine,.serviceItem,.case,.step,.aboutItem,.servicesHead>*,.workHeader>*,.processHead>*,.partnerCard,.contactIntro,.formShell,.footerTop>*,.servicesFooter,[data-reveal]",
       ),
     );
-    targets.forEach((element) => {
+    // Animate a group or its children, never both nested together.
+    const targetSet = new Set(targets);
+    const revealTargets = targets.filter((element) => {
+      for (
+        let parent = element.parentElement;
+        parent;
+        parent = parent.parentElement
+      ) {
+        if (targetSet.has(parent)) return false;
+      }
+      return true;
+    });
+    revealTargets.forEach((element) => {
       element.classList.add("motionReveal");
       const index = Array.from(element.parentElement?.children ?? []).indexOf(
         element,
       );
       element.style.setProperty(
         "--reveal-delay",
-        `${Math.min(index, 5) * 70}ms`,
+        `${Math.min(index, 4) * 65}ms`,
       );
     });
     const reveal = new IntersectionObserver(
@@ -41,9 +52,13 @@ export function HomepageMotion() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
     );
-    targets.forEach((element) => reveal.observe(element));
+    let entranceFrame = requestAnimationFrame(() => {
+      entranceFrame = requestAnimationFrame(() =>
+        revealTargets.forEach((element) => reveal.observe(element)),
+      );
+    });
 
     let scrollFrame = 0;
     function updateScroll() {
@@ -68,13 +83,13 @@ export function HomepageMotion() {
       if (stage) {
         const rect = stage.getBoundingClientRect();
         const y = Math.max(
-          -24,
+          -12,
           Math.min(
-            24,
+            12,
             (-(rect.top + rect.height / 2 - height / 2) / height) * 34,
           ),
         );
-        stage.style.setProperty("--halo-y", `${y}px`);
+        stage.style.setProperty("--layer-scroll", `${y}px`);
       }
       if (process) {
         const rect = process.getBoundingClientRect();
@@ -90,10 +105,15 @@ export function HomepageMotion() {
     function syncMotion() {
       root.classList.toggle("js", !reduced.matches);
       root.classList.add("page-ready");
+      root.classList.toggle(
+        "motion-ready",
+        !reduced.matches && root.dataset.motionPaused !== "true",
+      );
       if (reduced.matches) {
-        if (core) core.style.transform = "";
+        stage?.style.removeProperty("--layer-x");
+        stage?.style.removeProperty("--layer-y");
         cases.forEach((card) => card.style.removeProperty("--case-y"));
-        stage?.style.removeProperty("--halo-y");
+        stage?.style.removeProperty("--layer-scroll");
       }
       updateScroll();
     }
@@ -101,7 +121,6 @@ export function HomepageMotion() {
       "pointermove",
       (event) => {
         if (
-          !core ||
           reduced.matches ||
           root.dataset.motionPaused === "true" ||
           !finePointer.matches
@@ -110,14 +129,16 @@ export function HomepageMotion() {
         const rect = stage.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
-        core.style.transform = `perspective(1100px) rotateY(${x * 2.2}deg) rotateX(${-y * 1.9}deg) translate3d(${x * 3}px,${y * 3}px,0)`;
+        stage.style.setProperty("--layer-x", String(x * 8) + "px");
+        stage.style.setProperty("--layer-y", String(y * 6) + "px");
       },
       options,
     );
     stage?.addEventListener(
       "pointerleave",
       () => {
-        if (core) core.style.transform = "";
+        stage?.style.removeProperty("--layer-x");
+        stage?.style.removeProperty("--layer-y");
       },
       options,
     );
@@ -157,8 +178,9 @@ export function HomepageMotion() {
       reduced.removeEventListener("change", syncMotion);
       cancelAnimationFrame(scrollFrame);
       reveal.disconnect();
-      root.classList.remove("js", "page-ready");
-      targets.forEach((element) => {
+      root.classList.remove("js", "page-ready", "motion-ready");
+      cancelAnimationFrame(entranceFrame);
+      revealTargets.forEach((element) => {
         element.classList.remove("motionReveal", "is-in", "visible");
         element.style.removeProperty("--reveal-delay");
       });

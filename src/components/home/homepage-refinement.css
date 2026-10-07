@@ -1,0 +1,418 @@
+/* The same observer, easing and stagger at every viewport. */
+.motionReveal {
+  opacity: 1;
+}
+.motion-ready .motionReveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 0.85s var(--ease-fluid),
+    transform 0.85s var(--ease-fluid),
+    filter 0.85s var(--ease-fluid);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready .motionReveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.productStage {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  height: 660px;
+  background: var(--navy);
+  border: 1px solid rgba(4, 35, 79, 0.15);
+  box-shadow: 0 30px 70px rgba(4, 35, 79, 0.13);
+  --layer-x: 0px;
+  --layer-y: 0px;
+  --layer-scroll: 0px;
+}
+.productBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.productBackdrop::after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 55%;
+  right: -10%;
+  top: 20%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0 0 0 70px;
+}
+.productOverline {
+  margin: 0;
+  position: absolute;
+  top: 30px;
+  left: 28px;
+  color: #b8d1f2;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.productLayer {
+  box-shadow: 0 18px 38px rgba(0, 15, 38, 0.23);
+}
+.productBrowser {
+  position: absolute;
+  top: 82px;
+  left: 24px;
+  right: 44px;
+  background: #f7f9fc;
+  border: 1px solid #cbd9ec;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: translate3d(
+    calc(var(--layer-x) * -0.35),
+    calc(var(--layer-scroll) * 0.3),
+    0
+  );
+}
+.productChrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  background: #eaf0f8;
+  border-bottom: 1px solid #d4dfed;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+}
+.windowDots {
+  display: flex;
+  gap: 5px;
+}
+.windowDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8fa9cb;
+}
+.platformBody {
+  padding: 24px;
+}
+.productLabel {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--blue);
+}
+.platformHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 18px;
+}
+.platformHeading strong {
+  color: var(--navy);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.interfaceSymbol {
+  font-size: 22px;
+  color: var(--blue);
+}
+.platformTabs {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid #d4dfed;
+  color: #596b82;
+  font-size: 16px;
+}
+.platformTabs span {
+  padding-bottom: 12px;
+}
+.platformTabs span:first-child {
+  color: var(--blue);
+  font-weight: 700;
+  border-bottom: 2px solid var(--blue);
+}
+.platformRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 57px;
+  border-bottom: 1px solid #dce4ef;
+  font-size: 16px;
+}
+.platformRow > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-weight: 700;
+}
+.platformRow > span:last-child {
+  color: #596b82;
+}
+.platformRow i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #7695bd;
+  border-radius: 3px;
+}
+.platformRow.active i {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px #e0ecfc;
+}
+.productPhone {
+  position: absolute;
+  top: 300px;
+  right: 18px;
+  width: 178px;
+  padding: 30px 16px 16px;
+  border: 5px solid #d4e0f1;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--navy);
+  transform: translate3d(
+    var(--layer-x),
+    calc(var(--layer-y) + var(--layer-scroll) * -0.45),
+    0
+  );
+}
+.phoneSpeaker {
+  position: absolute;
+  width: 38px;
+  height: 5px;
+  top: 10px;
+  left: calc(50% - 19px);
+  background: var(--navy);
+  border-radius: 20px;
+}
+.phoneTitle {
+  display: block;
+  margin: 15px 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.phoneTask {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  font-size: 16px;
+  border-bottom: 1px solid #e0e6ef;
+}
+.phoneTask.current {
+  color: var(--blue);
+  font-weight: 700;
+}
+.phoneCheck {
+  width: 22px;
+  text-align: center;
+}
+.phoneNavigation {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e6ef;
+}
+.phoneNavigation i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #b5c8e1;
+}
+.phoneNavigation i:first-child {
+  background: var(--blue);
+}
+.productAutomation {
+  position: absolute;
+  left: 24px;
+  bottom: 26px;
+  width: calc(100% - 232px);
+  padding: 19px 18px;
+  background: #0a3269;
+  border: 1px solid #4e77ad;
+  border-radius: 10px;
+  color: #fff;
+  transform: translate3d(
+    calc(var(--layer-x) * -0.6),
+    calc(var(--layer-y) * -0.5),
+    0
+  );
+}
+.automationHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.automationHeading strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.automationIndicator {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #b8d1f2;
+}
+.automationFlow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 16px;
+}
+.automationFlow i {
+  font-style: normal;
+  color: #b8d1f2;
+}
+.aiNode {
+  padding: 4px 8px;
+  background: var(--blue);
+  border: 1px solid #729bce;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.automationSignal {
+  height: 2px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+}
+.automationSignal i {
+  display: block;
+  width: 30%;
+  height: 100%;
+  background: #b8d1f2;
+  transform: translateX(-110%);
+}
+@keyframes workflowSignal {
+  0%,
+  20% {
+    transform: translateX(-110%);
+  }
+  80%,
+  100% {
+    transform: translateX(440%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .productStage.is-in .automationSignal i {
+    animation: workflowSignal 6s linear infinite;
+  }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .productStage {
+    height: 810px;
+  }
+  .productBrowser {
+    left: 18px;
+    right: 18px;
+  }
+  .platformBody {
+    padding: 20px;
+  }
+  .productPhone {
+    right: 18px;
+    top: 300px;
+  }
+  .productAutomation {
+    left: 18px;
+    bottom: 24px;
+    width: calc(100% - 36px);
+  }
+}
+@media (max-width: 860px) {
+  .productStage {
+    height: 630px;
+    width: 100%;
+  }
+  .productBrowser {
+    right: 70px;
+  }
+  .productPhone {
+    right: 24px;
+    top: 272px;
+  }
+  .productAutomation {
+    width: calc(100% - 245px);
+  }
+}
+@media (max-width: 560px) {
+  .productStage {
+    height: 800px;
+  }
+  .productOverline {
+    left: 18px;
+  }
+  .productBrowser {
+    top: 74px;
+    left: 14px;
+    right: 14px;
+  }
+  .platformBody {
+    padding: 18px;
+  }
+  .productPhone {
+    top: 288px;
+    right: 14px;
+    width: 164px;
+    padding-inline: 12px;
+  }
+  .productAutomation {
+    left: 14px;
+    bottom: 22px;
+    width: calc(100% - 28px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .productLayer {
+    transform: none;
+  }
+}
+
+.mobileMenuRail {
+  width: 100%;
+  padding: 0 0 env(safe-area-inset-bottom, 0px);
+  height: calc(58px + env(safe-area-inset-bottom, 0px));
+  gap: 0;
+}
+.menuTickerTrack {
+  --marquee-duration: 85s;
+}
+.menuTickerSet {
+  align-items: center;
+  min-height: 58px;
+}
+.menuTickerSet > span {
+  padding-left: 28px;
+  font-size: 16px;
+}
+.mobilePanelGrid {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+}
+.mobilePanel {
+  overscroll-behavior: contain;
+  scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+}
+.mobileMenuCta {
+  scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+}
