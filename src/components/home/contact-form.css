@@ -19,6 +19,102 @@
 .formShell .field {
   min-width: 0;
 }
+.projectSelect {
+  position: relative;
+}
+.projectSelectButton {
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid #cbd4df;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.projectSelectButton:is(:hover, :focus-visible),
+.projectSelect.isOpen .projectSelectButton {
+  border-color: var(--blue);
+  background: linear-gradient(180deg, transparent 80%, rgba(0, 74, 173, 0.035));
+}
+.projectSelectArrow {
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  flex: 0 0 auto;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.25s var(--ease-fluid);
+}
+.projectSelect.isOpen .projectSelectArrow {
+  transform: translateY(3px) rotate(225deg);
+}
+.projectSelectMenu {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  max-height: min(390px, 54vh);
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #cbd6e3;
+  background: #f7f7f3;
+  box-shadow: 0 24px 55px rgba(4, 35, 79, 0.16);
+}
+.projectSelectMenu[hidden] {
+  display: none;
+}
+.projectSelectMenu button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #dfe5ec;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.projectSelectMenu button:last-child {
+  border-bottom: 0;
+}
+.projectSelectMenu button:is(:hover, :focus-visible),
+.projectSelectMenu button[aria-selected="true"] {
+  background: #e8f0fb;
+  color: var(--blue);
+}
+.projectSelectMenu button[aria-selected="true"] {
+  font-weight: 700;
+}
+.projectSelectMenu button > span:last-child {
+  color: var(--blue);
+  font-weight: 800;
+}
+.contactFields:disabled .projectSelectButton {
+  cursor: default;
+  opacity: 0.65;
+}
 .formShell .contactFieldError {
   color: var(--danger);
   font-size: 16px;

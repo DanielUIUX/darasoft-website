@@ -25,7 +25,7 @@ export default function AboutPage({
           <div className="companyHeroBottom" data-reveal>
             <p>
               {t(
-                "DaraSoft brings product thinking, design and engineering together to build software around the way a business works.",
+                "Darasoft brings product thinking, design and engineering together to build software around the way a business works.",
               )}
             </p>
             <Link
@@ -49,7 +49,7 @@ export default function AboutPage({
           <div data-reveal>
             <p>
               {t(
-                "DaraSoft is a software and product engineering company based in Romania, working across Europe and remotely. We build custom web platforms, mobile applications, commerce experiences and tools that connect everyday operations.",
+                "Darasoft is a software and product engineering company based in Romania, working across Europe and remotely. We build custom web platforms, mobile applications, commerce experiences and tools that connect everyday operations.",
               )}
             </p>
             <p>

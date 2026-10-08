@@ -58,7 +58,7 @@ export function CaseStudy({
               </div>
               {project.role && (
                 <div>
-                  <dt>{t("DaraSoft\u2019s role")}</dt>
+                  <dt>{t("Darasoft\u2019s role")}</dt>
                   <dd>{t(project.role)}</dd>
                 </div>
               )}

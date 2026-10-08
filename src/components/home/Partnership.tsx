@@ -11,7 +11,7 @@ export function Partnership({
       <div className="shell partnerCard scrollFade">
         <div className="partnerSignal">
           <div className="partnerLock">
-            <b>{t("DaraSoft")}</b>
+            <b>{t("Darasoft")}</b>
             <span>{"\u00D7"}</span>
             <strong>{t("Check8ge")}</strong>
           </div>
@@ -27,7 +27,7 @@ export function Partnership({
         </div>
         <div className="partnerCopy">
           <p className="eyebrow">{t("Strategic collaboration")}</p>
-          <h2>{t("DaraSoft \u00D7 Check8ge")}</h2>
+          <h2>{t("Darasoft \u00D7 Check8ge")}</h2>
           <p>
             {t(
               "A long-term partnership focused on digital solutions and smart compliance. Check8ge turns operational requirements into digital checklists and workflows that teams can run, document and improve.",

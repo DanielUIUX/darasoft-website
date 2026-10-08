@@ -1,7 +1,7 @@
 import type { MessageKey } from "../translations";
 export const clientMessageKeys = [
-  "DaraSoft home",
-  "DaraSoft",
+  "Darasoft home",
+  "Darasoft",
   "Primary navigation",
   "Services",
   "Solutions",
@@ -20,7 +20,6 @@ export const clientMessageKeys = [
   "Direct",
   "contact@dara-soft.com ↗",
   "Romania · Europe · Remote",
-  "DARASOFT",
   "SOFTWARE",
   "PRODUCT DESIGN",
   "ENGINEERING",
@@ -42,7 +41,7 @@ export const clientMessageKeys = [
   "A few lines are enough to start.",
   "Sending...",
   "Send project details",
-  "Thanks — your project details were sent. We’ll get back to you soon.",
+  "Thanks, your project details were sent. We’ll get back to you soon.",
   "Sending your project details…",
   "Prefer email?",
   "Please email your project details to",

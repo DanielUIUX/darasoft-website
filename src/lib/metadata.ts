@@ -10,28 +10,28 @@ import {
 import { projects, getProject } from "./projects";
 const content = {
   "/": [
-    "DaraSoft — Custom software, digital products & AI",
-    "DaraSoft designs and builds custom software, web platforms, mobile apps, AI workflows and digital products for businesses.",
+    "Darasoft | Custom software, digital products & AI",
+    "Darasoft designs and builds custom software, web platforms, mobile apps, AI workflows and digital products for businesses.",
   ],
   "/services": [
-    "Software Development Services — DaraSoft",
-    "From product strategy and UX to web, mobile, AI, quality assurance and cloud delivery. Explore DaraSoft’s nine software engineering capabilities.",
+    "Software Development Services | Darasoft",
+    "From product strategy and UX to web, mobile, AI, quality assurance and cloud delivery. Explore Darasoft’s software engineering capabilities.",
   ],
   "/solutions": [
-    "Business Software Solutions — DaraSoft",
+    "Business Software Solutions | Darasoft",
     "Software shaped around business problems: custom platforms, logistics and fleet, field operations, eCommerce, AI workflows and customer portals.",
   ],
   "/work": [
-    "Selected Work — DaraSoft",
-    "Explore DaraSoft’s software and product portfolio: fleet operations, custom eCommerce and web media experiences.",
+    "Selected Work | Darasoft",
+    "Explore Darasoft’s software and product portfolio: fleet operations, custom eCommerce and web media experiences.",
   ],
   "/about": [
-    "About DaraSoft — Software, Design & Engineering",
-    "Meet DaraSoft’s approach to software: product strategy, design, engineering, QA, automation and infrastructure working together.",
+    "About Darasoft | Software, Design & Engineering",
+    "Meet Darasoft’s approach to software: product strategy, design, engineering, QA, automation and infrastructure working together.",
   ],
   "/contact": [
-    "Start a Project — Contact DaraSoft",
-    "Tell DaraSoft about your software project. Share your goals, current setup and constraints, or contact us directly at contact@dara-soft.com.",
+    "Start a Project | Contact Darasoft",
+    "Tell Darasoft about your software project. Share your goals, current setup and constraints, or contact us directly at contact@dara-soft.com.",
   ],
 } as const;
 export const publicPaths = [
@@ -44,7 +44,7 @@ export function pageMetadata(path: string, locale: Locale): Metadata {
   const page = content[path as keyof typeof content];
   if (!page && !project) return {};
   const title = project
-    ? `${project.name} — ${t(project.status)} | DaraSoft`
+    ? `${project.name}: ${t(project.status)} | Darasoft`
     : t(page[0]);
   const description = project ? t(project.summary) : t(page[1]);
   return {
@@ -62,11 +62,11 @@ export function pageMetadata(path: string, locale: Locale): Metadata {
       description:
         path === "/"
           ? t(
-              "Software, product design and engineering — one team from idea to production.",
+              "Software, product design and engineering in one team, from idea to production.",
             )
           : description,
       type: "website",
-      siteName: "DaraSoft",
+      siteName: "Darasoft",
       locale: localeInfo[locale].openGraph,
       alternateLocale: locales
         .filter((language) => language !== locale)

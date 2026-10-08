@@ -26,9 +26,9 @@ export const services: readonly Service[] = [
   },
   {
     number: "05",
-    title: "AI & Machine Learning",
+    title: "AI, Automation & Integrations",
     description:
-      "Practical AI features, assistants and intelligent workflows that reduce repetitive work and improve decisions.",
+      "Practical AI, connected systems and automated workflows that reduce repetitive work and keep information moving.",
   },
   {
     number: "06",
@@ -38,18 +38,12 @@ export const services: readonly Service[] = [
   },
   {
     number: "07",
-    title: "Integrations & Automation",
-    description:
-      "APIs, third-party systems and workflow automations that connect the tools your business already depends on.",
-  },
-  {
-    number: "08",
     title: "Technology Consulting",
     description:
       "Discovery, architecture and technology planning before development starts, so the product begins on the right foundation.",
   },
   {
-    number: "09",
+    number: "08",
     title: "Maintenance & Support",
     description:
       "Post-launch improvements, technical support and ongoing product care when the first release is only the beginning.",

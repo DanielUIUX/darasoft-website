@@ -3,11 +3,13 @@ import { localizedPath } from "@/lib/i18n";
 import { useLocale, useTranslator } from "@/components/i18n/LocaleProvider";
 
 import {
+  useEffect,
   useId,
   useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
+  type KeyboardEvent,
 } from "react";
 import {
   contactError,
@@ -18,6 +20,142 @@ import {
 } from "@/lib/enquiry";
 import "./contact-form.css";
 const subscribe = () => () => {};
+
+function ProjectTypeSelect({
+  id,
+  invalid,
+  describedBy,
+}: {
+  id: string;
+  invalid: boolean;
+  describedBy?: string;
+}) {
+  const t = useTranslator();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<(typeof projectTypes)[number]>(
+    projectTypes[0],
+  );
+  const listId = `${id}-options`;
+
+  const focusOption = (index: number) => {
+    const options = rootRef.current?.querySelectorAll<HTMLButtonElement>(
+      "[role='option']",
+    );
+    options?.[Math.max(0, Math.min(index, options.length - 1))]?.focus();
+  };
+
+  const choose = (option: (typeof projectTypes)[number]) => {
+    setSelected(option);
+    setOpen(false);
+    requestAnimationFrame(() =>
+      rootRef.current?.querySelector<HTMLButtonElement>(".projectSelectButton")?.focus(),
+    );
+  };
+
+  const handleButtonKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    setOpen(true);
+    const current = projectTypes.indexOf(selected);
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? projectTypes.length - 1
+          : event.key === "ArrowUp"
+            ? Math.max(0, current - 1)
+            : Math.min(projectTypes.length - 1, current + 1);
+    requestAnimationFrame(() => focusOption(next));
+  };
+
+  const handleOptionKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      rootRef.current?.querySelector<HTMLButtonElement>(".projectSelectButton")?.focus();
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? projectTypes.length - 1
+          : event.key === "ArrowUp"
+            ? index - 1
+            : index + 1;
+    focusOption(next);
+  };
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const form = root?.closest("form");
+    const close = (event: PointerEvent) => {
+      if (!root?.contains(event.target as Node)) setOpen(false);
+    };
+    const reset = () => {
+      setSelected(projectTypes[0]);
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    form?.addEventListener("reset", reset);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      form?.removeEventListener("reset", reset);
+    };
+  }, []);
+
+  return (
+    <div className={`projectSelect${open ? " isOpen" : ""}`} ref={rootRef}>
+      <input type="hidden" name="projectType" value={selected} />
+      <button
+        id={id}
+        className="projectSelectButton"
+        type="button"
+        data-contact-field="projectType"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={handleButtonKeyDown}
+      >
+        <span>{t(selected)}</span>
+        <span className="projectSelectArrow" aria-hidden="true" />
+      </button>
+      <div
+        className="projectSelectMenu"
+        id={listId}
+        role="listbox"
+        data-lenis-prevent=""
+        aria-label={t("What do you need?")}
+        hidden={!open}
+      >
+        {projectTypes.map((option, index) => (
+          <button
+            key={option}
+            type="button"
+            role="option"
+            tabIndex={option === selected ? 0 : -1}
+            aria-selected={option === selected}
+            onClick={() => choose(option)}
+            onKeyDown={(event) => handleOptionKeyDown(event, index)}
+          >
+            <span>{t(option)}</span>
+            <span aria-hidden="true">{option === selected ? "✓" : ""}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ContactForm() {
   const locale = useLocale();
   const t = useTranslator();
@@ -53,7 +191,11 @@ export function ContactForm() {
       setErrors(result.errors);
       setStatus("idle");
       const first = Object.keys(result.errors)[0];
-      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      form
+        .querySelector<HTMLElement>(
+          `[data-contact-field="${first}"], [name="${first}"]`,
+        )
+        ?.focus();
       return;
     }
     sending.current = true;
@@ -147,19 +289,15 @@ export function ContactForm() {
               <label htmlFor={fieldId("projectType")}>
                 {t("What do you need?")}
               </label>
-              <select
+              <ProjectTypeSelect
                 id={fieldId("projectType")}
-                name="projectType"
-                defaultValue="Custom software"
-                required
-                {...validation("projectType")}
-              >
-                {projectTypes.map((option) => (
-                  <option key={option} value={option}>
-                    {t(option)}
-                  </option>
-                ))}
-              </select>
+                invalid={!!errors.projectType}
+                describedBy={
+                  errors.projectType
+                    ? fieldId("projectType-error")
+                    : undefined
+                }
+              />
               {error("projectType")}
             </div>
             <div className="field full">
@@ -196,7 +334,7 @@ export function ContactForm() {
           >
             {t(
               status === "success" ? (
-                "Thanks — your project details were sent. We’ll get back to you soon."
+                "Thanks, your project details were sent. We’ll get back to you soon."
               ) : status === "error" ? (
                 contactError
               ) : status === "submitting" ? (

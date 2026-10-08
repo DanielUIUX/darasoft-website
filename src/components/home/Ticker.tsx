@@ -39,7 +39,7 @@ export function DeliveryRail({
 } = {}) {
   const t = getTranslator(locale);
   return (
-    <section className="motionRail" aria-label={t("DaraSoft delivery rhythm")}>
+    <section className="motionRail" aria-label={t("Darasoft delivery rhythm")}>
       <div
         className="motionRailRow primary"
         role="group"

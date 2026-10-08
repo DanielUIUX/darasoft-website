@@ -1,4 +1,4 @@
-# DaraSoft V2
+# Darasoft V2
 
 Next.js 16.3.6 App Router, React 19.3, TypeScript and custom CSS.
 The approved multi-page website supports English and Romanian through shared page components.
@@ -45,7 +45,7 @@ The fullscreen menu includes focus containment, Escape, focus restoration, backg
 
 ## Scope
 
-Work exclusively in darasoft-v2. Never edit or push to Velora, DaraSoft-Projects/darasoft-transport or the existing DaraSoft WordPress site. No deployment or domain connection has been made. Deployment must remain Vercel Preview until a production switch is explicitly approved.
+Work exclusively in darasoft-v2. Never edit or push to Velora, DaraSoft-Projects/darasoft-transport or the existing Darasoft WordPress site. No deployment or domain connection has been made. Deployment must remain Vercel Preview until a production switch is explicitly approved.
 
 ## Contact delivery
 
@@ -55,7 +55,7 @@ Configure server-only variables in `.env.local` for development or in the previe
 
 - `RESEND_API_KEY`: a Resend API key with email sending permission.
 - `CONTACT_TO_EMAIL`: recipient, defaults to `contact@dara-soft.com`.
-- `CONTACT_FROM_EMAIL`: a sender verified with Resend, for example `DaraSoft Website <website@dara-soft.com>` after verification. No sender is assumed.
+- `CONTACT_FROM_EMAIL`: a sender verified with Resend, for example `Darasoft Website <website@dara-soft.com>` after verification. No sender is assumed.
 
 Restart the server after changing environment variables. Never prefix these variables with `NEXT_PUBLIC_` or commit credentials. No Resend package is required: delivery uses server-side HTTP fetch with a timeout.
 

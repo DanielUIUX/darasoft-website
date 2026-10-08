@@ -25,7 +25,7 @@ export function SiteFooter({
               sizes="(max-width: 560px) 178px, (max-width: 860px) 190px, 205px"
               width={470}
               height={114}
-              alt={t("DaraSoft")}
+              alt={t("Darasoft")}
             />
           </div>
           <p className="footerDescriptor">
@@ -92,14 +92,14 @@ export function SiteFooter({
       <div
         className="footerSignal"
         role="region"
-        aria-label={t("DaraSoft capabilities")}
+        aria-label={t("Darasoft capabilities")}
         tabIndex={0}
       >
         <Ticker
           trackClass="footerSignalTrack"
           setClass="footerSignalSet"
           items={[
-            <strong key="brand">{t("DARASOFT")}</strong>,
+            <strong key="brand">{t("Darasoft")}</strong>,
             "SOFTWARE",
             "PRODUCT DESIGN",
             "ENGINEERING",
@@ -114,14 +114,14 @@ export function SiteFooter({
         <div className="footerStatus">
           <i></i>
           <span>
-            {t("Software, design and technology \u2014 built together.")}
+            {t("Software, design and technology, built together.")}
           </span>
         </div>
         <div className="footerLinks">
           <a href={localizedPath("#top", locale)}>{t("\u2191 Top")}</a>
           <LanguageSwitcher className="footerLanguages" />
-          <span>{t("DaraSoft SRL \u00B7 Romania")}</span>
-          <span>{t("\u00A9 2026 DaraSoft")}</span>
+          <span>{t("Darasoft SRL \u00B7 Romania")}</span>
+          <span>{t("\u00A9 2026 Darasoft")}</span>
           <MotionControl />
         </div>
       </div>

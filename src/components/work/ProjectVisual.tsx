@@ -21,7 +21,7 @@ export function ProjectVisual({
           project.visual === "transport" ? (
             <div className="fleetInterface">
               <div className="fleetChrome">
-                <strong>{t("DaraSoft Transport")}</strong>
+                <strong>{t("Darasoft Transport")}</strong>
                 <span>{t("Operations workspace")}</span>
               </div>
               <div className="fleetBody">
@@ -114,7 +114,7 @@ export function ProjectVisual({
               </div>
               <div className="mediaBaseline">
                 <span>{t("Streaming experience")}</span>
-                <span>{"\u2014"}</span>
+                <span>{"\u00B7"}</span>
               </div>
             </div>
           ),
@@ -123,8 +123,8 @@ export function ProjectVisual({
       <figcaption>
         {t(
           project.visual === "transport"
-            ? "UI-inspired concept composition — not a live fleet or production screenshot."
-            : "Editorial composition — not a product screenshot.",
+            ? "UI-inspired concept composition. This is not a live fleet or production screenshot."
+            : "Editorial composition. This is not a product screenshot.",
         )}
       </figcaption>
     </figure>

@@ -37,7 +37,7 @@ export function Positioning({
           <div className="positioningLine">
             <span>{"03"}</span>
             <strong>
-              {t("The result should feel specific to your company \u2014")}{" "}
+              {t("The result should feel specific to your company.")}{" "}
               <em>{t("not like a template.")}</em>
             </strong>
           </div>

@@ -109,11 +109,11 @@ export function SelectedWork({
                       <div className="propertyPhoto"></div>
                       <div className="propertyStats">
                         <div>
-                          <strong>{"\u2014"}</strong>
+                          <strong>{"…"}</strong>
                           <span>{t("new leads")}</span>
                         </div>
                         <div>
-                          <strong>{"\u2014"}</strong>
+                          <strong>{"…"}</strong>
                           <span>{t("viewings today")}</span>
                         </div>
                       </div>

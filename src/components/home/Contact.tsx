@@ -22,7 +22,7 @@ export function Contact({
           <Heading>{t("Tell us what needs to work better.")}</Heading>
           <p className="bodyLg">
             {t(
-              "A new product, an internal platform, an app or an existing system that has outgrown its current setup \u2014 start with the problem. We\u2019ll take it from there.",
+              "A new product, an internal platform, an app or an existing system that has outgrown its current setup. Start with the problem and we\u2019ll take it from there.",
             )}
           </p>
           <div className="direct">

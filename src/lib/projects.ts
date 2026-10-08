@@ -19,7 +19,7 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     slug: "darasoft-transport",
-    name: "DaraSoft Transport",
+    name: "Darasoft Transport",
     type: "Custom logistics / fleet / operations platform",
     summary:
       "A transport-management concept bringing fleet activity, operational work and planning into one product direction.",
@@ -28,7 +28,7 @@ export const projects: readonly Project[] = [
     role: "Product thinking · UI/UX · Software development",
     capabilities: ["Product thinking", "UI/UX", "Software development"],
     overview:
-      "DaraSoft Transport is a transport-management and operations platform concept developed for companies managing truck fleets. Its scope connects the daily operational view with the records and planning that support it.",
+      "Darasoft Transport is a transport-management and operations platform concept developed for companies managing truck fleets. Its scope connects the daily operational view with the records and planning that support it.",
     problem:
       "Managing a truck fleet means keeping several connected areas in view: trips, vehicles, drivers, documents and the cost of operating them. The product problem is how to make those relationships understandable without turning every screen into a dashboard.",
     approach:
@@ -69,14 +69,14 @@ export const projects: readonly Project[] = [
     name: "Pin Tiler",
     type: "eCommerce / product experience",
     summary:
-      "A product-focused storefront with a custom DaraSoft theme on WordPress and WooCommerce.",
+      "A product-focused storefront with a custom Darasoft theme on WordPress and WooCommerce.",
     status: "Project preview",
     visual: "tiles",
     role: "UX/UI · Custom theme development",
-    stack: ["WordPress", "WooCommerce", "Custom DaraSoft theme"],
+    stack: ["WordPress", "WooCommerce", "Custom Darasoft theme"],
     capabilities: ["Custom eCommerce", "UX/UI", "Responsive development"],
     overview:
-      "Pin Tiler is a custom eCommerce experience built with WordPress and WooCommerce, using a custom DaraSoft theme. The confirmed scope includes UX/UI, responsive implementation and a product-focused storefront.",
+      "Pin Tiler is a custom eCommerce experience built with WordPress and WooCommerce, using a custom Darasoft theme. The confirmed scope includes UX/UI, responsive implementation and a product-focused storefront.",
   },
   {
     slug: "bulbi-de-crini",
@@ -88,7 +88,7 @@ export const projects: readonly Project[] = [
     visual: "botanical",
     capabilities: ["eCommerce", "Digital commerce"],
     overview:
-      "Bulbi de Crini is represented in the DaraSoft portfolio as an eCommerce and digital commerce project. This preview introduces the project category; detailed delivery scope and product imagery will be added when confirmed.",
+      "Bulbi de Crini is represented in the Darasoft portfolio as an eCommerce and digital commerce project. This preview introduces the project category; detailed delivery scope and product imagery will be added when confirmed.",
   },
   {
     slug: "eldad",

@@ -254,7 +254,7 @@ img {
   padding: 28px 0 34px;
 }
 .hero h1 {
-  margin: 24px 0 0;
+  margin: 0;
   max-width: 950px;
 }
 .hero h1 .blue {
@@ -266,7 +266,7 @@ img {
   content: "";
   position: absolute;
   height: 7px;
-  left: 2%;
+  left: 0;
   right: 1%;
   bottom: -6px;
   background: var(--blue);

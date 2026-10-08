@@ -97,7 +97,7 @@ export function SiteHeader({
         <Link
           className="logoLink"
           href={localizedPath("/", locale)}
-          aria-label={t("DaraSoft home")}
+          aria-label={t("Darasoft home")}
         >
           <Image
             className="logo"
@@ -106,7 +106,7 @@ export function SiteHeader({
             sizes="(max-width: 560px) 150px, (max-width: 860px) 158px, 205px"
             width={470}
             height={114}
-            alt={t("DaraSoft")}
+            alt={t("Darasoft")}
           />
         </Link>
         <nav className="desktopNav" aria-label={t("Primary navigation")}>
@@ -231,7 +231,7 @@ export function SiteHeader({
               trackClass="menuTickerTrack"
               setClass="menuTickerSet"
               items={[
-                "DARASOFT",
+                "Darasoft",
                 "SOFTWARE",
                 "PRODUCT DESIGN",
                 "ENGINEERING",

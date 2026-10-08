@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     ["Project type", projectType],
     ["Message", message],
   ];
-  const subject = "New DaraSoft project enquiry";
+  const subject = "New Darasoft project enquiry";
   const text = [
     subject,
     "",

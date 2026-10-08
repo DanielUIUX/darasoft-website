@@ -10,7 +10,7 @@ export function About({
     <section className="about" id="about">
       <div className="shell aboutGrid">
         <div data-reveal="left">
-          <p className="eyebrow">{t("Why DaraSoft")}</p>
+          <p className="eyebrow">{t("Why Darasoft")}</p>
           <h2>
             {t(
               "A small enough team to stay close. Broad enough to ship the whole product.",

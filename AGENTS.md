@@ -1,12 +1,12 @@
-# DaraSoft V2 — Project Rules
+# Darasoft V2 Project Rules
 
 ## Hard scope boundary
-This repository is ONLY for the DaraSoft corporate/marketing website V2.
+This repository is ONLY for the Darasoft corporate/marketing website V2.
 
 NEVER modify, copy into, or push changes to:
 - Velora repositories or deployments
 - `DaraSoft-Projects/darasoft-transport`
-- any existing production DaraSoft WordPress installation
+- any existing production Darasoft WordPress installation
 
 ## Workflow
 - Work only inside the dedicated `darasoft-v2` repository.
@@ -18,27 +18,30 @@ NEVER modify, copy into, or push changes to:
 - Deploy only as a Vercel Preview until an explicit production switch is approved.
 
 ## Brand direction
-- DaraSoft is positioned as a software / product engineering company, not a generic creative agency.
-- Preserve the DaraSoft blue identity while using a new design system and typography.
+- Darasoft is positioned as a software / product engineering company, not a generic creative agency.
+- Preserve the Darasoft blue identity while using a new design system and typography.
 - Use real product/case-study evidence wherever possible.
 
 ## Human-made design standard
 The site must feel intentionally designed by a real product/design team, not assembled from AI-generated agency patterns.
 
-- Use the official DaraSoft logo asset; never invent or redraw a substitute mark.
-- Core brand colors are taken from the actual logo: DaraSoft Blue `#004AAD` and DaraSoft Navy `#04234F`. Supporting tints may be derived from these, but avoid unrelated neon gradients.
+- Public-facing brand copy always uses `Darasoft`, with a lowercase `s`. Repository names and technical identifiers keep their exact existing spelling.
+- Do not use em dashes (`—`) in public-facing copy. Write with natural sentences, commas, colons or parentheses instead.
+
+- Use the official Darasoft logo asset; never invent or redraw a substitute mark.
+- Core brand colors are taken from the actual logo: Darasoft Blue `#004AAD` and Darasoft Navy `#04234F`. Supporting tints may be derived from these, but avoid unrelated neon gradients.
 - Prefer editorial/asymmetric composition over repeated equal-size card grids.
-- Use real DaraSoft projects, product screenshots, client context, team/process evidence and verifiable outcomes wherever possible.
+- Use real Darasoft projects, product screenshots, client context, team/process evidence and verifiable outcomes wherever possible.
 - Do not fabricate client names, metrics, testimonials, product statistics or awards for visual filler.
 - Avoid AI-site clichés: excessive glassmorphism, random glowing orbs, generic 3D blobs, identical feature cards, fake charts with unexplained numbers, stock-code imagery, repetitive icon + title + paragraph blocks, and empty buzzwords.
 - Keep motion subtle and purposeful. Animation should explain hierarchy or product behavior, not decorate every section.
 - Copy must sound specific and conversational. Avoid formulaic phrases such as “revolutionize your business”, “unlock your potential”, “cutting-edge solutions”, or generic claims without evidence.
 - Preserve small intentional irregularities in layout and pacing: different section rhythms, varied media ratios, project-specific treatments and natural line lengths.
-- Every homepage section must answer a real visitor question: what DaraSoft builds, who it is for, proof of capability, how the team works, and what to do next.
+- Every homepage section must answer a real visitor question: what Darasoft builds, who it is for, proof of capability, how the team works, and what to do next.
 - English copy is written natively first; Romanian is adapted naturally rather than translated word-for-word.
 
 ## Service coverage
-The redesign may reorganize the information architecture, but it must not silently remove DaraSoft capabilities already communicated publicly. The website should preserve and clearly cover:
+The redesign may reorganize the information architecture, but it must not silently remove Darasoft capabilities already communicated publicly. The website should preserve and clearly cover:
 - Web Development
 - Mobile App Development
 - UI / UX Design
@@ -65,7 +68,7 @@ The redesign may reorganize the information architecture, but it must not silent
 ## 2026/2027 visual refinement rule
 The approved homepage direction is light/editorial with brand-specific technical details, not a generic SaaS landing page. Future work should preserve:
 - large editorial typography and asymmetric section pacing;
-- the DaraSoft signal/circuit visual language derived from the logo rather than random neon decoration;
+- the Darasoft signal/circuit visual language derived from the logo rather than random neon decoration;
 - strong light/dark contrast transitions used sparingly;
 - project-specific visual treatments in Selected Work;
 - motion tied to hierarchy, scroll or interaction rather than constant ambient animation;
@@ -82,7 +85,7 @@ The approved homepage direction is light/editorial with brand-specific technical
 - All non-essential motion must disable under prefers-reduced-motion.
 
 ## Multipage architecture — Checkpoint 10
-DaraSoft V2 is NOT a one-page landing page. Homepage sections may summarize capabilities, proof, process and contact, but navigation must lead to dedicated pages.
+Darasoft V2 is NOT a one-page landing page. Homepage sections may summarize capabilities, proof, process and contact, but navigation must lead to dedicated pages.
 
 Primary public information architecture:
 - Home
