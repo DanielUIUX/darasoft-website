@@ -1,110 +1,182 @@
+import Image from "next/image";
 import { getTranslator } from "@/lib/translations";
 import { type Locale } from "@/lib/i18n";
-/** Lightweight interface composition, with no client data or invented metrics. */
+
+const stages = ["Brief", "Design", "Build", "QA", "Release"] as const;
+
+const tasks = [
+  ["Complete the product brief", "In progress"],
+  ["Define the technical architecture", "Planned"],
+  ["Shape the main product flow", "Planned"],
+  ["Build the core functionality", "Planned"],
+  ["Test and validate", "Planned"],
+] as const;
+
+const mobileTasks = [
+  ["Product brief", "In progress"],
+  ["Technical architecture", "Planned"],
+  ["Product flow", "Planned"],
+] as const;
+
 export function ProductVisual({
   locale = "en",
 }: {
   locale?: Locale;
 } = {}) {
   const t = getTranslator(locale);
+
   return (
     <div
       className="productStage"
       id="productStage"
-      role="group"
+      role="img"
       aria-label={t(
-        "Custom web platform, mobile application and AI automation",
+        "A product operations workspace showing a project from brief to release across desktop, mobile and automation",
       )}
       data-reveal=""
     >
       <div className="productBackdrop" aria-hidden="true" />
       <p className="productOverline">{t("From idea to product")}</p>
-      <div className="productBrowser productLayer">
-        <div className="productChrome">
-          <span className="windowDots" aria-hidden="true">
+
+      <div className="productWorkspace productLayer" aria-hidden="true">
+        <header className="workspaceChrome">
+          <span className="windowDots">
             <i />
             <i />
             <i />
           </span>
-          <span>{t("Platform")}</span>
-          <span aria-hidden="true">{"\u2197"}</span>
-        </div>
-        <div className="platformBody">
-          <p className="productLabel">{t("Custom web platform")}</p>
-          <div className="platformHeading">
-            <strong>{t("Workflow")}</strong>
-            <span className="interfaceSymbol" aria-hidden="true">
-              {"\u2197"}
-            </span>
+          <Image
+            className="workspaceLogo"
+            src="/brand/darasoft-logo.png"
+            alt=""
+            width={468}
+            height={114}
+            priority
+          />
+          <span className="workspaceProfile">DS</span>
+        </header>
+
+        <div className="workspaceLayout">
+          <nav className="workspaceNav">
+            {[
+              "Overview",
+              "Product",
+              "Automation",
+              "Quality assurance",
+              "Releases",
+            ].map((item, index) => (
+              <span className={index === 0 ? "active" : ""} key={item}>
+                <i />
+                {t(item)}
+              </span>
+            ))}
+          </nav>
+
+          <div className="workspaceMain">
+            <p className="workspaceEyebrow">{t("Active project")}</p>
+            <h3>{t("Custom web platform")}</h3>
+            <p className="workspaceIntro">
+              {t("From brief to release, in one clear workspace.")}
+            </p>
+
+            <div className="stageTrack">
+              {stages.map((stage, index) => (
+                <span className={index === 0 ? "active" : ""} key={stage}>
+                  <i />
+                  <b>{t(stage)}</b>
+                </span>
+              ))}
+            </div>
+
+            <div className="taskHeading">
+              <strong>{t("Tasks")}</strong>
+              <span>{t("All stages")}</span>
+            </div>
+            <div className="taskList">
+              {tasks.map(([task, status], index) => (
+                <div className={index === 0 ? "taskRow active" : "taskRow"} key={task}>
+                  <i className="taskState" />
+                  <span>{t(task)}</span>
+                  <small>{t(status)}</small>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="platformTabs">
-            <span>{t("Workspace")}</span>
-            <span>{t("Activity")}</span>
-          </div>
-          <div className="platformRow">
-            <span>
-              <i aria-hidden="true" />
-              {t("Design")}
-            </span>
-            <span>{t("Interface")}</span>
-          </div>
-          <div className="platformRow active">
-            <span>
-              <i aria-hidden="true" />
-              {t("Build")}
-            </span>
-            <span>{t("Development")}</span>
-          </div>
-          <div className="platformRow">
-            <span>
-              <i aria-hidden="true" />
-              {t("Deploy")}
-            </span>
-            <span>{t("Release")}</span>
-          </div>
+
+          <aside className="workspaceDetail">
+            <p className="detailLabel">
+              <i />
+              {t("Brief")}
+            </p>
+            <h4>{t("Complete the product brief")}</h4>
+            <p>
+              {t(
+                "Define the objectives, the people involved and the core product requirements.",
+              )}
+            </p>
+            <dl>
+              <div>
+                <dt>{t("Responsible")}</dt>
+                <dd>{t("Product team")}</dd>
+              </div>
+              <div>
+                <dt>{t("Status")}</dt>
+                <dd>{t("In progress")}</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
-      <div className="productPhone productLayer">
-        <div className="phoneSpeaker" aria-hidden="true" />
-        <p className="productLabel">{t("Mobile application")}</p>
-        <strong className="phoneTitle">{t("Workflow")}</strong>
-        <div className="phoneTask">
-          <span className="phoneCheck" aria-hidden="true">
-            {"\u2713"}
-          </span>
-          <span>{t("Design")}</span>
+
+      <div className="productPhone productLayer" aria-hidden="true">
+        <div className="phoneSpeaker" />
+        <Image
+          className="phoneLogo"
+          src="/brand/darasoft-logo.png"
+          alt=""
+          width={468}
+          height={114}
+        />
+        <p className="phoneEyebrow">{t("Active project")}</p>
+        <strong className="phoneTitle">{t("Custom web platform")}</strong>
+        <div className="phoneTimeline">
+          {mobileTasks.map(([task, status], index) => (
+            <div className={index === 0 ? "phoneTask current" : "phoneTask"} key={task}>
+              <i />
+              <span>
+                <b>{t(task)}</b>
+                <small>{t(status)}</small>
+              </span>
+            </div>
+          ))}
         </div>
-        <div className="phoneTask current">
-          <span className="phoneCheck" aria-hidden="true">
-            {"\u2197"}
-          </span>
-          <span>{t("Build")}</span>
-        </div>
-        <div className="phoneTask">
-          <span className="phoneCheck" aria-hidden="true">
-            {"\u25CB"}
-          </span>
-          <span>{t("Deploy")}</span>
-        </div>
-        <div className="phoneNavigation" aria-hidden="true">
+        <span className="phoneAction">{t("View all tasks")}</span>
+        <div className="phoneNavigation">
           <i />
           <i />
           <i />
         </div>
       </div>
-      <div className="productAutomation productLayer">
+
+      <div className="productAutomation productLayer" aria-hidden="true">
         <div className="automationHeading">
-          <span className="automationIndicator" aria-hidden="true" />
-          <strong>{t("AI / Automation")}</strong>
+          <span className="automationIndicator" />
+          <strong>{t("Automation")}</strong>
         </div>
         <div className="automationFlow">
-          <span>{t("Input")}</span>
-          <i aria-hidden="true">{"\u2192"}</i>
-          <span className="aiNode">{t("AI")}</span>
-          <i aria-hidden="true">{"\u2192"}</i>
-          <span>{t("Action")}</span>
+          {[
+            ["When", "A task is completed"],
+            ["Verification", "The criteria are met"],
+            ["Action", "The team is notified"],
+          ].map(([label, copy], index) => (
+            <div className="automationStep" key={label}>
+              <span>{t(label)}</span>
+              <small>{t(copy)}</small>
+              {index < 2 ? <i /> : null}
+            </div>
+          ))}
         </div>
-        <div className="automationSignal" aria-hidden="true">
+        <div className="automationSignal">
           <i />
         </div>
       </div>
