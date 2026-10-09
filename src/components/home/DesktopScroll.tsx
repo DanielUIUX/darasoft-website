@@ -48,10 +48,15 @@ export function DesktopScroll() {
     const onChange = () => {
       void configure();
     };
+    const onRoute = () => {
+      instance?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    };
     desktop.addEventListener("change", onChange);
     reduced.addEventListener("change", onChange);
     document.addEventListener("darasoft:menu", onChange);
     document.addEventListener("darasoft:motion", onChange);
+    document.addEventListener("darasoft:route", onRoute);
     void configure();
     return () => {
       disposed = true;
@@ -62,6 +67,7 @@ export function DesktopScroll() {
       reduced.removeEventListener("change", onChange);
       document.removeEventListener("darasoft:menu", onChange);
       document.removeEventListener("darasoft:motion", onChange);
+      document.removeEventListener("darasoft:route", onRoute);
     };
   }, []);
   return null;
