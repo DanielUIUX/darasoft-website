@@ -17,17 +17,17 @@ export default function ServicesPage({
     <CompanyPage route="services" locale={locale}>
       <section className="shell companyHero servicesHero">
         <p className="eyebrow" data-reveal>
-          {t("Services / From idea to production")}
+          {t("Services")}
         </p>
         <h1 data-reveal>
-          {t("Good software.")}
+          {t("What we can")}
           <br />
-          <em>{t("Every step of the way.")}</em>
+          <em>{t("do for you.")}</em>
         </h1>
         <div className="companyHeroBottom" data-reveal>
           <p>
             {t(
-              "Start with a business problem. Shape the right product. Build, test and keep improving it with one engineering partner.",
+              "We can take a project from the first idea to maintenance after launch, or step in for a single stage.",
             )}
           </p>
           <ProjectLink locale={locale}>
@@ -64,19 +64,19 @@ export default function ServicesPage({
         aria-labelledby="discovery-title"
       >
         <div className="sectionMarker" data-reveal>
-          {t("01 / Find the right starting point")}
+          {t("01 / Planning")}
         </div>
         <h2 id="discovery-title" data-reveal>
-          {t("Clarity before")}
+          {t("Decide what to build")}
           <br />
-          {t("complexity.")}
+          {t("before building it.")}
         </h2>
         <div className="discoveryColumns">
           <article id="consulting" data-reveal>
             <h3>{t("Technology Consulting")}</h3>
             <p>
               {t(
-                "Turn an open brief into a practical delivery plan. We examine the workflows, constraints and existing systems before recommending what to build, connect or leave alone.",
+                "We look at your processes, constraints and existing systems, then recommend what to build, what to connect and what to leave as it is.",
               )}
             </p>
             <ul>
@@ -89,7 +89,7 @@ export default function ServicesPage({
             <h3>{t("UI/UX & Product Design")}</h3>
             <p>
               {t(
-                "Make the product understandable before writing the application. Map the user journey, test the key interactions and give the delivery team a consistent interface language.",
+                "Before writing code we map the user journeys, test the key screens as clickable prototypes and agree on a consistent interface.",
               )}
             </p>
             <ul>
@@ -104,15 +104,15 @@ export default function ServicesPage({
       <section className="companyWhite">
         <div className="shell companySection engineeringLayout">
           <div data-reveal>
-            <p className="sectionMarker">{t("02 / Build the product")}</p>
+            <p className="sectionMarker">{t("02 / Development")}</p>
             <h2>
-              {t("One product.")}
+              {t("Web, mobile")}
               <br />
-              {t("The right interfaces.")}
+              {t("or both.")}
             </h2>
             <p className="companyIntro">
               {t(
-                "A shared foundation for the people using your software at a desk, on a phone or out in the field.",
+                "For people working at a desk, on a phone or out in the field.",
               )}
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function ServicesPage({
             />
             <div className="mobileOutline">
               <span>{t("Mobile")}</span>
-              <strong>{t("Work on the move.")}</strong>
+              <strong>{t("Works in the field.")}</strong>
               <span>{t("Capture \u2192 Sync")}</span>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function ServicesPage({
             <h3>{t("Web Development")}</h3>
             <p>
               {t(
-                "Custom business platforms, customer portals and web applications built around your processes. We connect the interface to dependable APIs, permissions and data models.",
+                "Business platforms, client portals and web apps built around your processes, with proper permissions, APIs and data models.",
               )}
             </p>
             <p className="deliverable">
@@ -147,7 +147,7 @@ export default function ServicesPage({
             <h3>{t("Mobile App Development")}</h3>
             <p>
               {t(
-                "iOS and Android applications that fit how people actually work. From camera capture to offline workflows, the experience should make sense beyond a desktop browser.",
+                "iOS and Android apps for people who work away from a desk: taking photos, scanning, working offline and syncing later.",
               )}
             </p>
             <p className="deliverable">
@@ -162,15 +162,15 @@ export default function ServicesPage({
       <section className="companyNavy">
         <div className="shell companySection automationLayout">
           <div data-reveal>
-            <p className="sectionMarker">{t("03 / Connect the work")}</p>
+            <p className="sectionMarker">{t("03 / Automation")}</p>
             <h2>
-              {t("Less copying.")}
+              {t("Less copying data")}
               <br />
-              {t("More continuity.")}
+              {t("from one place to another.")}
             </h2>
             <p className="companyIntro">
               {t(
-                "Give information a clear path between people, tools and decisions.",
+                "We connect the tools your team already uses, so information gets where it’s needed without being retyped.",
               )}
             </p>
           </div>
@@ -179,7 +179,7 @@ export default function ServicesPage({
               <h3>{t("AI & Machine Learning")}</h3>
               <p>
                 {t(
-                  "Apply AI where it has a defined job: extracting information, finding relevant documents or helping a person review a decision. We plan evaluation, data handling and human oversight alongside the feature.",
+                  "We use AI for specific jobs: pulling data out of documents, finding the right file or preparing a decision for a person to check. We also plan how the results are checked and where the data goes.",
                 )}
               </p>
               <p className="deliverable">
@@ -192,7 +192,7 @@ export default function ServicesPage({
               <h3>{t("Integrations & Automation")}</h3>
               <p>
                 {t(
-                  "Connect the software your team already relies on. Replace repeated manual handoffs with traceable workflows, clear error handling and data that stays consistent between systems.",
+                  "We connect the software your team relies on and replace manual hand-offs with automatic steps that log what happened and flag errors.",
                 )}
               </p>
               <p className="deliverable">
@@ -207,18 +207,18 @@ export default function ServicesPage({
 
       <section className="shell companySection releaseLayout">
         <div data-reveal>
-          <p className="sectionMarker">{t("04 / Test, then release")}</p>
+          <p className="sectionMarker">{t("04 / Testing and launch")}</p>
           <h2>
-            {t("Ready means more")}
+            {t("Tested before")}
             <br />
-            {t("than finished.")}
+            {t("it goes live.")}
           </h2>
         </div>
         <article id="qa" data-reveal>
           <h3>{t("Quality Assurance & Testing")}</h3>
           <p>
             {t(
-              "Test the journeys people depend on, including the awkward edge cases. Combine hands-on testing with automation to protect existing behavior as the product changes.",
+              "We test the journeys people rely on, including the unusual cases. Manual testing finds the problems; automated tests make sure they don’t come back.",
             )}
           </p>
           <ul>
@@ -231,7 +231,7 @@ export default function ServicesPage({
           <h3>{t("DevOps & Cloud Infrastructure")}</h3>
           <p>
             {t(
-              "Make delivery repeatable and production easier to operate. Establish environments, deployment pipelines and monitoring with a clear plan for recovery.",
+              "We set up environments, automatic deployments and monitoring, plus a plan for what happens if something goes wrong.",
             )}
           </p>
           <ul>
@@ -244,26 +244,26 @@ export default function ServicesPage({
 
       <section className="companySupport">
         <div className="shell companySection" id="support" data-reveal>
-          <p className="sectionMarker">{t("05 / Keep improving")}</p>
+          <p className="sectionMarker">{t("05 / After launch")}</p>
           <h2>{t("Maintenance & Support")}</h2>
           <div className="supportBody">
             <p>
               {t(
-                "Launch starts a new phase. Keep dependencies current, investigate issues and use real feedback to decide what comes next. We help turn an evolving product into a manageable, ongoing engineering effort.",
+                "We keep dependencies up to date, investigate problems and use real feedback to plan the next changes.",
               )}
             </p>
             <Link
               className="companyAction"
               href={localizedPath("/solutions", locale)}
             >
-              {t("Explore business solutions ")}
+              {t("See solutions by industry ")}
               <span aria-hidden="true">{"\u2197"}</span>
             </Link>
           </div>
         </div>
       </section>
       <PageClosing
-        title={t("A full product team. Or the expertise you\u2019re missing.")}
+        title={t("Need a whole team, or one missing skill?")}
         locale={locale}
       >
         {t(

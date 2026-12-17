@@ -34,7 +34,7 @@ export function SiteFooter({
             )}
           </p>
           <h2 className="footerLead">
-            {t("One team from first idea to production.")}
+            {t("Have a project in mind? Write to us.")}
           </h2>
           <Link
             className="cta ctaLight footerCta"
@@ -113,9 +113,7 @@ export function SiteFooter({
       <div className="shell footerBottom">
         <div className="footerStatus">
           <i></i>
-          <span>
-            {t("Software, design and technology, built together.")}
-          </span>
+          <span>{t("Made in Romania by the Darasoft team.")}</span>
         </div>
         <div className="footerLinks">
           <a href={localizedPath("#top", locale)}>{t("\u2191 Top")}</a>

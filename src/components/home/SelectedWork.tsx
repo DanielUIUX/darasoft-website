@@ -14,14 +14,12 @@ export function SelectedWork({
           <div data-reveal="">
             <p className="eyebrow">{t("Selected work")}</p>
             <h2 className="sectionTitle">
-              {t(
-                "Different businesses. Different problems. No copy-paste solutions.",
-              )}
+              {t("Some of our recent projects.")}
             </h2>
           </div>
           <p className="bodyMd" data-reveal="right">
             {t(
-              "A selection of commerce, product and platform work. Each project gets its own visual language because the problem is different too.",
+              "Online stores and product concepts. Each one looks different, because each client sells something different.",
             )}
           </p>
         </div>
@@ -32,7 +30,7 @@ export function SelectedWork({
               <h3>{t("Bulbi de Crini")}</h3>
               <p>
                 {t(
-                  "An eCommerce experience built around seasonal discovery, clear product information and a frictionless buying path.",
+                  "An online shop for flower bulbs, organised by season so visitors quickly find what can be planted now.",
                 )}
               </p>
               <div className="caseTags">
@@ -76,7 +74,7 @@ export function SelectedWork({
               <h3>{t("Real Estate")}</h3>
               <p>
                 {t(
-                  "A property product concept that turns search, filtering and listing data into a cleaner decision-making experience.",
+                  "A concept for a property app that brings search, filters and listing details onto one screen.",
                 )}
               </p>
               <div className="caseTags">
@@ -129,7 +127,7 @@ export function SelectedWork({
               <h3>{t("Luxury Watch")}</h3>
               <p>
                 {t(
-                  "A premium commerce concept where visual restraint, product detail and brand perception do most of the work.",
+                  "A concept for a watch shop where the product photos carry the page and the interface stays in the background.",
                 )}
               </p>
               <div className="caseTags">

@@ -13,13 +13,12 @@ export function HomepageMotion() {
     const options = { passive: true, signal: controller.signal };
     const header = document.getElementById("siteHeader");
     const progress = document.getElementById("scrollProgress");
-    const stage = document.getElementById("productStage");
     const partner = document.querySelector<HTMLElement>(".partnerSignal");
     const process = document.querySelector<HTMLElement>(".processLine");
     const cases = Array.from(document.querySelectorAll<HTMLElement>(".case"));
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".heroCopy>*,.productStage,.siteHeader .logoLink,.desktopNav>a,.headerActions,.positioningLine,.serviceItem,.case,.step,.aboutItem,.servicesHead>*,.workHeader>*,.processHead>*,.partnerCard,.contactIntro,.formShell,.footerTop>*,.servicesFooter,[data-reveal]",
+        ".heroCopy>*,.siteHeader .logoLink,.desktopNav>a,.headerActions,.positioningLine,.serviceItem,.case,.step,.aboutItem,.servicesHead>*,.workHeader>*,.processHead>*,.partnerCard,.contactIntro,.formShell,.footerTop>*,.servicesFooter,[data-reveal]",
       ),
     );
     // Animate a group or its children, never both nested together.
@@ -78,17 +77,6 @@ export function HomepageMotion() {
         );
         card.style.setProperty("--case-y", `${y}px`);
       });
-      if (stage) {
-        const rect = stage.getBoundingClientRect();
-        const y = Math.max(
-          -12,
-          Math.min(
-            12,
-            (-(rect.top + rect.height / 2 - height / 2) / height) * 34,
-          ),
-        );
-        stage.style.setProperty("--layer-scroll", `${y}px`);
-      }
       if (process) {
         const rect = process.getBoundingClientRect();
         process.style.setProperty(
@@ -128,33 +116,10 @@ export function HomepageMotion() {
         motionActive = active;
       }
       if (!active) {
-        stage?.style.removeProperty("--layer-x");
-        stage?.style.removeProperty("--layer-y");
         cases.forEach((card) => card.style.removeProperty("--case-y"));
-        stage?.style.removeProperty("--layer-scroll");
       }
       updateScroll();
     }
-    stage?.addEventListener(
-      "pointermove",
-      (event) => {
-        if (isMotionStopped() || !finePointer.matches) return;
-        const rect = stage.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        stage.style.setProperty("--layer-x", String(x * 8) + "px");
-        stage.style.setProperty("--layer-y", String(y * 6) + "px");
-      },
-      options,
-    );
-    stage?.addEventListener(
-      "pointerleave",
-      () => {
-        stage?.style.removeProperty("--layer-x");
-        stage?.style.removeProperty("--layer-y");
-      },
-      options,
-    );
     partner?.addEventListener(
       "pointermove",
       (event) => {

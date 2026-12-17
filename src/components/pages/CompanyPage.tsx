@@ -63,7 +63,7 @@ export function PageClosing({
   const t = getTranslator(locale);
   return (
     <section className="shell companyClosing" data-reveal>
-      <p className="eyebrow">{t("A useful next step")}</p>
+      <p className="eyebrow">{t("Next step")}</p>
       <h2>{t(title)}</h2>
       <div>
         <p>{t(children)}</p>

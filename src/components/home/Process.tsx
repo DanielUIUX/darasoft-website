@@ -12,13 +12,11 @@ export function Process({
         <div className="processHead">
           <div data-reveal="">
             <p className="eyebrow">{t("Process")}</p>
-            <h2 className="sectionTitle">
-              {t("A straightforward process, with fewer surprises.")}
-            </h2>
+            <h2 className="sectionTitle">{t("How a project runs")}</h2>
           </div>
           <p className="bodyMd" data-reveal="right">
             {t(
-              "Every project is different, but the delivery rhythm stays clear: understand, design, build, verify, improve.",
+              "Every project goes through the same five stages; only how long each one takes changes.",
             )}
           </p>
         </div>
@@ -28,7 +26,7 @@ export function Process({
             <h3>{t("Discover")}</h3>
             <p>
               {t(
-                "Understand the problem, the people involved, constraints and what success actually means.",
+                "We talk to the people involved, look at how the work is done today and agree on what the first version must do.",
               )}
             </p>
           </article>
@@ -37,7 +35,7 @@ export function Process({
             <h3>{t("Design")}</h3>
             <p>
               {t(
-                "Turn workflows into clear information architecture, UX, UI and a shared product direction.",
+                "Flows, wireframes, then the final interface. You see and approve each step.",
               )}
             </p>
           </article>
@@ -46,7 +44,7 @@ export function Process({
             <h3>{t("Build")}</h3>
             <p>
               {t(
-                "Develop the product with maintainable code, sensible architecture and frequent review points.",
+                "Development in short cycles, with a working version to review every few weeks.",
               )}
             </p>
           </article>
@@ -55,7 +53,7 @@ export function Process({
             <h3>{t("Verify")}</h3>
             <p>
               {t(
-                "Test the important flows, edge cases, responsive behavior, performance and release readiness.",
+                "We test the main flows, the unusual cases, phones and slow connections before anything goes live.",
               )}
             </p>
           </article>
@@ -64,7 +62,7 @@ export function Process({
             <h3>{t("Launch & improve")}</h3>
             <p>
               {t(
-                "Release with confidence, observe real use and continue improving where the product needs it.",
+                "We launch, watch how people use the product and fix or improve what needs it.",
               )}
             </p>
           </article>

@@ -18,11 +18,11 @@ export function Contact({
     >
       <div className="shell contactGrid">
         <div className="contactIntro" data-reveal="left">
-          <p className="eyebrow">{t("Start a conversation")}</p>
-          <Heading>{t("Tell us what needs to work better.")}</Heading>
+          <p className="eyebrow">{t("Write to us")}</p>
+          <Heading>{t("Tell us what you’re working on.")}</Heading>
           <p className="bodyLg">
             {t(
-              "A new product, an internal platform, an app or an existing system that has outgrown its current setup. Start with the problem and we\u2019ll take it from there.",
+              "A new app, an internal tool or a system your team has outgrown. A few lines are enough; we’ll reply with questions or a suggestion for a first call.",
             )}
           </p>
           <div className="direct">

@@ -123,8 +123,8 @@ export function ProjectVisual({
       <figcaption>
         {t(
           project.visual === "transport"
-            ? "UI-inspired concept composition. This is not a live fleet or production screenshot."
-            : "Editorial composition. This is not a product screenshot.",
+            ? "Illustration based on the concept."
+            : "Illustration.",
         )}
       </figcaption>
     </figure>

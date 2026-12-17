@@ -194,15 +194,13 @@ export function SiteHeader({
                 <p className="menuOverline">{t("Capabilities")}</p>
                 <p>
                   {t(
-                    "Custom software \u00B7 Web platforms \u00B7 Mobile apps \u00B7 UI/UX \u00B7 QA \u00B7 AI \u00B7 Automation \u00B7 Cloud",
+                    "Web platforms · Mobile apps · Online stores · Automation",
                   )}
                 </p>
               </div>
               <div>
                 <p className="menuOverline">{t("Direct")}</p>
-                <a
-                  href={localizedPath("mailto:contact@dara-soft.com", locale)}
-                >
+                <a href={localizedPath("mailto:contact@dara-soft.com", locale)}>
                   {t("contact@dara-soft.com \u2197")}
                 </a>
                 <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>

@@ -172,16 +172,12 @@ export function CaseStudy({
             )}
           </p>
           <h2>
-            {t(
-              project.outcome
-                ? "A product direction.\nA clear scope."
-                : "A closer look\nis on the way.",
-            )}
+            {t(project.outcome ? "Project summary" : "More details soon.")}
           </h2>
           <p>
             {t(
               project.outcome ??
-                "This is a project preview. A detailed delivery narrative, verified product screenshots and any confirmed outcomes can be added here when available.",
+                "This is a short preview. Screenshots and project details will be added here.",
             )}
           </p>
         </section>

@@ -26,17 +26,17 @@ export function Partnership({
           </div>
         </div>
         <div className="partnerCopy">
-          <p className="eyebrow">{t("Strategic collaboration")}</p>
+          <p className="eyebrow">{t("Partnership")}</p>
           <h2>{t("Darasoft \u00D7 Check8ge")}</h2>
           <p>
             {t(
-              "A long-term partnership focused on digital solutions and smart compliance. Check8ge turns operational requirements into digital checklists and workflows that teams can run, document and improve.",
+              "We have a long-term partnership with Check8ge. Check8ge turns operational and compliance requirements into digital checklists that teams complete, document and review.",
             )}
           </p>
           <div className="partnerChips">
-            <span>{t("Smart compliance")}</span>
-            <span>{t("Digital workflows")}</span>
-            <span>{t("Operational clarity")}</span>
+            <span>{t("Compliance")}</span>
+            <span>{t("Checklists")}</span>
+            <span>{t("Audit trail")}</span>
           </div>
           <a href={localizedPath("https://check8ge.com/", locale)}>
             {t("Discover Check8ge \u2197")}
