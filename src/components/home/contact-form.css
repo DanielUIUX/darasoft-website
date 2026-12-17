@@ -73,7 +73,7 @@
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
   border: 1px solid #cbd6e3;
-  background: #f7f7f3;
+  background: var(--paper2);
   box-shadow: 0 24px 55px rgba(4, 35, 79, 0.16);
 }
 .projectSelectMenu[hidden] {

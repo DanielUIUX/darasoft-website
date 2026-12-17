@@ -5,14 +5,12 @@ import { getProject } from "@/lib/projects";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import HomePage from "@/components/screens/HomePage";
 import ServicesPage from "@/components/screens/ServicesPage";
-import SolutionsPage from "@/components/screens/SolutionsPage";
 import WorkPage from "@/components/screens/WorkPage";
 import AboutPage from "@/components/screens/AboutPage";
 import ContactPage from "@/components/screens/ContactPage";
 const pages = {
   "/": HomePage,
   "/services": ServicesPage,
-  "/solutions": SolutionsPage,
   "/work": WorkPage,
   "/about": AboutPage,
   "/contact": ContactPage,

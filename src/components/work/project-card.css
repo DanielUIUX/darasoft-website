@@ -1,0 +1,234 @@
+/* Project cards, shared by the homepage and the Work page. */
+.workGrid.projectGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px 32px;
+  width: var(--shell);
+  margin-inline: auto;
+  padding-block: 8px 0;
+  border-top: 0;
+}
+.projectCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  margin: 0;
+}
+.projectCardVisual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: #e8eef6;
+  box-shadow:
+    0 1px 2px rgba(15, 18, 22, 0.05),
+    0 30px 60px -36px rgba(15, 18, 22, 0.35);
+  transition: box-shadow 0.6s var(--ease-fluid);
+}
+.projectCardVisual > .portfolioVisual {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.projectCardVisual .portfolioCanvas {
+  height: 100%;
+  min-height: 0;
+  padding: clamp(18px, 2.4vw, 40px);
+}
+.projectCardVisual .portfolioCanvas > div,
+.projectCardVisual .portfolioPhoto img {
+  transition: transform 0.9s var(--ease-fluid);
+}
+.projectCardVisual .portfolioVisual figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.projectCardBody {
+  display: grid;
+  gap: 10px;
+}
+.projectCardTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.projectCard :is(h2, h3, h4) {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.projectCardLink {
+  color: inherit;
+  text-decoration: none;
+}
+.projectCardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 20px;
+}
+.projectCardLink:focus-visible {
+  outline: none;
+}
+.projectCardLink:focus-visible::after {
+  outline: 2px solid var(--blue);
+  outline-offset: 6px;
+}
+.projectCardArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 20px;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s var(--ease-fluid);
+}
+.projectCardType {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.projectCardText {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.projectCardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.projectCardTags li + li::before {
+  content: "\00b7";
+  margin: 0 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .projectCard:hover .projectCardVisual {
+    box-shadow:
+      0 1px 2px rgba(15, 18, 22, 0.05),
+      0 40px 80px -36px rgba(15, 18, 22, 0.45);
+  }
+  .projectCard:hover .projectCardVisual .portfolioCanvas > div,
+  .projectCard:hover .projectCardVisual .portfolioPhoto img {
+    transform: scale(1.04);
+  }
+  .projectCard:hover .projectCardArrow {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    transform: translateX(4px);
+  }
+}
+html[data-motion-paused="true"] .projectCardVisual .portfolioCanvas > div,
+html[data-motion-paused="true"] .projectCardVisual .portfolioPhoto img {
+  transition: none;
+  transform: none;
+}
+@media (max-width: 767px) {
+  .workGrid.projectGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .projectCard {
+    gap: 22px;
+  }
+  .projectCardVisual,
+  .projectCardLink::after {
+    border-radius: 14px;
+  }
+  .projectCardArrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Darasoft products: badge and the wide card */
+.projectBadge {
+  justify-self: start;
+  margin-bottom: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.projectCardWide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.projectCardWide :is(h2, h3, h4) {
+  font-size: clamp(30px, 3.2vw, 48px);
+}
+.projectCardWide .projectCardText {
+  font-size: 19px;
+}
+.projectGroupHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  width: var(--shell);
+  margin: 0 auto 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.projectGroupHead h2,
+.projectGroupHead h3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.projectGroupHead p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+.projectGroup + .projectGroup {
+  margin-top: 96px;
+}
+@media (max-width: 860px) {
+  .projectCardWide {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .projectGroupHead {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .projectGroup + .projectGroup {
+    margin-top: 64px;
+  }
+}
+.workGrid.projectGrid.projectGridSingle {
+  grid-template-columns: minmax(0, 1fr);
+}

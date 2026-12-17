@@ -3,45 +3,55 @@ import { type Locale, localizedPath } from "@/lib/i18n";
 import Link from "next/link";
 import type { WorkGridItem } from "@/lib/work-grid";
 import { ProjectVisual } from "./ProjectVisual";
+import "./work-grid.css";
+import "./project-card.css";
 export function ProjectFeature({
   item,
+  headingLevel = 2,
+  wide = false,
   locale = "en",
 }: {
   item: WorkGridItem;
-} & {
+  /** Large horizontal card, used for Darasoft products. */
+  wide?: boolean;
+  /** Depends on where the card sits in the page outline. */
+  headingLevel?: 2 | 3 | 4;
   locale?: Locale;
 }) {
   const t = getTranslator(locale);
   const { project, description } = item;
+  const Heading = `h${headingLevel}` as const;
+  const href = localizedPath(`/work/${project.slug}`, locale);
   return (
     <article
-      className="projectFeature"
+      className={`projectCard${wide ? " projectCardWide" : ""}`}
       aria-labelledby={`project-${project.slug}`}
       data-reveal
     >
-      <div className="gridVisual">
+      <div className="projectCardVisual">
         <ProjectVisual project={project} locale={locale} />
       </div>
-      <div className="projectFeatureCopy">
-        <p className="projectType">{t(project.type)}</p>
-        <h2 id={`project-${project.slug}`}>
-          <Link href={localizedPath(`/work/${project.slug}`, locale)}>
-            {t(project.name)}
-          </Link>
-        </h2>
-        <p className="gridDescription">{t(description)}</p>
-        <ul className="gridTags" aria-label={t("Capabilities")}>
+      <div className="projectCardBody">
+        {project.kind === "product" && (
+          <span className="projectBadge">{t("Darasoft product")}</span>
+        )}
+        <div className="projectCardTitleRow">
+          <Heading id={`project-${project.slug}`}>
+            <Link className="projectCardLink" href={href}>
+              {t(project.name)}
+            </Link>
+          </Heading>
+          <span className="projectCardArrow" aria-hidden="true">
+            {"→"}
+          </span>
+        </div>
+        <p className="projectCardType">{t(project.type)}</p>
+        <p className="projectCardText">{t(description)}</p>
+        <ul className="projectCardTags" aria-label={t("Capabilities")}>
           {project.capabilities.map((capability) => (
             <li key={capability}>{t(capability)}</li>
           ))}
         </ul>
-        <Link
-          className="companyAction"
-          href={localizedPath(`/work/${project.slug}`, locale)}
-        >
-          {t("View case study ")}
-          <span aria-hidden="true">{"\u2192"}</span>
-        </Link>
       </div>
     </article>
   );

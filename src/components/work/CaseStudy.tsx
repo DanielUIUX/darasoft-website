@@ -1,5 +1,6 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale, localizedPath } from "@/lib/i18n";
+import Image from "next/image";
 import Link from "next/link";
 import { CompanyPage, PageClosing } from "@/components/pages/CompanyPage";
 import { getNextProject, type Project } from "@/lib/projects";
@@ -15,6 +16,7 @@ export function CaseStudy({
 }) {
   const t = getTranslator(locale);
   const next = getNextProject(project.slug);
+  const isProduct = project.kind === "product";
   return (
     <CompanyPage route={project.slug} locale={locale}>
       <div className="portfolioPage">
@@ -24,7 +26,7 @@ export function CaseStudy({
             href={localizedPath("/work", locale)}
             data-reveal
           >
-            {t("\u2190 All work")}
+            {t("← All work")}
           </Link>
           <p className="eyebrow" data-reveal>
             {t(project.status)}
@@ -32,7 +34,25 @@ export function CaseStudy({
           <h1 data-reveal>{t(project.name)}</h1>
           <div className="caseHeroSummary" data-reveal>
             <p>{t(project.type)}</p>
-            <p>{t(project.summary)}</p>
+            <div>
+              <p>{t(project.summary)}</p>
+              {project.links && (
+                <div className="caseLinks">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      className="companyAction"
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {link.label}
+                      <span aria-hidden="true">{"↗"}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </section>
         <div className="shell caseMainVisual" data-reveal>
@@ -49,23 +69,34 @@ export function CaseStudy({
           >
             <dl>
               <div>
-                <dt>{t("Project")}</dt>
-                <dd>{t(project.name)}</dd>
+                <dt>{t(isProduct ? "Product" : "Client")}</dt>
+                <dd>{t(project.client ?? project.name)}</dd>
               </div>
               <div>
-                <dt>{t("Format")}</dt>
-                <dd>{t(project.status)}</dd>
+                <dt>{t("Darasoft’s role")}</dt>
+                <dd>{t(project.role)}</dd>
               </div>
-              {project.role && (
-                <div>
-                  <dt>{t("Darasoft\u2019s role")}</dt>
-                  <dd>{t(project.role)}</dd>
-                </div>
-              )}
               {project.stack && (
                 <div>
                   <dt>{t("Technology")}</dt>
                   <dd>{t(project.stack.map(t).join(" · "))}</dd>
+                </div>
+              )}
+              {project.links && (
+                <div>
+                  <dt>{t("Website")}</dt>
+                  <dd>
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </dd>
                 </div>
               )}
             </dl>
@@ -73,13 +104,7 @@ export function CaseStudy({
           <div className="caseNarrative">
             <div data-reveal>
               <p className="sectionMarker">{t("Overview")}</p>
-              <h2 id="overview-title">
-                {t(
-                  project.problem
-                    ? "A connected view of fleet operations."
-                    : "The project at a glance.",
-                )}
-              </h2>
+              <h2 id="overview-title">{t("The project at a glance.")}</h2>
               <p>{t(project.overview)}</p>
             </div>
             {project.problem && (
@@ -96,97 +121,62 @@ export function CaseStudy({
             )}
           </div>
         </section>
-        {project.built && (
-          <section className="caseScope">
-            <div className="shell companySection">
-              <div className="scopeHeading" data-reveal>
-                <p className="sectionMarker">{t("The product scope")}</p>
-                <h2>
-                  {t("From daily operations")}
-                  <br />
-                  {t("to a planning perspective.")}
-                </h2>
-                <p>{t("Areas represented in the platform concept.")}</p>
-              </div>
-              <div className="scopeRows">
-                {project.built.map((item, i) => (
-                  <div className="scopeRow" key={item.title} data-reveal>
-                    <span>
-                      {"0"}
-                      {i + 1}
-                    </span>
-                    <h3>{t(item.title)}</h3>
-                    <p>{t(item.text)}</p>
-                  </div>
-                ))}
-              </div>
+        <section className="caseScope" aria-labelledby="built-title">
+          <div className="shell companySection">
+            <div className="scopeHeading" data-reveal>
+              <h2 id="built-title">{t("What we built.")}</h2>
             </div>
-          </section>
-        )}
-        {project.decisions && (
-          <section className="shell companySection decisionLayout">
-            <div data-reveal>
-              <p className="sectionMarker">{t("UX / Product decisions")}</p>
-              <h2>
-                {t("Give each kind")}
-                <br />
-                {t("of work its place.")}
-              </h2>
-              <div
-                className="productAreas"
-                aria-label={t("Related product areas")}
-              >
-                <span>{t("Operations")}</span>
-                <i aria-hidden="true">{"\u2194"}</i>
-                <span>{t("Records")}</span>
-                <i aria-hidden="true">{"\u2194"}</i>
-                <span>{t("Planning")}</span>
-              </div>
-            </div>
-            <div>
-              {project.decisions.map((item) => (
-                <div className="decision" key={item.title} data-reveal>
+            <div className="scopeRows">
+              {project.built.map((item) => (
+                <div className="scopeRow" key={item.title} data-reveal>
                   <h3>{t(item.title)}</h3>
                   <p>{t(item.text)}</p>
                 </div>
               ))}
             </div>
-          </section>
-        )}
-        <section className="caseCapabilities">
-          <div className="shell" data-reveal>
-            <h2>{t("Key capabilities")}</h2>
-            <ul>
-              {project.capabilities.map((item) => (
-                <li key={item}>{t(item)}</li>
-              ))}
-            </ul>
           </div>
         </section>
-        <section className="shell companySection outcomeLayout" data-reveal>
-          <p className="sectionMarker">
-            {t(
-              project.outcome
-                ? "Outcome / Concept stage"
-                : "Case study in preparation",
-            )}
-          </p>
-          <h2>
-            {t(project.outcome ? "Project summary" : "More details soon.")}
-          </h2>
-          <p>
-            {t(
-              project.outcome ??
-                "This is a short preview. Screenshots and project details will be added here.",
-            )}
-          </p>
-        </section>
+        {project.screens && (
+          <section
+            className="shell companySection caseScreens"
+            aria-labelledby="screens-title"
+          >
+            <h2 id="screens-title" data-reveal>
+              {t("Desktop and mobile.")}
+            </h2>
+            <div className="caseScreensGrid">
+              <figure className="screenDesktop" data-reveal>
+                <div className="screenBar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <Image
+                  src={project.screens.desktop}
+                  alt={`${t(project.name)}: ${t("desktop version")}`}
+                  width={1374}
+                  height={859}
+                  sizes="(max-width: 860px) 100vw, 70vw"
+                />
+              </figure>
+              <figure className="screenMobile" data-reveal>
+                <Image
+                  src={project.screens.mobile}
+                  alt={`${t(project.name)}: ${t("mobile version")}`}
+                  width={390}
+                  height={844}
+                  sizes="(max-width: 860px) 60vw, 300px"
+                />
+              </figure>
+            </div>
+          </section>
+        )}
         <nav className="nextProject" aria-label={t("Next project")}>
           <div className="shell" data-reveal>
             <p className="sectionMarker">{t("Next project")}</p>
             <Link href={localizedPath(`/work/${next.slug}`, locale)}>
               <span>{t(next.name)}</span>
-              <span aria-hidden="true">{"\u2192"}</span>
+              <span aria-hidden="true">{"→"}</span>
             </Link>
             <p>{t(next.type)}</p>
           </div>

@@ -31,6 +31,28 @@ export function Contact({
             </a>
             <span>{t("Romania \u00B7 Europe \u00B7 Remote")}</span>
           </div>
+          {standalone && (
+            <div className="contactNext">
+              <h2>{t("What happens next")}</h2>
+              <ol>
+                <li>
+                  {t(
+                    "We reply by email, usually with a few questions about your project.",
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "We set up a call, by video or in person, to understand the problem.",
+                  )}
+                </li>
+                <li>
+                  {t(
+                    "You get a proposal with the scope, the stages and the cost.",
+                  )}
+                </li>
+              </ol>
+            </div>
+          )}
         </div>
         <ContactForm />
       </div>

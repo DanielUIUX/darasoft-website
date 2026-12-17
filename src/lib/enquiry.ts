@@ -2,15 +2,11 @@ export const enquiryAddress = "contact@dara-soft.com";
 export const contactError =
   "We couldn’t send your message. Please email us directly at contact@dara-soft.com.";
 export const projectTypes = [
-  "Custom software",
   "Web platform",
   "Mobile app",
-  "eCommerce",
-  "UI/UX & Product Design",
-  "AI & Automation",
-  "QA / Testing",
-  "Cloud / DevOps",
-  "Other",
+  "Online store",
+  "Improving an existing product",
+  "Not sure yet",
 ] as const;
 export type Enquiry = {
   name: string;

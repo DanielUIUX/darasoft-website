@@ -1,8 +1,7 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { CompanyPage, PageClosing } from "@/components/pages/CompanyPage";
-import { ProjectFeature } from "@/components/work/ProjectFeature";
-import { workGrid } from "@/lib/work-grid";
+import { ProjectGroups } from "@/components/work/ProjectGroups";
 import "@/components/work/work.css";
 import "@/components/work/work-grid.css";
 export default function WorkPage({
@@ -26,7 +25,7 @@ export default function WorkPage({
           <div className="companyHeroBottom" data-reveal>
             <p>
               {t(
-                "A fleet management concept, two online stores and a media website. The descriptions are short for now; full case studies will follow.",
+                "Darasoft Transport, our own platform, and the websites and online stores we built for clients.",
               )}
             </p>
             <a
@@ -39,17 +38,11 @@ export default function WorkPage({
           </div>
         </section>
         <section
-          className="shell portfolioSelection workGrid"
+          className="portfolioSelection"
           id="selected-projects"
           aria-label={t("Selected projects")}
         >
-          {workGrid.map((item) => (
-            <ProjectFeature
-              key={item.project.slug}
-              item={item}
-              locale={locale}
-            />
-          ))}
+          <ProjectGroups locale={locale} />
         </section>
         <PageClosing
           title={t("What does your product need to do?")}

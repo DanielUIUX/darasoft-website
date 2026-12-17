@@ -15,15 +15,11 @@ const content = {
   ],
   "/services": [
     "Software Development Services | Darasoft",
-    "Darasoft services: product planning, UI/UX design, web and mobile development, AI and automation, testing and cloud hosting.",
-  ],
-  "/solutions": [
-    "Business Software Solutions | Darasoft",
-    "Software for specific business problems: internal platforms, logistics and fleet, field teams, online stores, automation and client portals.",
+    "Darasoft builds web platforms, mobile apps and online stores. Design, testing, hosting and support come with every project.",
   ],
   "/work": [
     "Selected Work | Darasoft",
-    "Explore Darasoft’s software and product portfolio: fleet operations, custom eCommerce and web media experiences.",
+    "Darasoft Transport, our own TMS platform, and the websites and online stores we built for Pin Tiler, Bulbi de Crini, Misiunea Eldad and Eldad Shop.",
   ],
   "/about": [
     "About Darasoft | Software, Design & Engineering",

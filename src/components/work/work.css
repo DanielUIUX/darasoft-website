@@ -78,7 +78,7 @@
 .fleetInterface {
   background: #fff;
   border: 1px solid #bbcce2;
-  box-shadow: 0 24px 55px rgba(27, 26, 23, 0.08);
+  box-shadow: 0 24px 55px rgba(15, 18, 22, 0.08);
 }
 .fleetChrome {
   padding: 22px 26px;
@@ -415,71 +415,14 @@
 }
 .scopeRow {
   display: grid;
-  grid-template-columns: 60px 1fr 1.2fr;
+  grid-template-columns: 0.8fr 1.2fr;
   gap: 40px;
   padding-block: 40px;
   border-bottom: 1px solid #557095;
 }
-.scopeRow > span {
-  color: #b8d1f2;
-  font-size: 16px;
-}
 .scopeRow p {
   color: #d1ddef;
   margin-bottom: 0;
-}
-.decisionLayout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12%;
-}
-.decision + .decision {
-  margin-top: 45px;
-}
-.productAreas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 40px;
-  font-size: 16px;
-}
-.productAreas span {
-  background: #eaf0f8;
-  padding: 12px 18px;
-}
-.productAreas i {
-  font-style: normal;
-  color: var(--blue);
-}
-.caseCapabilities {
-  background: #eaf0f8;
-  padding-block: var(--section-y-sm);
-}
-.companyPage .caseCapabilities h2 {
-  font-size: 28px;
-}
-.caseCapabilities ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px 40px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--navy);
-}
-.outcomeLayout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 12%;
-}
-.outcomeLayout .sectionMarker {
-  grid-column: 1/-1;
-}
-.outcomeLayout h2 {
-  white-space: pre-line;
 }
 .nextProject {
   padding-block: var(--section-y-sm);
@@ -522,7 +465,6 @@
     padding-inline: 15px;
   }
   .scopeRow {
-    grid-template-columns: 35px 1fr 1fr;
     gap: 25px;
   }
   .caseOverview {
@@ -542,9 +484,7 @@
     display: block;
   }
   .caseHeroSummary,
-  .caseOverview,
-  .decisionLayout,
-  .outcomeLayout {
+  .caseOverview {
     grid-template-columns: 1fr;
     gap: 35px;
   }
@@ -557,10 +497,8 @@
     gap: 0 30px;
   }
   .scopeRow {
-    grid-template-columns: 35px 1fr;
-  }
-  .scopeRow p {
-    grid-column: 2;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .visual-detail .portfolioCanvas {
     min-height: 450px;
@@ -660,5 +598,100 @@
   }
   .nextProject a {
     font-size: 36px;
+  }
+}
+
+/* Real project images (set `cover` / `hero` in src/lib/projects.ts) */
+.portfolioPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper2);
+}
+.portfolioPhoto.visual-detail {
+  max-width: 1120px;
+  margin-inline: auto;
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(15, 18, 22, 0.05),
+    0 40px 80px -40px rgba(15, 18, 22, 0.4);
+}
+.portfolioPhoto img {
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .portfolioPhoto.visual-detail {
+    border-radius: 14px;
+  }
+}
+
+/* Case study: live links and real screenshots */
+.caseLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 24px;
+}
+.caseFacts dd a {
+  display: block;
+  color: var(--blue);
+}
+.companyPage .scopeRow h3 {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+.caseScreens h2 {
+  margin-bottom: 48px;
+}
+.caseScreensGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 48px;
+  align-items: end;
+}
+.caseScreensGrid figure {
+  margin: 0;
+}
+.caseScreensGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.screenDesktop {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 40px 80px -48px rgba(15, 18, 22, 0.45);
+}
+.screenBar {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper2);
+}
+.screenBar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d3d7dd;
+}
+.screenMobile {
+  padding: 10px;
+  border-radius: 40px;
+  background: var(--dark);
+  box-shadow: 0 40px 80px -40px rgba(15, 18, 22, 0.55);
+}
+.screenMobile img {
+  border-radius: 30px;
+}
+@media (max-width: 860px) {
+  .caseScreensGrid {
+    grid-template-columns: 1fr;
+  }
+  .screenMobile {
+    width: min(280px, 80%);
+    justify-self: center;
   }
 }

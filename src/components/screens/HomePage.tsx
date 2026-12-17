@@ -6,12 +6,10 @@ import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { HomepageMotion } from "@/components/home/HomepageMotion";
 import { Hero } from "@/components/home/Hero";
-import { Positioning } from "@/components/home/Positioning";
 import { Services } from "@/components/home/Services";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Partnership } from "@/components/home/Partnership";
 import { Process } from "@/components/home/Process";
-import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
 export default function HomePage({
   locale = "en",
@@ -28,12 +26,10 @@ export default function HomePage({
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero locale={locale} />
-        <Positioning locale={locale} />
-        <Services locale={locale} />
         <SelectedWork locale={locale} />
-        <Partnership locale={locale} />
+        <Services locale={locale} />
         <Process locale={locale} />
-        <About locale={locale} />
+        <Partnership locale={locale} />
         <Contact locale={locale} />
       </main>
       <SiteFooter locale={locale} />
