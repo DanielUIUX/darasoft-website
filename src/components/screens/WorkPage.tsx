@@ -25,7 +25,7 @@ export default function WorkPage({
           <div className="companyHeroBottom" data-reveal>
             <p>
               {t(
-                "Darasoft Transport, our own platform, and the websites and online stores we built for clients.",
+                "Darasoft Transport, our own platform, and the websites, online stores and designs we made for clients.",
               )}
             </p>
             <a

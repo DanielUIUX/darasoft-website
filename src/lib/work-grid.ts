@@ -17,3 +17,10 @@ export const productItems = workGrid.filter(
 export const clientItems = workGrid.filter(
   (item) => item.project.kind === "client",
 );
+export const designItems = workGrid.filter(
+  (item) => item.project.kind === "design",
+);
+/** Homepage selection: projects marked `featured`, in project order. */
+export const featuredItems = workGrid.filter(
+  (item) => item.project.kind !== "product" && item.project.featured,
+);

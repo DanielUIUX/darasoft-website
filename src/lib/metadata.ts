@@ -19,7 +19,7 @@ const content = {
   ],
   "/work": [
     "Selected Work | Darasoft",
-    "Darasoft Transport, our own TMS platform, and the websites and online stores we built for Pin Tiler, Bulbi de Crini, Misiunea Eldad and Eldad Shop.",
+    "Darasoft Transport, our own TMS platform, and the websites, online stores and designs we made for clients such as Pin Tiler, Terrapav, Bulbi de Crini and Kriptomat.",
   ],
   "/about": [
     "About Darasoft | Software, Design & Engineering",
