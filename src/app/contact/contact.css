@@ -5,9 +5,9 @@
 }
 .companyPage .contactPage .contactIntro h1 {
   margin: 20px 0 0;
-  font-size: var(--fs-h1);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(48px, 5.4vw, 78px);
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-wrap: initial;
 }
 .companyPage .contactPage .contactIntro p {
@@ -15,4 +15,36 @@
 }
 .companyPage .contactPage .status {
   margin: 0;
+}
+.companyPage .contactNext {
+  margin-top: 48px;
+}
+.companyPage .contactNext h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.companyPage .contactNext ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+}
+.companyPage .contactNext li {
+  counter-increment: next;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  margin: 0;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.companyPage .contactNext li::before {
+  content: counter(next);
+  font-weight: 700;
+  color: var(--blue);
 }

@@ -1,30 +1,11 @@
-export type TeamMember = { name: string; role: string; bio: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  /** One or two sentences, written by the person or approved by them. */
+  bio: string;
+  /** Portrait, 4:5 (1200 × 1500 px). Put it in public/team/, e.g. "/team/daniel.jpg". */
+  photo?: string;
+};
 // Add verified team profiles here; the page never generates placeholder people.
+// The Team section stays hidden while this list is empty.
 export const teamMembers: readonly TeamMember[] = [];
-
-export const disciplines = [
-  {
-    name: "Strategy & product",
-    text: "We work out what the first useful version must include and what can wait.",
-  },
-  {
-    name: "UX & interface design",
-    text: "Flows, prototypes and the final interface, designed so developers can build them as drawn.",
-  },
-  {
-    name: "Software engineering",
-    text: "Web platforms, mobile apps and the connections between them and your existing systems.",
-  },
-  {
-    name: "Quality assurance",
-    text: "We test the flows people depend on and check that new changes don’t break old ones.",
-  },
-  {
-    name: "AI & automation",
-    text: "Automating repetitive work, with clear rules for what a person still has to check.",
-  },
-  {
-    name: "Cloud & operations",
-    text: "Hosting, deployments and backups, planned from the start of the project.",
-  },
-] as const;

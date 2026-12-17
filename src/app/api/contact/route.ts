@@ -63,7 +63,7 @@ export async function POST(request: Request) {
   const fields = [
     ["Name", name],
     ["Company", company || "Not provided"],
-    ["Work email", email],
+    ["Email", email],
     ["Project type", projectType],
     ["Message", message],
   ];

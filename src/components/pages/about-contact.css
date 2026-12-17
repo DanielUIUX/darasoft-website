@@ -1,123 +1,101 @@
 .aboutPosition {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 25px 12%;
+  gap: 32px 12%;
   border-top: 1px solid var(--line);
 }
-.aboutPosition > .sectionMarker {
-  grid-column: 1/-1;
+.aboutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-top: 36px;
 }
-.aboutWhite {
-  background: #fff;
+
+/* Team: hidden until src/lib/company.ts has real people */
+.aboutTeam {
+  background: var(--paper2);
 }
-.aboutWorkHeading {
-  max-width: 750px;
-  margin-bottom: 60px;
-}
-.aboutSteps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.aboutSteps li {
-  display: grid;
-  grid-template-columns: 50px 1fr 1.2fr;
-  gap: 30px;
-  border-top: 1px solid var(--line);
-  padding-block: 35px;
-  margin: 0;
-}
-.aboutSteps li > span {
-  font-size: 16px;
-  color: var(--blue);
-}
-.aboutSteps p {
-  margin-bottom: 0;
-}
-.aboutDisciplines {
-  background: var(--navy);
-  color: #fff;
-}
-.aboutDisciplines .sectionMarker {
-  color: #b8d1f2;
-}
-.aboutDisciplines > .shell {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12%;
-}
-.disciplineList > div {
-  padding-block: 28px;
-  border-top: 1px solid #567196;
-}
-.disciplineList p {
-  color: #d1ddef;
-  margin-bottom: 0;
-}
-.companyPage .disciplineList h3 {
-  font-size: 28px;
+.aboutTeamHead {
+  margin-bottom: 56px;
 }
 .teamProfiles {
   display: grid;
-  gap: 40px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.teamProfiles article {
-  border-top: 1px solid var(--line);
-  padding-top: 30px;
+.teamProfile h3 {
+  margin: 24px 0 4px;
+  font-size: var(--fs-h3);
+}
+.teamProfile .teamRole {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.teamProfile p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.teamPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e3e6ea;
+  display: grid;
+  place-items: center;
+}
+.teamPhoto img {
+  object-fit: cover;
+}
+.teamPhoto > span {
+  font-size: 72px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.aboutPrinciplesBand {
+  background: var(--dark);
+  color: #fff;
+}
+.aboutPrinciplesBand .sectionMarker {
+  color: rgba(255, 255, 255, 0.6);
 }
 .aboutPrinciples {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12%;
+  gap: 48px 12%;
+}
+.aboutPrinciple {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 24px;
 }
 .aboutPrinciple + .aboutPrinciple {
-  margin-top: 48px;
+  margin-top: 40px;
 }
-.aboutCapabilities {
-  background: #eaf0f8;
+.aboutPrinciple h3 {
+  font-size: var(--fs-h3);
+  margin-bottom: 12px;
 }
-.aboutCapabilities ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 8%;
-  margin: 45px 0 0;
+.companyPage .aboutPrinciple p {
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 0;
 }
-.aboutCapabilities li {
-  margin: 0;
-  border-top: 1px solid #c3d2e5;
-}
-.aboutCapabilities a {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 23px;
-  font-size: 18px;
-  font-weight: 700;
-}
-.aboutCapabilities a > span {
-  flex-shrink: 0;
-  color: var(--blue);
+
+@media (max-width: 1024px) {
+  .teamProfiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 860px) {
   .aboutPosition,
-  .aboutDisciplines > .shell,
   .aboutPrinciples {
     grid-template-columns: 1fr;
     gap: 35px;
   }
-  .aboutSteps li {
-    grid-template-columns: 35px 1fr;
-    gap: 20px;
-  }
-  .aboutSteps li p {
-    grid-column: 2;
-  }
 }
 @media (max-width: 560px) {
-  .aboutCapabilities ul,
   .teamProfiles {
     grid-template-columns: 1fr;
   }

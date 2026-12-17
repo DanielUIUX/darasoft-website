@@ -1,6 +1,8 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
+import Image from "next/image";
+import "./work.css";
 export function ProjectVisual({
   project,
   detail = false,
@@ -12,6 +14,25 @@ export function ProjectVisual({
   locale?: Locale;
 }) {
   const t = getTranslator(locale);
+  const image = detail ? (project.hero ?? project.cover) : project.cover;
+  if (image) {
+    return (
+      <figure
+        className={`portfolioVisual portfolioPhoto${detail ? " visual-detail" : ""}`}
+      >
+        <Image
+          src={image}
+          alt={t(project.name)}
+          fill
+          sizes={
+            detail
+              ? "(max-width: 1440px) 100vw, 1440px"
+              : "(max-width: 860px) 100vw, 60vw"
+          }
+        />
+      </figure>
+    );
+  }
   return (
     <figure
       className={`portfolioVisual visual-${project.visual}${detail ? " visual-detail" : ""}`}
@@ -120,13 +141,7 @@ export function ProjectVisual({
           ),
         )}
       </div>
-      <figcaption>
-        {t(
-          project.visual === "transport"
-            ? "Illustration based on the concept."
-            : "Illustration.",
-        )}
-      </figcaption>
+      <figcaption>{t("Illustration.")}</figcaption>
     </figure>
   );
 }

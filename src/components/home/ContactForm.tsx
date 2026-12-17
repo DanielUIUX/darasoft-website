@@ -263,7 +263,7 @@ export function ContactForm() {
               {error("name")}
             </div>
             <div className="field">
-              <label htmlFor={fieldId("email")}>{t("Work email")}</label>
+              <label htmlFor={fieldId("email")}>{t("Email")}</label>
               <input
                 id={fieldId("email")}
                 name="email"

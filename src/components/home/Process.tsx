@@ -11,12 +11,16 @@ export function Process({
       <div className="shell">
         <div className="processHead">
           <div data-reveal="">
-            <p className="eyebrow">{t("Process")}</p>
-            <h2 className="sectionTitle">{t("How a project runs")}</h2>
+            <p className="eyebrow">{t("How we work")}</p>
+            <h2 className="sectionTitle">
+              {t(
+                "A small team. You talk to the people who build your product.",
+              )}
+            </h2>
           </div>
           <p className="bodyMd" data-reveal="right">
             {t(
-              "Every project goes through the same five stages; only how long each one takes changes.",
+              "No account managers in between and no passing the project from one supplier to another: design, development, testing and hosting stay with us.",
             )}
           </p>
         </div>
