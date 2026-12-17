@@ -3,7 +3,6 @@ import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { localizedPath } from "@/lib/i18n";
 import { useLocale, useTranslator } from "@/components/i18n/LocaleProvider";
 
-import { Ticker } from "./TickerTrack";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -122,7 +121,7 @@ export function SiteHeader({
           <LanguageSwitcher />
           <Link className="cta" href={localizedPath(contactHref, locale)}>
             {t("Start a project ")}
-            <span>{"\u2197"}</span>
+            <span>{"\u2192"}</span>
           </Link>
         </div>
         <LanguageSwitcher className="mobileHeaderLang" />
@@ -161,32 +160,32 @@ export function SiteHeader({
               <Link href={localizedPath("/", locale)}>
                 <span>{"01"}</span>
                 <strong>{t("Home")}</strong>
-                <b>{"\u2197"}</b>
+                <b>{"\u2192"}</b>
               </Link>
               <Link href={localizedPath("/services", locale)}>
                 <span>{"02"}</span>
                 <strong>{t("Services")}</strong>
-                <b>{"\u2197"}</b>
+                <b>{"\u2192"}</b>
               </Link>
               <Link href={localizedPath("/solutions", locale)}>
                 <span>{"03"}</span>
                 <strong>{t("Solutions")}</strong>
-                <b>{"\u2197"}</b>
+                <b>{"\u2192"}</b>
               </Link>
               <Link href={localizedPath("/work", locale)}>
                 <span>{"04"}</span>
                 <strong>{t("Work")}</strong>
-                <b>{"\u2197"}</b>
+                <b>{"\u2192"}</b>
               </Link>
               <Link href={localizedPath("/about", locale)}>
                 <span>{"05"}</span>
                 <strong>{t("About")}</strong>
-                <b>{"\u2197"}</b>
+                <b>{"\u2192"}</b>
               </Link>
               <Link href={localizedPath(contactHref, locale)}>
                 <span>{"06"}</span>
                 <strong>{t("Contact")}</strong>
-                <b>{"\u2197"}</b>
+                <b>{"\u2192"}</b>
               </Link>
             </div>
             <div className="mobileSecondary">
@@ -211,7 +210,7 @@ export function SiteHeader({
                 href={localizedPath(contactHref, locale)}
               >
                 {t("Start a project ")}
-                <span>{"\u2197"}</span>
+                <span>{"\u2192"}</span>
               </Link>
             </div>
           </div>
@@ -222,24 +221,8 @@ export function SiteHeader({
             href={localizedPath(contactHref, locale)}
           >
             {t("Start a project ")}
-            <span aria-hidden="true">{"\u2197"}</span>
+            <span aria-hidden="true">{"\u2192"}</span>
           </Link>
-          <div className="mobileMenuRail" aria-hidden="true">
-            <Ticker
-              trackClass="menuTickerTrack"
-              setClass="menuTickerSet"
-              items={[
-                "Darasoft",
-                "SOFTWARE",
-                "PRODUCT DESIGN",
-                "ENGINEERING",
-                "QA",
-                "CLOUD",
-                "AI",
-                "AUTOMATION",
-              ].map(t)}
-            />
-          </div>
         </div>
       </nav>
     </header>

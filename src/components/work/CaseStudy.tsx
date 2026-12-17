@@ -186,7 +186,7 @@ export function CaseStudy({
             <p className="sectionMarker">{t("Next project")}</p>
             <Link href={localizedPath(`/work/${next.slug}`, locale)}>
               <span>{t(next.name)}</span>
-              <span aria-hidden="true">{"\u2197"}</span>
+              <span aria-hidden="true">{"\u2192"}</span>
             </Link>
             <p>{t(next.type)}</p>
           </div>

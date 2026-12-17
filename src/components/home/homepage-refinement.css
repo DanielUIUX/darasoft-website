@@ -105,7 +105,7 @@ html.lenis {
   .mobileHeaderLang a {
     color: var(--navy);
     font-size: 16px;
-    font-weight: 750;
+    font-weight: 700;
   }
   .mobileHeaderLang span {
     color: #7c8ba0;
@@ -172,7 +172,7 @@ html.lenis {
       max(14px, env(safe-area-inset-left, 0px));
     padding-inline: 18px;
     font-size: 18px !important;
-    font-weight: 800;
+    font-weight: 700;
   }
   .mobileMenuRail {
     position: static;
@@ -192,12 +192,12 @@ html.lenis {
     bottom: calc(128px + env(safe-area-inset-bottom, 0px));
     left: 0;
     height: 34px;
-    background: linear-gradient(transparent, rgba(7, 21, 41, 0.78));
+    background: linear-gradient(transparent, rgba(23, 22, 20, 0.78));
     pointer-events: none;
   }
   .mobilePanel,
   .siteHeader.open .mobilePanel {
-    background: #071529;
+    background: var(--dark);
   }
   .mobileMenuBottom {
     display: block;

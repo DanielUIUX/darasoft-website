@@ -40,7 +40,7 @@ export function ProjectFeature({
           href={localizedPath(`/work/${project.slug}`, locale)}
         >
           {t("View case study ")}
-          <span aria-hidden="true">{"\u2197"}</span>
+          <span aria-hidden="true">{"\u2192"}</span>
         </Link>
       </div>
     </article>

@@ -5,9 +5,9 @@
 }
 .companyPage .contactPage .contactIntro h1 {
   margin: 20px 0 0;
-  font-size: clamp(48px, 5.2vw, 78px);
-  line-height: 0.98;
-  letter-spacing: -0.058em;
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: initial;
 }
 .companyPage .contactPage .contactIntro p {

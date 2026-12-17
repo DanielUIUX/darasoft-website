@@ -53,7 +53,7 @@ export default function ServicesPage({
                 {index + 1}
               </span>
               {t(label)}
-              <span aria-hidden="true">{"\u2197"}</span>
+              <span aria-hidden="true">{"\u2192"}</span>
             </a>
           ))}
         </nav>
@@ -257,7 +257,7 @@ export default function ServicesPage({
               href={localizedPath("/solutions", locale)}
             >
               {t("See solutions by industry ")}
-              <span aria-hidden="true">{"\u2197"}</span>
+              <span aria-hidden="true">{"\u2192"}</span>
             </Link>
           </div>
         </div>

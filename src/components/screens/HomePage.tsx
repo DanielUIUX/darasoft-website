@@ -5,7 +5,6 @@ import "@/components/home/homepage-refinement.css";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { HomepageMotion } from "@/components/home/HomepageMotion";
-import { CapabilityRibbon, DeliveryRail } from "@/components/home/Ticker";
 import { Hero } from "@/components/home/Hero";
 import { Positioning } from "@/components/home/Positioning";
 import { Services } from "@/components/home/Services";
@@ -29,10 +28,8 @@ export default function HomePage({
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero locale={locale} />
-        <CapabilityRibbon locale={locale} />
         <Positioning locale={locale} />
         <Services locale={locale} />
-        <DeliveryRail locale={locale} />
         <SelectedWork locale={locale} />
         <Partnership locale={locale} />
         <Process locale={locale} />

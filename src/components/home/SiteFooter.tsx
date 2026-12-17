@@ -2,7 +2,6 @@ import { getTranslator } from "@/lib/translations";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { MotionControl } from "./MotionControl";
-import { Ticker } from "./TickerTrack";
 import Link from "next/link";
 import Image from "next/image";
 export function SiteFooter({
@@ -41,7 +40,7 @@ export function SiteFooter({
             href={localizedPath(contactHref, locale)}
           >
             {t("Start a project ")}
-            <span>{"\u2197"}</span>
+            <span>{"\u2192"}</span>
           </Link>
         </div>
         <div className="footerCols">
@@ -88,27 +87,6 @@ export function SiteFooter({
             <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
           </div>
         </div>
-      </div>
-      <div
-        className="footerSignal"
-        role="region"
-        aria-label={t("Darasoft capabilities")}
-        tabIndex={0}
-      >
-        <Ticker
-          trackClass="footerSignalTrack"
-          setClass="footerSignalSet"
-          items={[
-            <strong key="brand">{t("Darasoft")}</strong>,
-            "SOFTWARE",
-            "PRODUCT DESIGN",
-            "ENGINEERING",
-            "QA",
-            "CLOUD",
-            "AI",
-            "AUTOMATION",
-          ].map(t)}
-        />
       </div>
       <div className="shell footerBottom">
         <div className="footerStatus">

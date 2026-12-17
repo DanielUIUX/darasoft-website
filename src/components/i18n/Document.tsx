@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Schibsted_Grotesk } from "next/font/google";
 import type { Locale } from "@/lib/i18n";
 import { dictionaries } from "@/lib/translations";
 import { clientMessageKeys } from "@/lib/locales/client-keys";
@@ -6,6 +7,12 @@ import { LocaleProvider } from "./LocaleProvider";
 import { RouteScrollReset } from "@/components/navigation/RouteScrollReset";
 import "@/app/globals.css";
 import "./locale.css";
+
+const sans = Schibsted_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-sans",
+});
 export function Document({
   locale,
   children,
@@ -17,7 +24,7 @@ export function Document({
     clientMessageKeys.map((key) => [key, dictionaries[locale][key]]),
   );
   return (
-    <html lang={locale}>
+    <html lang={locale} className={sans.variable}>
       <body id="top">
         <LocaleProvider locale={locale} messages={messages}>
           <RouteScrollReset />

@@ -28,7 +28,7 @@ export function Hero({
             <div className="heroActions">
               <Link className="cta" href={localizedPath("/contact", locale)}>
                 {t("Start a project ")}
-                <span>{"\u2197"}</span>
+                <span>{"\u2192"}</span>
               </Link>
               <Link className="textLink" href={localizedPath("/work", locale)}>
                 {t("See our projects ")}

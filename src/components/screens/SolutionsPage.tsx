@@ -24,7 +24,7 @@ function Capabilities({
           <li key={id}>
             <Link href={localizedPath(`/services#${id}`, locale)}>
               {t(label)}
-              {" \u2197"}
+              {" \u2192"}
             </Link>
           </li>
         ))}
@@ -196,7 +196,7 @@ export default function SolutionsPage({
                 {i + 1}
               </span>
               <strong>{t(label)}</strong>
-              <span aria-hidden="true">{"\u2197"}</span>
+              <span aria-hidden="true">{"\u2192"}</span>
             </li>
           ))}
         </ol>
