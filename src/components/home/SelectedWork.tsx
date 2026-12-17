@@ -19,12 +19,12 @@ export function SelectedWork({
           </div>
           <p className="bodyMd" data-reveal="right">
             {t(
-              "Our own transport platform, plus the websites and online stores we built for clients.",
+              "Our own transport platform, plus websites, online stores and designs we made for clients.",
             )}
           </p>
         </div>
       </div>
-      <ProjectGroups level={3} locale={locale} />
+      <ProjectGroups level={3} selection locale={locale} />
     </section>
   );
 }

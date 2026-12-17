@@ -695,3 +695,39 @@
     justify-self: center;
   }
 }
+.screenPage {
+  overflow: hidden;
+  max-height: 760px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 40px 80px -48px rgba(15, 18, 22, 0.45);
+}
+.screenPage img {
+  object-fit: cover;
+  object-position: top;
+}
+@media (max-width: 860px) {
+  .screenPage {
+    width: min(340px, 90%);
+    justify-self: center;
+  }
+}
+.nextProject a > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .nextProject a {
+    font-size: 30px;
+  }
+}
+/* Long one-word project names (BlueberryCurrant) must fit a phone screen. */
+.companyPage .caseHero h1 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .companyPage .caseHero h1 {
+    font-size: min(48px, 9.5vw);
+  }
+}

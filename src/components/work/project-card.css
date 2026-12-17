@@ -232,3 +232,23 @@ html[data-motion-paused="true"] .projectCardVisual .portfolioPhoto img {
 .workGrid.projectGrid.projectGridSingle {
   grid-template-columns: minmax(0, 1fr);
 }
+.projectGroupMore {
+  width: var(--shell);
+  margin: 56px auto 0;
+}
+.projectGroupMore a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid currentColor;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.projectGroupMore a span {
+  transition: transform 0.3s var(--ease-fluid);
+}
+.projectGroupMore a:hover span {
+  transform: translateX(4px);
+}

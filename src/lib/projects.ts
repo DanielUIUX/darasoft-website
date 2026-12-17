@@ -3,9 +3,14 @@ export type ProjectLink = { label: string; href: string };
 export type Project = {
   slug: string;
   name: string;
-  /** "product": built and sold by Darasoft. "client": built for a client. */
-  kind: "product" | "client";
-  status: "Darasoft product" | "Client project";
+  /**
+   * "product": built and sold by Darasoft. "client": designed and built for a
+   * client. "design": design work only, with no link to the live site.
+   */
+  kind: "product" | "client" | "design";
+  status: "Darasoft product" | "Client project" | "Design project";
+  /** Shown in the homepage selection. */
+  featured?: boolean;
   type: string;
   summary: string;
   /** Short line used on the project cards. */
@@ -17,7 +22,8 @@ export type Project = {
   /** Wide image for the top of the case study, 2:1. Falls back to cover. */
   hero?: string;
   /** Real screenshots shown on the case study page. */
-  screens?: { desktop: string; mobile: string };
+  /** Desktop screenshot, plus a phone screenshot or the full page design. */
+  screens?: { desktop: string; mobile?: string; page?: string };
   links?: readonly ProjectLink[];
   client?: string;
   role: string;
@@ -34,6 +40,14 @@ const images = (slug: string) => ({
   screens: {
     desktop: `/work/${slug}-desktop.jpg`,
     mobile: `/work/${slug}-mobile.jpg`,
+  },
+});
+
+const designImages = (slug: string) => ({
+  cover: `/work/${slug}-cover.jpg`,
+  screens: {
+    desktop: `/work/${slug}-desktop.jpg`,
+    page: `/work/${slug}-page.jpg`,
   },
 });
 
@@ -80,6 +94,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pin-tiler",
+    featured: true,
     name: "Pin Tiler",
     kind: "client",
     status: "Client project",
@@ -117,6 +132,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "bulbi-de-crini",
+    featured: true,
     name: "Bulbi de Crini",
     kind: "client",
     status: "Client project",
@@ -208,6 +224,282 @@ export const projects: readonly Project[] = [
       },
     ],
   },
+  {
+    slug: "terrapav",
+    name: "Terrapav",
+    kind: "client",
+    status: "Client project",
+    featured: true,
+    type: "Presentation website for a concrete products maker",
+    summary:
+      "The website of a maker of paving stones, concrete blocks and curbs from Ciprian Porumbescu, Suceava.",
+    cardText: "Paving stones, blocks and curbs, with quick offer requests.",
+    visual: "tiles",
+    ...images("terrapav"),
+    links: [{ label: "terrapav.ro", href: "https://terrapav.ro/" }],
+    client: "TerraPav, Ciprian Porumbescu (Suceava)",
+    role: "Design and development",
+    stack: ["WordPress"],
+    capabilities: ["Website", "UI/UX", "Development"],
+    overview:
+      "TerraPav makes paving stones, concrete blocks and curbs in Ciprian Porumbescu, Suceava. We designed and built its presentation website.",
+    built: [
+      {
+        title: "The products",
+        text: "The range of paving stones, concrete blocks and curbs, with photos of finished work.",
+      },
+      {
+        title: "Offer requests",
+        text: "Buttons for requesting an offer that lead straight to the contact details: phone, email and address.",
+      },
+      {
+        title: "How they work",
+        text: "A three-step section that explains how the company works with its clients.",
+      },
+    ],
+  },
+  {
+    slug: "blueberrycurrant",
+    name: "BlueberryCurrant",
+    kind: "client",
+    status: "Client project",
+    type: "Website for a frozen berry supplier",
+    summary:
+      "The English website of a supplier of IQF frozen and fresh berries for food processors across Europe.",
+    cardText: "Frozen and fresh berries for industrial buyers across Europe.",
+    visual: "botanical",
+    ...images("blueberrycurrant"),
+    links: [
+      { label: "blueberrycurrant.com", href: "https://blueberrycurrant.com/" },
+    ],
+    role: "Design and development",
+    stack: ["WordPress"],
+    capabilities: ["Website", "UI/UX", "Development"],
+    overview:
+      "Blueberry Currant Export supplies IQF frozen and fresh blueberries and currants to food processing, juice and manufacturing companies across Europe, for wholesale and industrial buyers only. We designed and built its website in English.",
+    built: [
+      {
+        title: "The catalogue",
+        text: "Frozen and fresh products, packed in 10, 15 and 20 kg cartons and on pallets.",
+      },
+      {
+        title: "Quote requests",
+        text: "Buttons for requesting a quote across the site, with a custom offer promised within 24 hours.",
+      },
+      {
+        title: "For industrial buyers",
+        text: "Pages that explain who the company supplies and where its products are used, plus answers to common questions.",
+      },
+    ],
+  },
+  {
+    slug: "kriptomat",
+    name: "Kriptomat",
+    kind: "design",
+    status: "Design project",
+    featured: true,
+    type: "Website design for a crypto platform",
+    summary:
+      "The design of a presentation website for a platform where people buy, sell and store cryptocurrencies.",
+    cardText:
+      "A dark website for a crypto platform, made for first-time buyers.",
+    visual: "media",
+    ...designImages("kriptomat"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Web design"],
+    overview:
+      "Kriptomat lets people buy, sell and manage digital assets. We designed its presentation website: a dark interface aimed at people buying crypto for the first time, with the web and mobile apps shown side by side.",
+    built: [
+      {
+        title: "The home page",
+        text: "Prices for the main coins, the app on phone and desktop, and buttons to start or download the app.",
+      },
+      {
+        title: "First steps",
+        text: "Sections that explain how to start in three steps and what the platform offers: a wallet, rewards and secure storage.",
+      },
+    ],
+  },
+  {
+    slug: "storytimes",
+    name: "StoryTimes",
+    kind: "design",
+    status: "Design project",
+    type: "Design for a personalised children's books store",
+    summary:
+      "The design of an online store where parents order books in which their child is the hero, illustrated with AI.",
+    cardText: "Personalised children's books, illustrated with AI.",
+    visual: "media",
+    ...designImages("storytimes"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Online store"],
+    overview:
+      "StoryTimes turns photos of a child into the illustrations of a storybook, delivered as a printable PDF. We designed its online store.",
+    built: [
+      {
+        title: "The product page",
+        text: "A preview of the book, the price, details about delivery and size, and secure payment.",
+      },
+      {
+        title: "How it works",
+        text: "Three steps: upload photos, let the AI create the illustrations, receive the book by email.",
+      },
+    ],
+  },
+  {
+    slug: "homebag",
+    name: "HomeBag",
+    kind: "design",
+    status: "Design project",
+    type: "Property listing platform design",
+    summary:
+      "The design of a real estate platform with property listings, filters and a page for each property.",
+    cardText: "Property listings with filters, for a real estate agency.",
+    visual: "media",
+    ...designImages("homebag"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Web platform"],
+    overview:
+      "HomeBag is a real estate agency that sells and manages properties. We designed its web platform for desktop and mobile.",
+    built: [
+      {
+        title: "The listings",
+        text: "A property grid with filters by region, type and price, and a page for each property with a photo gallery, price and amenities.",
+      },
+      {
+        title: "The agency",
+        text: "Sections for the agency's services, client reviews and a contact form.",
+      },
+    ],
+  },
+  {
+    slug: "aventage-travel",
+    name: "Aventage Travel",
+    kind: "design",
+    status: "Design project",
+    type: "Travel agency website design",
+    summary:
+      "The design of a website for a travel agency, with tours, destinations and a booking search.",
+    cardText: "Tours, destinations and a booking search for a travel agency.",
+    visual: "media",
+    ...designImages("aventage-travel"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Web design"],
+    overview:
+      "Aventage Travel is a travel agency. We designed its website, from the booking search on the home page to the tours, partners and client reviews.",
+    built: [
+      {
+        title: "The booking search",
+        text: "A search on the home page for departure, destination, dates, guests and cabin class.",
+      },
+      {
+        title: "Tours and trust",
+        text: "Featured tours with prices, the agency's partners, its advantages and client reviews.",
+      },
+    ],
+  },
+  {
+    slug: "skillforgehub",
+    name: "SkillForgeHub",
+    kind: "design",
+    status: "Design project",
+    type: "Online learning platform design",
+    summary:
+      "The design of an online learning platform with courses, instructors and memberships.",
+    cardText: "Courses, instructors and memberships for an online school.",
+    visual: "media",
+    ...designImages("skillforgehub"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Web platform"],
+    overview:
+      "SkillForgeHub is an online learning platform. We designed its website, for desktop and mobile.",
+    built: [
+      {
+        title: "The courses",
+        text: "Course categories, course cards with price and rating, and instructor profiles.",
+      },
+      {
+        title: "Memberships",
+        text: "Monthly and yearly membership plans, with a discount for paying yearly.",
+      },
+    ],
+  },
+  {
+    slug: "luxury-watch",
+    name: "Luxury Watch",
+    kind: "design",
+    status: "Design project",
+    type: "Online watch store design",
+    summary: "The design of an online store for premium watches.",
+    cardText: "An online store for premium watches, built around the photos.",
+    visual: "media",
+    ...designImages("luxury-watch"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Online store"],
+    overview:
+      "We designed an online store for premium watches, built around large product photos, for desktop and mobile.",
+    built: [
+      {
+        title: "The catalogue",
+        text: "Product cards with price and rating, separate lists for men and women, and a featured collection.",
+      },
+      {
+        title: "Offers",
+        text: "Promotions, discount codes and shopping benefits on the home page.",
+      },
+    ],
+  },
+  {
+    slug: "pc-generations",
+    name: "PC Generations",
+    kind: "design",
+    status: "Design project",
+    type: "Electronics store design",
+    summary:
+      "The design of an online store for laptops, phones, tablets and gadgets.",
+    cardText: "Laptops, phones and gadgets, in a dark online store.",
+    visual: "media",
+    ...designImages("pc-generations"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Online store"],
+    overview:
+      "PC Generations sells laptops, smartphones, tablets and gadgets online. We designed its store.",
+    built: [
+      {
+        title: "Navigation",
+        text: "Categories for gaming, office, mobile, gadgets and components, plus best sellers and promotions.",
+      },
+      {
+        title: "Product cards",
+        text: "Cards with the price, the discount and a quick add-to-cart button.",
+      },
+    ],
+  },
+  {
+    slug: "furniture-shop",
+    name: "Furniture Shop",
+    kind: "design",
+    status: "Design project",
+    type: "Furniture store design",
+    summary: "The design of an online furniture store, organised by room.",
+    cardText: "Furniture collections, shown in furnished rooms.",
+    visual: "media",
+    ...designImages("furniture-shop"),
+    role: "UI/UX design",
+    capabilities: ["UI/UX", "Online store"],
+    overview:
+      "We designed an online furniture store for desktop and mobile, where the products are shown in furnished rooms.",
+    built: [
+      {
+        title: "The rooms",
+        text: "Room photos with markers on each piece of furniture, such as the sofa, the table or the chair.",
+      },
+      {
+        title: "Collections",
+        text: "Collections by room and by style, from tables to bedrooms.",
+      },
+    ],
+  },
 ];
 
 export const products = projects.filter(
@@ -215,6 +507,9 @@ export const products = projects.filter(
 );
 export const clientProjects = projects.filter(
   (project) => project.kind === "client",
+);
+export const designProjects = projects.filter(
+  (project) => project.kind === "design",
 );
 
 export function getProject(slug: string) {

@@ -142,7 +142,9 @@ export function CaseStudy({
             aria-labelledby="screens-title"
           >
             <h2 id="screens-title" data-reveal>
-              {t("Desktop and mobile.")}
+              {t(
+                project.screens.mobile ? "Desktop and mobile." : "The design.",
+              )}
             </h2>
             <div className="caseScreensGrid">
               <figure className="screenDesktop" data-reveal>
@@ -159,15 +161,28 @@ export function CaseStudy({
                   sizes="(max-width: 860px) 100vw, 70vw"
                 />
               </figure>
-              <figure className="screenMobile" data-reveal>
-                <Image
-                  src={project.screens.mobile}
-                  alt={`${t(project.name)}: ${t("mobile version")}`}
-                  width={390}
-                  height={844}
-                  sizes="(max-width: 860px) 60vw, 300px"
-                />
-              </figure>
+              {project.screens.mobile && (
+                <figure className="screenMobile" data-reveal>
+                  <Image
+                    src={project.screens.mobile}
+                    alt={`${t(project.name)}: ${t("mobile version")}`}
+                    width={390}
+                    height={844}
+                    sizes="(max-width: 860px) 60vw, 300px"
+                  />
+                </figure>
+              )}
+              {project.screens.page && (
+                <figure className="screenPage" data-reveal>
+                  <Image
+                    src={project.screens.page}
+                    alt={`${t(project.name)}: ${t("more of the page design")}`}
+                    width={656}
+                    height={1736}
+                    sizes="(max-width: 860px) 80vw, 300px"
+                  />
+                </figure>
+              )}
             </div>
           </section>
         )}
