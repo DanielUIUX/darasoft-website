@@ -46,7 +46,7 @@ export function ProjectLink({
   const t = getTranslator(locale);
   return (
     <Link className="companyAction" href={localizedPath("/#contact", locale)}>
-      {t(children)} <span aria-hidden="true">{"\u2197"}</span>
+      {t(children)} <span aria-hidden="true">{"\u2192"}</span>
     </Link>
   );
 }
@@ -91,7 +91,7 @@ export function InterfaceFlow({
     >
       <div className="interfaceBar" aria-hidden="true">
         <span>{t(label)}</span>
-        <span>{"\u2197"}</span>
+        <span>{"\u2192"}</span>
       </div>
       <ol aria-hidden="true">
         {steps.map((step, index) => (

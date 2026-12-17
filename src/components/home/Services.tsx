@@ -38,7 +38,7 @@ export function Services({
             )}
           </p>
           <Link href={localizedPath("/contact", locale)}>
-            {t("Write to us ↗")}
+            {t("Write to us →")}
           </Link>
         </div>
       </div>

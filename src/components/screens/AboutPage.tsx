@@ -33,7 +33,7 @@ export default function AboutPage({
               href={localizedPath("/contact", locale)}
             >
               {t("Write to us ")}
-              <span aria-hidden="true">{"\u2197"}</span>
+              <span aria-hidden="true">{"\u2192"}</span>
             </Link>
           </div>
         </section>
@@ -208,7 +208,7 @@ export default function AboutPage({
                 <li key={id} data-reveal>
                   <Link href={localizedPath(`/services#${id}`, locale)}>
                     {t(label)}
-                    <span aria-hidden="true">{"\u2197"}</span>
+                    <span aria-hidden="true">{"\u2192"}</span>
                   </Link>
                 </li>
               ))}
@@ -233,7 +233,7 @@ export default function AboutPage({
               href={localizedPath("/contact", locale)}
             >
               {t("Start a project ")}
-              <span aria-hidden="true">{"\u2197"}</span>
+              <span aria-hidden="true">{"\u2192"}</span>
             </Link>
           </div>
         </section>

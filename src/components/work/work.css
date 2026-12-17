@@ -5,7 +5,7 @@
   padding-bottom: 70px;
 }
 .projectFeature {
-  padding-block: 70px;
+  padding-block: var(--section-y-sm);
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -16,9 +16,9 @@
   padding-block: 20px;
 }
 .companyPage .projectFeature .projectType {
-  color: var(--blue);
-  font-size: 16px;
-  font-weight: 700;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
 }
 .feature-transport {
   grid-template-columns: 1fr;
@@ -78,7 +78,7 @@
 .fleetInterface {
   background: #fff;
   border: 1px solid #bbcce2;
-  box-shadow: 0 24px 55px #04234f15;
+  box-shadow: 0 24px 55px rgba(27, 26, 23, 0.08);
 }
 .fleetChrome {
   padding: 22px 26px;
@@ -92,7 +92,7 @@
 }
 .fleetChrome strong {
   font-size: 22px;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 .fleetBody {
   display: grid;
@@ -224,8 +224,8 @@
   font-size: 16px;
 }
 .tileProduct strong {
-  font-size: clamp(28px, 3vw, 48px);
-  letter-spacing: -0.045em;
+  font-size: var(--fs-h2);
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 .tileSwatches {
@@ -259,9 +259,9 @@
 }
 .botanicalComposition strong {
   position: relative;
-  font-size: clamp(48px, 5vw, 78px);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 .botanicalShape {
   position: absolute;
@@ -321,9 +321,9 @@
   border-block: 1px solid #718ba9;
 }
 .mediaFrame strong {
-  font-size: clamp(36px, 5vw, 76px);
+  font-size: var(--fs-h1);
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
 }
 .mediaSymbol {
   font-size: 76px;
@@ -346,9 +346,9 @@
   font-size: 22px;
 }
 .caseHeroSummary > p:first-child {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
 }
 .visual-detail .portfolioCanvas {
   min-height: 570px;
@@ -454,7 +454,7 @@
 }
 .caseCapabilities {
   background: #eaf0f8;
-  padding-block: 65px;
+  padding-block: var(--section-y-sm);
 }
 .companyPage .caseCapabilities h2 {
   font-size: 28px;
@@ -482,7 +482,7 @@
   white-space: pre-line;
 }
 .nextProject {
-  padding-block: 65px;
+  padding-block: var(--section-y-sm);
   background: #fff;
   border-block: 1px solid var(--line);
 }
@@ -491,9 +491,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 30px;
-  font-size: clamp(36px, 5vw, 76px);
+  font-size: var(--fs-h1);
   line-height: 1.1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
   font-weight: 700;
   color: var(--blue);
 }
@@ -568,7 +568,7 @@
 }
 @media (max-width: 560px) {
   .projectFeature {
-    padding-block: 45px;
+    padding-block: var(--section-y-sm);
   }
   .portfolioCanvas {
     padding: 18px;

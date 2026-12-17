@@ -39,9 +39,8 @@ function ProjectTypeSelect({
   const listId = `${id}-options`;
 
   const focusOption = (index: number) => {
-    const options = rootRef.current?.querySelectorAll<HTMLButtonElement>(
-      "[role='option']",
-    );
+    const options =
+      rootRef.current?.querySelectorAll<HTMLButtonElement>("[role='option']");
     options?.[Math.max(0, Math.min(index, options.length - 1))]?.focus();
   };
 
@@ -49,7 +48,9 @@ function ProjectTypeSelect({
     setSelected(option);
     setOpen(false);
     requestAnimationFrame(() =>
-      rootRef.current?.querySelector<HTMLButtonElement>(".projectSelectButton")?.focus(),
+      rootRef.current
+        ?.querySelector<HTMLButtonElement>(".projectSelectButton")
+        ?.focus(),
     );
   };
 
@@ -76,7 +77,9 @@ function ProjectTypeSelect({
     if (event.key === "Escape") {
       event.preventDefault();
       setOpen(false);
-      rootRef.current?.querySelector<HTMLButtonElement>(".projectSelectButton")?.focus();
+      rootRef.current
+        ?.querySelector<HTMLButtonElement>(".projectSelectButton")
+        ?.focus();
       return;
     }
     if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
@@ -293,9 +296,7 @@ export function ContactForm() {
                 id={fieldId("projectType")}
                 invalid={!!errors.projectType}
                 describedBy={
-                  errors.projectType
-                    ? fieldId("projectType-error")
-                    : undefined
+                  errors.projectType ? fieldId("projectType-error") : undefined
                 }
               />
               {error("projectType")}
@@ -324,7 +325,7 @@ export function ContactForm() {
             disabled={!hydrated || status === "submitting"}
           >
             {t(status === "submitting" ? "Sending..." : "Send project details")}{" "}
-            <span aria-hidden="true">{"\u2197"}</span>
+            <span aria-hidden="true">{"\u2192"}</span>
           </button>
           <p
             className={`status${status === "error" ? " contactFieldError" : ""}`}

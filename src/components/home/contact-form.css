@@ -109,7 +109,7 @@
 }
 .projectSelectMenu button > span:last-child {
   color: var(--blue);
-  font-weight: 800;
+  font-weight: 700;
 }
 .contactFields:disabled .projectSelectButton {
   cursor: default;

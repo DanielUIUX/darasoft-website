@@ -27,7 +27,7 @@
   padding: 0;
 }
 .heroScene h1.display {
-  font-size: clamp(50px, min(5.5vw, 10svh), 92px);
+  font-size: var(--fs-display);
 }
 .heroScene h1 .blue::after {
   content: none;
@@ -79,7 +79,7 @@
 }
 .threadLabel {
   fill: #fff;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-rendering: geometricPrecision;
 }
@@ -135,10 +135,10 @@
 }
 .heroProduct h2 {
   margin: 0 0 clamp(18px, 3svh, 30px);
-  font-size: clamp(32px, 3.5vw, 52px);
-  font-weight: 720;
+  font-size: var(--fs-h2);
+  font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .heroProduct figcaption {
@@ -171,7 +171,7 @@
   gap: 4px 12px;
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 .orderHeader svg {
   fill: none;
@@ -195,7 +195,7 @@
   flex: 0 0 auto;
   justify-items: end;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--blue);
 }
 :is(.orderStatus, .orderRecords li)[data-done="false"] span:last-child,
@@ -247,7 +247,7 @@
 .flowStop text {
   fill: #7a879a;
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   transition: fill 0.3s;
 }
@@ -335,7 +335,7 @@
     padding-block: calc(var(--header) + 12px) 16px;
   }
   .heroScene h1.display {
-    font-size: clamp(46px, min(5vw, 8.1svh), 66px);
+    font-size: var(--fs-h1);
   }
   .heroScene .heroText {
     margin-top: 18px;
@@ -358,7 +358,7 @@
     padding-block: calc(var(--header) + 48px) 72px;
   }
   .heroScene h1.display {
-    font-size: clamp(44px, 11.5vw, 84px);
+    font-size: var(--fs-display);
   }
   .heroScene .heroFacts {
     width: 100%;

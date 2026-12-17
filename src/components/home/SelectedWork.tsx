@@ -39,7 +39,7 @@ export function SelectedWork({
                 <span>{t("Development")}</span>
               </div>
               <Link className="caseLink" href={localizedPath("/work", locale)}>
-                {t("View case study \u2197")}
+                {t("View case study \u2192")}
               </Link>
             </div>
             <div className="caseVisual">
@@ -83,7 +83,7 @@ export function SelectedWork({
                 <span>{t("Web App")}</span>
               </div>
               <Link className="caseLink" href={localizedPath("/work", locale)}>
-                {t("View case study \u2197")}
+                {t("View case study \u2192")}
               </Link>
             </div>
             <div className="caseVisual">
@@ -136,7 +136,7 @@ export function SelectedWork({
                 <span>{t("Experience")}</span>
               </div>
               <Link className="caseLink" href={localizedPath("/work", locale)}>
-                {t("View case study \u2197")}
+                {t("View case study \u2192")}
               </Link>
             </div>
             <div className="caseVisual">
