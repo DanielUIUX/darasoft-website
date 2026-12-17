@@ -15,24 +15,24 @@ export default function AboutPage({
       <div className="aboutPage">
         <section className="shell companyHero">
           <p className="eyebrow" data-reveal>
-            {t("About / One connected product team")}
+            {t("About Darasoft")}
           </p>
           <h1 data-reveal>
-            {t("Software is a")}
+            {t("Who builds")}
             <br />
-            <em>{t("team effort.")}</em>
+            <em>{t("your software.")}</em>
           </h1>
           <div className="companyHeroBottom" data-reveal>
             <p>
               {t(
-                "Darasoft brings product thinking, design and engineering together to build software around the way a business works.",
+                "Darasoft is a small software company in Romania. Designers and developers work on each project together, from the first conversation to the updates after launch.",
               )}
             </p>
             <Link
               className="companyAction"
               href={localizedPath("/contact", locale)}
             >
-              {t("Start a conversation ")}
+              {t("Write to us ")}
               <span aria-hidden="true">{"\u2197"}</span>
             </Link>
           </div>
@@ -42,24 +42,24 @@ export default function AboutPage({
             {t("Who we are")}
           </p>
           <h2 data-reveal>
-            {t("From the first question")}
+            {t("A software company")}
             <br />
-            {t("to the next release.")}
+            {t("from Romania.")}
           </h2>
           <div data-reveal>
             <p>
               {t(
-                "Darasoft is a software and product engineering company based in Romania, working across Europe and remotely. We build custom web platforms, mobile applications, commerce experiences and tools that connect everyday operations.",
+                "We work with clients in Romania and elsewhere in Europe, in person or remotely. We build web platforms, mobile apps, online stores and the tools that connect them to the rest of a company’s systems.",
               )}
             </p>
             <p>
               {t(
-                "Our work covers the decisions around the software as well as its implementation: what to build, how people will use it, how to test it and how to keep it running.",
+                "We also help decide what to build before we build it: which features come first, how people will use them, how they will be tested and who looks after them afterwards.",
               )}
             </p>
             <p>
               {t(
-                "Design and engineering work on the same problem. An interface decision has implications for data, performance and maintenance; a technical decision changes what people can do with the product.",
+                "Our designers and developers work on the same problems. A screen layout affects the database and the speed of the app; a technical choice affects what users can do. Both are easier to get right when they are planned together.",
               )}
             </p>
           </div>
@@ -67,35 +67,35 @@ export default function AboutPage({
         <section className="aboutWhite">
           <div className="shell companySection">
             <div className="aboutWorkHeading" data-reveal>
-              <p className="sectionMarker">{t("How clients work with us")}</p>
+              <p className="sectionMarker">{t("How we work with clients")}</p>
               <h2>
-                {t("Shared context.")}
+                {t("Four steps,")}
                 <br />
-                {t("Clear next steps.")}
+                {t("from first call to launch.")}
               </h2>
               <p>
                 {t(
-                  "Start with the business problem, even if you do not have a complete specification. We can shape a new product or contribute to an existing one.",
+                  "You don’t need a full specification to start. A description of the problem is enough; we work out the details together.",
                 )}
               </p>
             </div>
             <ol className="aboutSteps">
               {[
                 [
-                  "Understand the work",
-                  "Discuss the people, processes and systems involved. Identify what is known, what needs investigation and what a useful first release should achieve.",
+                  "First conversations",
+                  "We talk about the people, processes and systems involved, what we already know, what still needs checking and what the first version must do.",
                 ],
                 [
-                  "Make decisions together",
-                  "Review flows, prototypes and technical options. Keep trade-offs visible so scope and priorities can be agreed with context.",
+                  "Prototype and decide",
+                  "We go through flows, prototypes and technical options with you. Each option comes with its cost and trade-offs, so you decide with the full picture.",
                 ],
                 [
-                  "Build and review",
-                  "Develop in manageable increments. Use working software and testing to review progress and decide the next priorities.",
+                  "Build in stages",
+                  "At the end of each stage you test a working version, and we agree on what comes next.",
                 ],
                 [
-                  "Prepare for what follows",
-                  "Plan deployment, ongoing care and further improvements. A release should leave the product understandable and ready to evolve.",
+                  "Launch and after",
+                  "We plan the launch, hosting and maintenance. After launch the product is documented, so we or another team can continue the work.",
                 ],
               ].map(([title, text], i) => (
                 <li key={title} data-reveal>
@@ -113,17 +113,15 @@ export default function AboutPage({
         <section className="aboutDisciplines">
           <div className="shell companySection">
             <div data-reveal>
-              <p className="sectionMarker">
-                {t("The disciplines behind the work")}
-              </p>
+              <p className="sectionMarker">{t("What we do")}</p>
               <h2>
-                {t("Different expertise.")}
+                {t("Six specialities,")}
                 <br />
-                {t("A shared product.")}
+                {t("one project team.")}
               </h2>
               <p>
                 {t(
-                  "These are the areas of practice that connect across a project, from discovery through operation.",
+                  "Depending on the project, some of these are involved from day one and others only at certain stages.",
                 )}
               </p>
             </div>
@@ -156,26 +154,26 @@ export default function AboutPage({
         )}
         <section className="shell companySection aboutPrinciples">
           <div data-reveal>
-            <p className="sectionMarker">{t("What guides the work")}</p>
+            <p className="sectionMarker">{t("How we decide")}</p>
             <h2>
-              {t("Useful decisions")}
+              {t("Three rules")}
               <br />
-              {t("over easy promises.")}
+              {t("we try to keep.")}
             </h2>
           </div>
           <div>
             {[
               [
-                "Understand before adding",
-                "A new feature is not always the answer. First look at the workflow and the information people need to do their job.",
+                "Look at the process first",
+                "A new feature isn’t always the fix. Often the problem is how information moves between people, so that’s where we look first.",
               ],
               [
-                "Keep the reasoning visible",
-                "Explain the choices behind the design and technology. Clear trade-offs help everyone make better decisions as a project develops.",
+                "Explain the choices",
+                "We tell you why we chose a technology or a design, and what we gave up for it.",
               ],
               [
-                "Treat quality as daily work",
-                "Readability, accessibility, testing and maintainability belong in the delivery process, not in a separate conversation at the end.",
+                "Test as we go",
+                "Accessibility, testing and readable code are part of every stage, from the first version onwards.",
               ],
             ].map(([title, text]) => (
               <div className="aboutPrinciple" key={title} data-reveal>
@@ -188,12 +186,12 @@ export default function AboutPage({
         <section className="aboutCapabilities">
           <div className="shell companySection">
             <p className="sectionMarker" data-reveal>
-              {t("What we bring")}
+              {t("Our services")}
             </p>
             <h2 data-reveal>
-              {t("Expertise across")}
+              {t("From planning")}
               <br />
-              {t("the product lifecycle.")}
+              {t("to maintenance.")}
             </h2>
             <ul>
               {[
@@ -218,7 +216,7 @@ export default function AboutPage({
           </div>
         </section>
         <section className="shell companyClosing" data-reveal>
-          <p className="eyebrow">{t("Let\u2019s start with your context")}</p>
+          <p className="eyebrow">{t("Next step")}</p>
           <h2>
             {t("Where does your")}
             <br />
@@ -227,7 +225,7 @@ export default function AboutPage({
           <div>
             <p>
               {t(
-                "A new idea, a difficult workflow or an existing product that needs attention. Tell us what you want to change.",
+                "A new idea, a process that has become hard to manage or a product that needs work. Tell us about it.",
               )}
             </p>
             <Link

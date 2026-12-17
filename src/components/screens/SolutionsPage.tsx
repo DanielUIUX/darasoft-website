@@ -42,24 +42,24 @@ export default function SolutionsPage({
     <CompanyPage route="solutions" locale={locale}>
       <section className="shell companyHero solutionsHero">
         <p className="eyebrow" data-reveal>
-          {t("Solutions / Built around your business")}
+          {t("Solutions")}
         </p>
         <h1 data-reveal>
-          {t("Start with the friction.")}
+          {t("Software for the problems")}
           <br />
-          <em>{t("Build what removes it.")}</em>
+          <em>{t("we see most often.")}</em>
         </h1>
         <div className="companyHeroBottom" data-reveal>
           <p>
             {t(
-              "Disconnected tools. Repeated data entry. Work that stalls between teams. The right software starts with understanding where your business gets stuck.",
+              "Tools that don’t talk to each other, the same data typed in three places, work that waits for someone to forward an email. Below are the situations we are asked about most, and what we build for each.",
             )}
           </p>
           <a
             className="companyAction"
             href={localizedPath("#platforms", locale)}
           >
-            {t("Explore the possibilities ")}
+            {t("See examples ")}
             <span aria-hidden="true">{"\u2193"}</span>
           </a>
         </div>
@@ -67,16 +67,16 @@ export default function SolutionsPage({
 
       <section className="shell companySection platformSolution" id="platforms">
         <div data-reveal>
-          <p className="sectionMarker">{t("01 / Bring the work together")}</p>
+          <p className="sectionMarker">{t("01 / Internal platforms")}</p>
           <h2>{t("Custom Business Platforms")}</h2>
           <p className="solutionProblem">
             {t(
-              "When spreadsheets and separate tools become the operating system of your business, keeping everyone aligned becomes a job of its own.",
+              "When a company runs on spreadsheets and separate apps, keeping everyone up to date becomes a job in itself.",
             )}
           </p>
           <p>
             {t(
-              "We can build a shared workspace for your records, approvals and reporting, with role-based access and connections to existing systems. Start with one workflow and extend it as needs become clearer.",
+              "We build one shared place for records, approvals and reports, with access by role and connections to the systems you already use. It can start with a single process and grow from there.",
             )}
           </p>
           <Capabilities
@@ -95,14 +95,14 @@ export default function SolutionsPage({
             steps={["Request", "Review & approve", "Deliver & record"]}
             locale={locale}
           />
-          <p>{t("One place to see the next step.")}</p>
+          <p>{t("Everyone sees what’s next.")}</p>
         </div>
       </section>
 
       <section className="companyNavy">
         <div className="shell companySection fieldSolutions">
           <header data-reveal>
-            <p className="sectionMarker">{t("02 / Beyond the office")}</p>
+            <p className="sectionMarker">{t("02 / Field and transport")}</p>
             <h2>
               {t("Keep the field")}
               <br />
@@ -110,7 +110,7 @@ export default function SolutionsPage({
             </h2>
           </header>
           <article id="logistics" data-reveal>
-            <span className="solutionIndex">{t("A / Movement")}</span>
+            <span className="solutionIndex">{t("A / Transport")}</span>
             <h3>{t("Logistics & Fleet Software")}</h3>
             <p className="solutionProblem">
               {t(
@@ -133,7 +133,7 @@ export default function SolutionsPage({
             <ProjectLink locale={locale} />
           </article>
           <article id="operations" data-reveal>
-            <span className="solutionIndex">{t("B / Execution")}</span>
+            <span className="solutionIndex">{t("B / Field teams")}</span>
             <h3>{t("Operations & Field Management")}</h3>
             <p className="solutionProblem">
               {t(
@@ -160,7 +160,7 @@ export default function SolutionsPage({
 
       <section className="shell companySection commerceSolution" id="commerce">
         <div data-reveal>
-          <p className="sectionMarker">{t("03 / From order to fulfilment")}</p>
+          <p className="sectionMarker">{t("03 / Online stores")}</p>
           <h2>{t("eCommerce Platforms")}</h2>
         </div>
         <div data-reveal>
@@ -205,7 +205,7 @@ export default function SolutionsPage({
       <section className="companyWhite">
         <div className="shell companySection aiSolution" id="automation">
           <div data-reveal>
-            <p className="sectionMarker">{t("04 / Make room for judgment")}</p>
+            <p className="sectionMarker">{t("04 / AI and automation")}</p>
             <h2>
               {t("AI & Workflow")}
               <br />
@@ -225,7 +225,7 @@ export default function SolutionsPage({
             </p>
             <p>
               {t(
-                "AI belongs where its output can be evaluated. Human review and traceability are part of the workflow, not an afterthought.",
+                "We only use AI where someone can check the result, and every automatic decision leaves a record.",
               )}
             </p>
             <Capabilities
@@ -252,7 +252,7 @@ export default function SolutionsPage({
 
       <section className="shell companySection portalSolution" id="portals">
         <div className="portalStatement" data-reveal>
-          <span className="sectionMarker">{t("05 / A direct connection")}</span>
+          <span className="sectionMarker">{t("05 / Client portals")}</span>
           <p>
             {t("Can I check")}
             <br />
@@ -286,10 +286,7 @@ export default function SolutionsPage({
           <ProjectLink locale={locale} />
         </div>
       </section>
-      <PageClosing
-        title={t("Your workflow won\u2019t fit a category exactly.")}
-        locale={locale}
-      >
+      <PageClosing title={t("Your case isn’t on the list?")} locale={locale}>
         {t(
           "Bring the process, the constraints and the tools you use today. We\u2019ll help identify a sensible first step.",
         )}

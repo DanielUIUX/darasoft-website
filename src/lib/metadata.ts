@@ -10,16 +10,16 @@ import {
 import { projects, getProject } from "./projects";
 const content = {
   "/": [
-    "Darasoft | Custom software, digital products & AI",
-    "Darasoft designs and builds custom software, web platforms, mobile apps, AI workflows and digital products for businesses.",
+    "Darasoft | Software development in Romania",
+    "Darasoft designs and builds web platforms, mobile apps and online stores for companies, and supports them after launch.",
   ],
   "/services": [
     "Software Development Services | Darasoft",
-    "From product strategy and UX to web, mobile, AI, quality assurance and cloud delivery. Explore Darasoft’s software engineering capabilities.",
+    "Darasoft services: product planning, UI/UX design, web and mobile development, AI and automation, testing and cloud hosting.",
   ],
   "/solutions": [
     "Business Software Solutions | Darasoft",
-    "Software shaped around business problems: custom platforms, logistics and fleet, field operations, eCommerce, AI workflows and customer portals.",
+    "Software for specific business problems: internal platforms, logistics and fleet, field teams, online stores, automation and client portals.",
   ],
   "/work": [
     "Selected Work | Darasoft",
@@ -27,7 +27,7 @@ const content = {
   ],
   "/about": [
     "About Darasoft | Software, Design & Engineering",
-    "Meet Darasoft’s approach to software: product strategy, design, engineering, QA, automation and infrastructure working together.",
+    "Darasoft is a software company in Romania. Read how we work, from the first conversation to design, development, testing and support.",
   ],
   "/contact": [
     "Start a Project | Contact Darasoft",
@@ -62,7 +62,7 @@ export function pageMetadata(path: string, locale: Locale): Metadata {
       description:
         path === "/"
           ? t(
-              "Software, product design and engineering in one team, from idea to production.",
+              "Web platforms, mobile apps and online stores, designed, built and maintained by one team in Romania.",
             )
           : description,
       type: "website",

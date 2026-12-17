@@ -16,24 +16,24 @@ export default function WorkPage({
       <div className="portfolioPage">
         <section className="shell companyHero workHero">
           <p className="eyebrow" data-reveal>
-            {t("Selected work / Software in context")}
+            {t("Projects")}
           </p>
           <h1 data-reveal>
-            {t("Products with")}
+            {t("Projects")}
             <br />
-            <em>{t("a job to do.")}</em>
+            <em>{t("we’ve worked on.")}</em>
           </h1>
           <div className="companyHeroBottom" data-reveal>
             <p>
               {t(
-                "Platforms for operational work. Commerce built around products. Web experiences for media. Different contexts, considered individually.",
+                "A fleet management concept, two online stores and a media website. The descriptions are short for now; full case studies will follow.",
               )}
             </p>
             <a
               className="companyAction"
               href={localizedPath("#selected-projects", locale)}
             >
-              {t("Explore selected work ")}
+              {t("See the projects ")}
               <span aria-hidden="true">{"\u2193"}</span>
             </a>
           </div>

@@ -16,7 +16,7 @@ export const clientMessageKeys = [
   "Mobile navigation",
   "Home",
   "Capabilities",
-  "Custom software · Web platforms · Mobile apps · UI/UX · QA · AI · Automation · Cloud",
+  "Web platforms · Mobile apps · Online stores · Automation",
   "Direct",
   "contact@dara-soft.com ↗",
   "Romania · Europe · Remote",

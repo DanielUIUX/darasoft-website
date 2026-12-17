@@ -62,7 +62,7 @@ export const projects: readonly Project[] = [
       },
     ],
     outcome:
-      "The result presented here is a coherent platform concept for truck-fleet management, covering operational control, supporting records and planning. Production rollout, integrations and measured business outcomes are not asserted in this case study.",
+      "This case study shows a platform concept for truck-fleet management, covering daily operations, records and planning. It has not been rolled out to production yet.",
   },
   {
     slug: "pin-tiler",
@@ -88,7 +88,7 @@ export const projects: readonly Project[] = [
     visual: "botanical",
     capabilities: ["eCommerce", "Digital commerce"],
     overview:
-      "Bulbi de Crini is represented in the Darasoft portfolio as an eCommerce and digital commerce project. This preview introduces the project category; detailed delivery scope and product imagery will be added when confirmed.",
+      "Bulbi de Crini is an online store project. Details about the scope and product images will be added soon.",
   },
   {
     slug: "eldad",
@@ -99,7 +99,7 @@ export const projects: readonly Project[] = [
     visual: "media",
     capabilities: ["Web", "Media", "Streaming experience"],
     overview:
-      "Eldad is represented as a web, media and streaming experience. This project preview establishes that scope without assuming a technology stack, integrations or audience results.",
+      "Eldad is a web project in the media and streaming space. Details about the scope and technology will be added soon.",
   },
 ];
 

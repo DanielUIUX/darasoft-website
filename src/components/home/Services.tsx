@@ -13,16 +13,16 @@ export function Services({
       <div className="shell">
         <div className="servicesHead">
           <div data-reveal="">
-            <p className="eyebrow">{t("Capabilities")}</p>
+            <p className="eyebrow">{t("What we do")}</p>
             <h2 className="sectionTitle">
               {t(
-                "Everything needed to take a digital product from idea to production.",
+                "Design, development, testing and hosting, handled by the same team.",
               )}
             </h2>
           </div>
           <p className="bodyMd" data-reveal="right">
             {t(
-              "We can join for one discipline or own the whole delivery. The structure stays flexible; the standards do not.",
+              "You can hire us for one piece, for example only the mobile app, or for the whole project.",
             )}
           </p>
         </div>
@@ -34,11 +34,11 @@ export function Services({
         <div className="servicesFooter">
           <p>
             {t(
-              "Need several disciplines at once? That is usually how we work.",
+              "Not sure which of these you need? Describe the problem and we’ll tell you.",
             )}
           </p>
           <Link href={localizedPath("/contact", locale)}>
-            {t("Tell us what you need \u2197")}
+            {t("Write to us ↗")}
           </Link>
         </div>
       </div>

@@ -12,13 +12,11 @@ export function About({
         <div data-reveal="left">
           <p className="eyebrow">{t("Why Darasoft")}</p>
           <h2>
-            {t(
-              "A small enough team to stay close. Broad enough to ship the whole product.",
-            )}
+            {t("A small team. You talk to the people who build your product.")}
           </h2>
           <p className="aboutCopy">
             {t(
-              "You should not need five vendors to get one digital product working. We keep strategy, product design, development, QA, AI and infrastructure in the same conversation.",
+              "No account managers in between and no passing the project from one supplier to another: design, development, testing and hosting stay with us.",
             )}
           </p>
         </div>
@@ -27,7 +25,7 @@ export function About({
             <span>{"01"}</span>
             <p>
               {t(
-                "Direct collaboration with the people designing and building the product.",
+                "You work directly with the designers and developers on your project.",
               )}
             </p>
           </div>
@@ -35,7 +33,7 @@ export function About({
             <span>{"02"}</span>
             <p>
               {t(
-                "Technology choices shaped by the business problem, not by trend chasing.",
+                "We pick the technology to suit the problem and your team, and we explain why.",
               )}
             </p>
           </div>
@@ -43,7 +41,7 @@ export function About({
             <span>{"03"}</span>
             <p>
               {t(
-                "UI/UX treated as part of product engineering, not decoration added at the end.",
+                "Design is part of the project from day one, so the interface and the code are planned together.",
               )}
             </p>
           </div>
@@ -51,7 +49,7 @@ export function About({
             <span>{"04"}</span>
             <p>
               {t(
-                "Support beyond launch when the product needs to evolve with the business.",
+                "After launch we stay on for updates, fixes and new features.",
               )}
             </p>
           </div>

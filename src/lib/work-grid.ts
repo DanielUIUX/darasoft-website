@@ -8,10 +8,10 @@ export type WorkGridItem = {
 // Every project uses the same card. Only the short editorial copy varies.
 const presentation: Record<string, Partial<Omit<WorkGridItem, "project">>> = {
   "darasoft-transport": {
-    description: "Fleet operations, connected.",
+    description: "Trips, trucks, drivers and documents in one place.",
   },
   "pin-tiler": { description: "A storefront shaped around products." },
-  "bulbi-de-crini": { description: "A digital home for commerce." },
+  "bulbi-de-crini": { description: "An online store for flower bulbs." },
   eldad: { description: "A space for media and streaming." },
 };
 

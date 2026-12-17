@@ -4,48 +4,48 @@ export const services: readonly Service[] = [
     number: "01",
     title: "Web Development",
     description:
-      "High-performance websites, web applications and custom business platforms built for speed, security and scale.",
+      "Internal platforms, client portals and company websites, built with mainstream, well-documented technology.",
   },
   {
     number: "02",
     title: "Mobile App Development",
     description:
-      "Native and cross-platform mobile applications with a consistent product experience across iOS and Android.",
+      "iOS and Android apps for customers or for your own staff, including apps that must keep working without signal.",
   },
   {
     number: "03",
     title: "UI / UX Design",
     description:
-      "User flows, wireframes, prototypes and design systems shaped around real users and business workflows.",
+      "We map the flows and test clickable prototypes with real users before any code is written.",
   },
   {
     number: "04",
     title: "Quality Assurance & Testing",
     description:
-      "Manual and automated testing that catches issues before launch and protects stability as the product evolves.",
+      "Manual and automated tests, so a new feature doesn’t break the ones you already rely on.",
   },
   {
     number: "05",
     title: "AI, Automation & Integrations",
     description:
-      "Practical AI, connected systems and automated workflows that reduce repetitive work and keep information moving.",
+      "Reading invoices and documents automatically, moving data between systems, notifying the right person at the right time.",
   },
   {
     number: "06",
     title: "DevOps & Cloud Infrastructure",
     description:
-      "CI/CD, cloud architecture, environments, monitoring and deployment workflows designed for reliable delivery.",
+      "Hosting, automatic deployments, backups and monitoring, set up so that releases become routine.",
   },
   {
     number: "07",
     title: "Technology Consulting",
     description:
-      "Discovery, architecture and technology planning before development starts, so the product begins on the right foundation.",
+      "A second opinion on an architecture, an offer from another supplier or a project that has stalled.",
   },
   {
     number: "08",
     title: "Maintenance & Support",
     description:
-      "Post-launch improvements, technical support and ongoing product care when the first release is only the beginning.",
+      "Updates, fixes and small improvements after launch, with someone who answers when you write.",
   },
 ];
