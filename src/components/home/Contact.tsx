@@ -1,6 +1,7 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { ContactForm } from "./ContactForm";
+import { SocialLinks } from "@/components/social/SocialLinks";
 export function Contact({
   standalone = false,
   locale = "en",
@@ -31,6 +32,10 @@ export function Contact({
             </a>
             <span>{t("Romania \u00B7 Europe \u00B7 Remote")}</span>
           </div>
+          <SocialLinks
+            label={t("Darasoft on social media")}
+            className="contactSocial"
+          />
           {standalone && (
             <div className="contactNext">
               <h2>{t("What happens next")}</h2>

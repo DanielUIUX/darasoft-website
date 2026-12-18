@@ -2,6 +2,7 @@ import { getTranslator } from "@/lib/translations";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { MotionControl } from "./MotionControl";
+import { SocialLinks } from "@/components/social/SocialLinks";
 import Link from "next/link";
 import Image from "next/image";
 export function SiteFooter({
@@ -28,9 +29,7 @@ export function SiteFooter({
             />
           </div>
           <p className="footerDescriptor">
-            {t(
-              "Software engineering \u00B7 Product design \u00B7 AI & automation",
-            )}
+            {t("Web platforms \u00B7 Mobile apps \u00B7 Online stores")}
           </p>
           <h2 className="footerLead">
             {t("Have a project in mind? Write to us.")}
@@ -58,19 +57,16 @@ export function SiteFooter({
           <div className="footerCol">
             <span>{t("Capabilities")}</span>
             <Link href={localizedPath("/services#web", locale)}>
-              {t("Web Development")}
+              {t("Web platforms")}
             </Link>
             <Link href={localizedPath("/services#mobile", locale)}>
-              {t("Mobile Apps")}
+              {t("Mobile apps")}
             </Link>
-            <Link href={localizedPath("/services#design", locale)}>
-              {t("UI / UX")}
+            <Link href={localizedPath("/services#commerce", locale)}>
+              {t("Online stores")}
             </Link>
-            <Link href={localizedPath("/services#ai", locale)}>
-              {t("AI & Automation")}
-            </Link>
-            <Link href={localizedPath("/services#qa", locale)}>
-              {t("QA & Cloud")}
+            <Link href={localizedPath("/services#included", locale)}>
+              {t("Design, testing and hosting")}
             </Link>
           </div>
           <div className="footerCol">
@@ -82,6 +78,11 @@ export function SiteFooter({
               {t("Check8ge \u2197")}
             </a>
             <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
+            <SocialLinks
+              label={t("Darasoft on social media")}
+              tone="dark"
+              className="footerSocial"
+            />
           </div>
         </div>
       </div>
