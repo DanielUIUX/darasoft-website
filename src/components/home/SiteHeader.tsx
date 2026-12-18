@@ -6,6 +6,7 @@ import { useLocale, useTranslator } from "@/components/i18n/LocaleProvider";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { SocialLinks } from "@/components/social/SocialLinks";
 export function SiteHeader({
   contactHref = "/contact",
 }: {
@@ -183,11 +184,7 @@ export function SiteHeader({
             <div className="mobileSecondary">
               <div>
                 <p className="menuOverline">{t("Capabilities")}</p>
-                <p>
-                  {t(
-                    "Web platforms · Mobile apps · Online stores · Automation",
-                  )}
-                </p>
+                <p>{t("Web platforms · Mobile apps · Online stores")}</p>
               </div>
               <div>
                 <p className="menuOverline">{t("Direct")}</p>
@@ -195,6 +192,11 @@ export function SiteHeader({
                   {t("contact@dara-soft.com \u2197")}
                 </a>
                 <p>{t("Romania \u00B7 Europe \u00B7 Remote")}</p>
+                <SocialLinks
+                  label={t("Darasoft on social media")}
+                  tone="dark"
+                  className="mobileSocial"
+                />
               </div>
               <LanguageSwitcher className="mobileLang" />
               <Link
