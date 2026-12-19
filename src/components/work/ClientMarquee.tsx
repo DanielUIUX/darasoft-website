@@ -18,13 +18,18 @@ function logoClass(logo: Logo) {
   return classes.length ? classes.join(" ") : undefined;
 }
 
+/** A company we work with, not a client: links to its own site. */
+export type Partner = { name: string; href: string };
+
 function Row({
   items,
+  partners = [],
   reverse = false,
   label,
   locale,
 }: {
   items: readonly Project[];
+  partners?: readonly Partner[];
   reverse?: boolean;
   label: string;
   locale: Locale;
@@ -34,6 +39,22 @@ function Row({
   // hidden from screen readers and keyboard focus.
   const copy = (hidden: boolean) => (
     <ul className="marqueeList" aria-hidden={hidden || undefined}>
+      {partners.map((partner) => (
+        <li key={partner.href}>
+          <a
+            className="marqueePartner"
+            href={partner.href}
+            target="_blank"
+            rel="noopener"
+            tabIndex={hidden ? -1 : undefined}
+            aria-label={`${t(partner.name)}, ${t("partner")}`}
+            title={t(partner.name)}
+          >
+            <span className="marqueeWordmark">{t(partner.name)}</span>
+            <span className="marqueeBadge">{t("Partner")}</span>
+          </a>
+        </li>
+      ))}
       {items.map((project) => (
         <li key={project.slug}>
           <Link
@@ -77,16 +98,24 @@ function Row({
 export function ClientMarquee({
   built,
   designed,
+  partners,
   locale = "en",
 }: {
   built: readonly Project[];
   designed: readonly Project[];
+  /** Shown first in the top band, marked as partners. */
+  partners?: readonly Partner[];
   locale?: Locale;
 }) {
   const t = getTranslator(locale);
   return (
     <div className="clientMarquee">
-      <Row items={built} label={t("Websites we built")} locale={locale} />
+      <Row
+        items={built}
+        partners={partners}
+        label={t("Websites we built")}
+        locale={locale}
+      />
       <Row
         items={designed}
         reverse

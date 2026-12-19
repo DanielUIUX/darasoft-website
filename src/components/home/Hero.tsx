@@ -2,8 +2,8 @@ import { getTranslator } from "@/lib/translations";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { HeroMotion } from "./HeroMotion";
 import { HeroThreads } from "./HeroThreads";
-import { OrderWindow } from "./OrderWindow";
 import "./hero-scene.css";
+import Image from "next/image";
 import Link from "next/link";
 export function Hero({
   locale = "en",
@@ -50,20 +50,49 @@ export function Hero({
                 <b>{t("Online stores")}</b>
               </div>
               <div className="heroFact">
-                <b>{t("Support after launch")}</b>
+                <b>{t("UI/UX design")}</b>
               </div>
             </div>
           </div>
-          <HeroThreads locale={locale} />
-        </div>
-        <div className="heroProduct" id="heroProduct">
-          <figure className="shell heroProductInner">
-            <h2>{t("The whole order, in one place.")}</h2>
-            <OrderWindow locale={locale} />
-            <figcaption>
-              {t("An example flow. Yours follows the way your company works.")}
-            </figcaption>
-          </figure>
+          <HeroThreads locale={locale}>
+            <div className="heroProduct" id="heroProduct">
+              <div className="shell heroProductInner">
+                <div className="heroProductHead">
+                  <div>
+                    <p className="heroProductMarker">{t("Our own product")}</p>
+                    <h2>{t("This is a product we built.")}</h2>
+                    <p className="heroProductText">
+                      {t(
+                        "Darasoft Transport, our platform for transport companies: orders, trips, the fleet and drivers in one place.",
+                      )}
+                    </p>
+                  </div>
+                  <Link
+                    className="heroProductLink"
+                    href={localizedPath("/work/darasoft-transport", locale)}
+                  >
+                    {t("See Darasoft Transport")}
+                    <span aria-hidden="true">{" \u2192"}</span>
+                  </Link>
+                </div>
+                <figure className="heroShot" id="heroShot">
+                  <div className="screenBar" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <span>{t("Darasoft Transport")}</span>
+                  </div>
+                  <Image
+                    src="/work/darasoft-transport-desktop.jpg"
+                    alt={t("The Darasoft Transport dashboard")}
+                    width={1374}
+                    height={859}
+                    sizes="(max-width: 1280px) 100vw, 1100px"
+                  />
+                </figure>
+              </div>
+            </div>
+          </HeroThreads>
         </div>
       </div>
       <HeroMotion />

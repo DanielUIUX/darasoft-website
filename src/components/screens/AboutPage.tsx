@@ -168,16 +168,19 @@ export default function AboutPage({
         <section className="aboutClients" aria-labelledby="clients-title">
           <div className="shell companySection">
             <div className="aboutClientsHead" data-reveal>
-              <p className="sectionMarker">{t("Clients")}</p>
+              <p className="sectionMarker">{t("Clients and partners")}</p>
               <h2 id="clients-title">{t("Who we\u2019ve worked with.")}</h2>
               <p>
-                {t("Websites, online stores and designs we made for clients.")}
+                {t(
+                  "Websites, online stores and designs we made for clients, and Check8ge, the company we work with as partners.",
+                )}
               </p>
             </div>
           </div>
           <ClientMarquee
             built={clientProjects}
             designed={designProjects}
+            partners={[{ name: "Check8ge", href: "https://check8ge.com/" }]}
             locale={locale}
           />
         </section>

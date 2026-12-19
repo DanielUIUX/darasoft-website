@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import {
   looseThreads,
   mark,
-  pointOnRoute,
   relax,
   straightThreads,
   threadPath,
@@ -21,14 +20,20 @@ const span = (value: number, from: number, to: number) => {
 
 /*
  * Scroll chapters of the pinned scene, as shares of the whole track:
- * threads straighten, the symbol closes, the symbol opens, the order runs.
+ * threads straighten, the symbol holds, then opens onto the product, which
+ * stays in view for the rest of the track.
  */
 const chapter = {
-  threads: [0.02, 0.4],
-  symbolHold: 0.5,
-  open: [0.5, 0.72],
-  order: [0.74, 0.97],
+  threads: [0.02, 0.5],
+  symbolHold: 0.6,
+  open: [0.6, 0.86],
 } as const;
+
+/*
+ * Phones and small screens: the scene starts once the sticky track is this
+ * far up the screen (in viewport heights) and ends with the track.
+ */
+const flowStart = 0.35;
 
 export function HeroMotion() {
   useEffect(() => {
@@ -36,27 +41,25 @@ export function HeroMotion() {
     const svg = document.querySelector<SVGSVGElement>("#threads");
     const slot = document.getElementById("threadSlot");
     const product = document.getElementById("heroProduct");
-    const order = document.getElementById("orderWindow");
+    const shot = document.getElementById("heroShot");
+    const track = scene?.querySelector<HTMLElement>(".threadTrack");
+    const sticky = scene?.querySelector<HTMLElement>(".threadSticky");
     const stage = scene?.querySelector<HTMLElement>(".heroStage");
     const copy = scene?.querySelector<HTMLElement>(".heroCopy");
     const group = svg?.querySelector<SVGGElement>("[data-thread-mark]");
     const wipe = svg?.querySelector<SVGCircleElement>("[data-thread-wipe]");
-    const route = order?.querySelector<SVGPathElement>("[data-order-route]");
-    const marker = order?.querySelector<SVGGElement>("[data-order-marker]");
-    const status = order?.querySelector<HTMLElement>("[data-order-status]");
     if (
       !scene ||
       !svg ||
       !slot ||
       !product ||
-      !order ||
+      !shot ||
+      !track ||
+      !sticky ||
       !stage ||
       !copy ||
       !group ||
-      !wipe ||
-      !route ||
-      !marker ||
-      !status
+      !wipe
     )
       return;
 
@@ -67,12 +70,6 @@ export function HeroMotion() {
     const nodes = Array.from(svg.querySelectorAll<SVGGElement>(".threadNode"));
     const channels = Array.from(
       svg.querySelectorAll<SVGLineElement>(".threadChannel"),
-    );
-    const records = Array.from(
-      order.querySelectorAll<HTMLElement>("[data-order-at]"),
-    );
-    const visits = Array.from(
-      order.querySelectorAll<SVGGElement>("[data-order-stop]"),
     );
 
     const pinnable = window.matchMedia(
@@ -93,20 +90,23 @@ export function HeroMotion() {
       const stopped = isMotionStopped();
       mode = stopped ? "static" : pinnable.matches ? "pinned" : "flow";
       scene!.dataset.mode = mode;
-      const outer = stage!.getBoundingClientRect();
+      // Desktop: the whole stage is pinned. Phones: only the sticky box is.
+      const frameBox = mode === "pinned" ? stage! : sticky!;
+      const outer = frameBox.getBoundingClientRect();
       const inner = slot!.getBoundingClientRect();
       box = {
         x: inner.left - outer.left,
         y: inner.top - outer.top,
-        scale: inner.width / mark.width,
+        // A slot measured mid-layout can be 0 wide; never divide by zero.
+        scale: inner.width / mark.width || 1,
         width: outer.width,
         height: outer.height,
       };
       svg!.setAttribute(
         "viewBox",
-        mode === "pinned"
-          ? `0 0 ${box.width} ${box.height}`
-          : `0 0 ${mark.width} ${mark.height}`,
+        mode === "static"
+          ? `0 0 ${mark.width} ${mark.height}`
+          : `0 0 ${box.width} ${box.height}`,
       );
     }
 
@@ -173,37 +173,34 @@ export function HeroMotion() {
       });
     }
 
-    function drawOrder(progress: number) {
-      const travelled = clamp(progress);
-      const { x, y } = pointOnRoute(travelled);
-      marker!.setAttribute("transform", `translate(${x} ${y})`);
-      route!.style.strokeDasharray = "1 1";
-      route!.style.strokeDashoffset = String(1 - travelled);
-      const reached = (at: string | undefined) =>
-        String(travelled >= Number(at) - 0.004);
-      visits.forEach((stop) => {
-        stop.dataset.done = reached(stop.dataset.orderStop);
-      });
-      records.forEach((record) => {
-        record.dataset.done = reached(record.dataset.orderAt);
-      });
-      status!.dataset.done = reached("1");
-    }
-
-    /** Solid outline of the symbol's right side, in stage pixels. */
+    /** Solid outline of the symbol's right side, in product pixels. */
     function outline(scale: number) {
+      // The product is centred on the stage, so their centres coincide.
+      const width = product!.clientWidth || box.width;
+      const height = product!.clientHeight || box.height;
       const x = (value: number) =>
-        (box.width / 2 + (value - mark.focus.x) * scale).toFixed(1);
+        (width / 2 + (value - mark.focus.x) * scale).toFixed(1);
       const y = (value: number) =>
-        (box.height / 2 + (value - mark.focus.y) * scale).toFixed(1);
+        (height / 2 + (value - mark.focus.y) * scale).toFixed(1);
       return `path("M${x(41)} ${y(0)}H${x(87)}C${x(107)} ${y(0)} ${x(133)} ${y(20.5)} ${x(133)} ${y(56.5)}C${x(133)} ${y(92.5)} ${x(107)} ${y(113)} ${x(87)} ${y(113)}H${x(41)}Z")`;
     }
 
-    function drawPinned(now: number) {
-      const track = scene!.getBoundingClientRect();
-      const p = clamp(
-        -track.top / Math.max(1, track.height - window.innerHeight),
+    /** Progress through the scene: 0 at its start, 1 when it lets go. */
+    function progress() {
+      const height = window.innerHeight;
+      if (mode === "pinned") {
+        const rect = scene!.getBoundingClientRect();
+        return clamp(-rect.top / Math.max(1, rect.height - height));
+      }
+      const rect = track!.getBoundingClientRect();
+      return clamp(
+        (height * flowStart - rect.top) /
+          Math.max(1, rect.height - height + height * flowStart),
       );
+    }
+
+    function drawScene(now: number) {
+      const p = progress();
       const open = clamp(
         (p - chapter.open[0]) / (chapter.open[1] - chapter.open[0]),
       );
@@ -212,7 +209,7 @@ export function HeroMotion() {
           (p - chapter.threads[0]) / (chapter.threads[1] - chapter.threads[0]),
         ),
         now,
-        span(p, 0.35, 0.39),
+        span(p, 0.45, 0.49),
       );
 
       // Travel into the symbol until its solid shape covers the whole stage.
@@ -243,34 +240,24 @@ export function HeroMotion() {
         chapter.symbolHold - 0.06,
         chapter.symbolHold + 0.05,
       );
-      copy!.style.opacity = String(1 - leaving);
-      copy!.style.transform = `translate3d(0, ${-leaving * 40}px, 0)`;
-      copy!.style.visibility = leaving === 1 ? "hidden" : "visible";
+      // On phones the copy has already scrolled away above the scene.
+      if (mode === "pinned") {
+        copy!.style.opacity = String(1 - leaving);
+        copy!.style.transform = `translate3d(0, ${-leaving * 40}px, 0)`;
+        copy!.style.visibility = leaving === 1 ? "hidden" : "visible";
+      }
 
       const reveal = span(open, 0.42, 1);
       product!.style.visibility = reveal > 0 ? "visible" : "hidden";
       product!.style.clipPath = reveal < 1 ? outline(cover * reveal) : "none";
-      order!.style.transform =
+      shot!.style.transform =
         reveal < 1 ? `scale(${lerp(1.14, 1, reveal)})` : "none";
       svg!.style.visibility = reveal < 1 ? "visible" : "hidden";
-      drawOrder((p - chapter.order[0]) / (chapter.order[1] - chapter.order[0]));
-      return p;
-    }
-
-    function drawFlow(now: number) {
-      const height = window.innerHeight;
-      const rect = slot!.getBoundingClientRect();
-      const start = height * 0.82;
-      const finish = (height - rect.height) / 2;
-      const p = clamp((start - rect.top) / Math.max(1, start - finish));
-      drawThreads(p, now, span(p, 0.86, 0.94));
-      const window_ = order!.getBoundingClientRect();
-      drawOrder((height * 0.6 - window_.top) / (height * 0.5));
       return p;
     }
 
     function clearInline() {
-      [copy!, product!, order!, svg!].forEach((element) => {
+      [copy!, product!, shot!, svg!].forEach((element) => {
         element.style.removeProperty("opacity");
         element.style.removeProperty("transform");
         element.style.removeProperty("visibility");
@@ -289,9 +276,9 @@ export function HeroMotion() {
         introStart ||= now;
         intro = clamp((now - introStart) / 1700);
       }
-      const p = mode === "pinned" ? drawPinned(now) : drawFlow(now);
+      const p = drawScene(now);
       // Loose threads sway; a finished symbol rests and waits for scroll.
-      const loose = p < (mode === "pinned" ? chapter.threads[1] : 1);
+      const loose = p < chapter.threads[1];
       if (visible && (intro < 1 || loose)) schedule();
     }
     function schedule() {
@@ -306,7 +293,6 @@ export function HeroMotion() {
       if (mode === "static") {
         intro = 1;
         drawThreads(1, 0, 1);
-        drawOrder(1);
       } else draw(performance.now());
     }
 

@@ -1,5 +1,6 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale } from "@/lib/i18n";
+import { processSteps } from "@/lib/process-steps";
 export function Process({
   locale = "en",
 }: {
@@ -25,51 +26,13 @@ export function Process({
           </p>
         </div>
         <div className="processLine scrollFade">
-          <article className="step">
-            <span>{"01"}</span>
-            <h3>{t("Discover")}</h3>
-            <p>
-              {t(
-                "We talk to the people involved, look at how the work is done today and agree on what the first version must do.",
-              )}
-            </p>
-          </article>
-          <article className="step">
-            <span>{"02"}</span>
-            <h3>{t("Design")}</h3>
-            <p>
-              {t(
-                "Flows, wireframes, then the final interface. You see and approve each step.",
-              )}
-            </p>
-          </article>
-          <article className="step">
-            <span>{"03"}</span>
-            <h3>{t("Build")}</h3>
-            <p>
-              {t(
-                "Development in short cycles, with a working version to review every few weeks.",
-              )}
-            </p>
-          </article>
-          <article className="step">
-            <span>{"04"}</span>
-            <h3>{t("Verify")}</h3>
-            <p>
-              {t(
-                "We test the main flows, the unusual cases, phones and slow connections before anything goes live.",
-              )}
-            </p>
-          </article>
-          <article className="step">
-            <span>{"05"}</span>
-            <h3>{t("Launch & improve")}</h3>
-            <p>
-              {t(
-                "We launch, watch how people use the product and fix or improve what needs it.",
-              )}
-            </p>
-          </article>
+          {processSteps.map(({ title, text }, index) => (
+            <article className="step" key={title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{t(title)}</h3>
+              <p>{t(text)}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
