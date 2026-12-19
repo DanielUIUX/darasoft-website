@@ -124,6 +124,7 @@ export function ProjectGroups({
               text="Websites and online stores we designed and built for clients."
               items={clientItems}
               level={level}
+              compact
               locale={locale}
             />
           ),
