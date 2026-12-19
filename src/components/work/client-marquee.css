@@ -1,0 +1,166 @@
+/* Client logos on a continuous band. Pauses on hover and keyboard focus,
+   with the site's motion switch, and for reduced motion. */
+.clientMarquee {
+  display: grid;
+  gap: 12px;
+  border-block: 1px solid var(--line);
+  background: #fff;
+  padding-block: 12px;
+}
+.marqueeRow {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: clientMarquee 48s linear infinite;
+}
+.marqueeRowReverse .marqueeTrack {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+.companyPage .marqueeList,
+.marqueeList {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.companyPage .marqueeList li,
+.marqueeList li {
+  margin: 0;
+}
+.marqueeList a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  padding: 0 44px;
+}
+.marqueeList img {
+  width: auto;
+  height: 52px;
+  max-width: 180px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+.marqueeWordmark {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--muted);
+  opacity: 0.8;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+.marqueeList a:hover img,
+.marqueeList a:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+.marqueeList a:hover .marqueeWordmark,
+.marqueeList a:focus-visible .marqueeWordmark {
+  color: var(--ink);
+  opacity: 1;
+}
+.marqueeList a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -6px;
+  border-radius: 12px;
+}
+.marqueeRow:hover .marqueeTrack,
+.marqueeRow:focus-within .marqueeTrack,
+html[data-motion-paused="true"] .marqueeTrack {
+  animation-play-state: paused;
+}
+/* Square logos need more height to read at the same visual weight. */
+.marqueeList img.marqueeLogoSquare {
+  height: 76px;
+}
+/* Wordmark logos: shorter, so their width stays in proportion. */
+.marqueeList img.marqueeLogoWide {
+  height: 26px;
+  max-width: 240px;
+}
+/* Logos with white text: drawn as a dark silhouette so the text shows. */
+.marqueeList img.marqueeLogoSolid,
+.marqueeList a:hover img.marqueeLogoSolid,
+.marqueeList a:focus-visible img.marqueeLogoSolid {
+  filter: brightness(0);
+}
+.marqueeList a:hover img.marqueeLogoSolid,
+.marqueeList a:focus-visible img.marqueeLogoSolid {
+  opacity: 0.85;
+}
+@keyframes clientMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (max-width: 767px) {
+  .marqueeList a {
+    height: 76px;
+    padding: 0 28px;
+  }
+  .marqueeList img {
+    height: 40px;
+    max-width: 140px;
+  }
+  .marqueeList img.marqueeLogoSquare {
+    height: 58px;
+  }
+  .marqueeList img.marqueeLogoWide {
+    height: 20px;
+    max-width: 180px;
+  }
+  .marqueeWordmark {
+    font-size: 19px;
+  }
+}
+/* Reduced motion: no scrolling, the logos wrap as a static grid. */
+@media (prefers-reduced-motion: reduce) {
+  .marqueeRow {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marqueeTrack {
+    width: auto;
+    animation: none;
+  }
+  .marqueeTrack > .marqueeList {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marqueeTrack > .marqueeList[aria-hidden="true"] {
+    display: none;
+  }
+  .marqueeList img,
+  .marqueeWordmark {
+    transition: none;
+  }
+}

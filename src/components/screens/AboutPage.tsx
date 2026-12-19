@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { CompanyPage } from "@/components/pages/CompanyPage";
 import { teamMembers } from "@/lib/company";
+import { clientProjects, designProjects } from "@/lib/projects";
+import { productItems } from "@/lib/work-grid";
+import { ProjectFeature } from "@/components/work/ProjectFeature";
+import { ClientMarquee } from "@/components/work/ClientMarquee";
 import "@/components/pages/about-contact.css";
 
 const principles = [
@@ -132,6 +136,83 @@ export default function AboutPage({
             </div>
           </section>
         )}
+
+        <section
+          className="shell companySection aboutProduct"
+          aria-labelledby="product-title"
+        >
+          <div className="aboutProductHead" data-reveal>
+            <p className="sectionMarker">{t("Our own product")}</p>
+            <h2 id="product-title">
+              {t("We also build products of our own.")}
+            </h2>
+            <p>
+              {t(
+                "Darasoft Transport is the transport management platform we build and sell ourselves. We work on it the same way we work on client projects.",
+              )}
+            </p>
+          </div>
+          <div className="workGrid projectGrid projectGridSingle">
+            {productItems.map((item) => (
+              <ProjectFeature
+                key={item.project.slug}
+                item={item}
+                headingLevel={3}
+                wide
+                locale={locale}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="aboutClients" aria-labelledby="clients-title">
+          <div className="shell companySection">
+            <div className="aboutClientsHead" data-reveal>
+              <p className="sectionMarker">{t("Clients")}</p>
+              <h2 id="clients-title">{t("Who we\u2019ve worked with.")}</h2>
+              <p>
+                {t("Websites, online stores and designs we made for clients.")}
+              </p>
+            </div>
+          </div>
+          <ClientMarquee
+            built={clientProjects}
+            designed={designProjects}
+            locale={locale}
+          />
+        </section>
+
+        <section
+          className="shell companySection aboutPartner"
+          aria-labelledby="partner-title"
+        >
+          <div className="partnerBanner" data-reveal>
+            <div className="partnerBannerTitle">
+              <p className="partnerBannerMarker">{t("Partnership")}</p>
+              <h2 id="partner-title">{t("Darasoft \u00D7 Check8ge")}</h2>
+            </div>
+            <div className="partnerBannerCopy">
+              <p>
+                {t(
+                  "We have a long-term partnership with Check8ge. Check8ge turns operational and compliance requirements into digital checklists that teams complete, document and review.",
+                )}
+              </p>
+              <ul className="partnerBannerTags">
+                <li>{t("Compliance")}</li>
+                <li>{t("Checklists")}</li>
+                <li>{t("Audit trail")}</li>
+              </ul>
+              <a
+                className="partnerBannerCta"
+                href="https://check8ge.com/"
+                target="_blank"
+                rel="noopener"
+              >
+                {t("Discover Check8ge \u2197")}
+              </a>
+            </div>
+          </div>
+        </section>
 
         <section
           className="aboutPrinciplesBand"

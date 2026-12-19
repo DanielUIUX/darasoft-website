@@ -100,3 +100,133 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Own product */
+.aboutProductHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 8%;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.aboutProductHead .sectionMarker {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.aboutProductHead h2,
+.aboutProductHead p {
+  margin: 0;
+}
+.aboutProduct .workGrid.projectGrid {
+  width: 100%;
+}
+
+/* Clients */
+.aboutClients {
+  background: var(--paper2);
+}
+.aboutClientsHead {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+.aboutClientsHead h2 {
+  margin-bottom: 16px;
+}
+
+/* Partnership */
+
+@media (max-width: 860px) {
+  .aboutProductHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.aboutClients {
+  padding-bottom: var(--section-y-sm);
+}
+.aboutClients > .companySection {
+  padding-bottom: 0;
+}
+
+/* Partnership banner */
+.partnerBanner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 8%;
+  align-items: end;
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: 28px;
+  background: var(--blue);
+  color: #fff;
+}
+.companyPage .partnerBanner p {
+  color: rgba(255, 255, 255, 0.84);
+}
+.companyPage .partnerBanner .partnerBannerMarker {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+.companyPage .partnerBanner h2 {
+  margin: 0;
+  color: #fff;
+}
+.partnerBannerCopy > p:not(.partnerBannerMarker) {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.companyPage .partnerBannerTags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 24px 0 32px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.companyPage .partnerBannerTags li {
+  margin: 0;
+}
+.partnerBannerTags li + li::before {
+  content: "\00b7";
+  margin: 0 10px;
+}
+.partnerBannerCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 24px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 700;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+.partnerBannerCta:hover {
+  background: #eaf1ff;
+  transform: translateY(-2px);
+}
+.partnerBannerCta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  .partnerBanner {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partnerBannerCta {
+    transition: none;
+  }
+  .partnerBannerCta:hover {
+    transform: none;
+  }
+}
