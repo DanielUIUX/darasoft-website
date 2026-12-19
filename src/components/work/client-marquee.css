@@ -164,3 +164,21 @@ html[data-motion-paused="true"] .marqueeTrack {
     transition: none;
   }
 }
+
+/* Partners: a wordmark in the brand blue with a small label. */
+.marqueeList .marqueePartner {
+  gap: 10px;
+}
+.marqueePartner .marqueeWordmark {
+  color: var(--blue);
+  opacity: 1;
+}
+.marqueeBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

@@ -1075,9 +1075,10 @@ img {
 }
 
 /* partnership */
+/* Full width: the dark band runs edge to edge. */
 .partner {
-  padding: var(--section-y) 0;
-  background: #fff;
+  padding: 0;
+  background: var(--navy);
 }
 .partnerCard {
   display: grid;
@@ -1103,126 +1104,6 @@ img {
     auto,
     auto;
   overflow: hidden;
-}
-.partnerSignal::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 74, 173, 0.06) 7%,
-    rgba(155, 198, 255, 0.12) calc(12% - 2px),
-    rgba(155, 198, 255, 0.55) calc(12% - 1px),
-    transparent 12%
-  );
-  mask-image: linear-gradient(transparent 12%, #000 35%, #000 75%, transparent);
-  transform: translate3d(38%, 0, 0);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .partnerSignal::after {
-    will-change: transform;
-    animation: partnerScan 8s linear infinite;
-  }
-}
-html[data-motion-enabled="true"] .partnerSignal::after {
-  will-change: transform;
-  animation: partnerScan 8s linear infinite;
-}
-@keyframes partnerScan {
-  from {
-    transform: translate3d(-12%, 0, 0);
-  }
-  to {
-    transform: translate3d(100%, 0, 0);
-  }
-}
-.partnerLock {
-  position: absolute;
-  inset: 44px 42px auto;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-}
-.partnerLock b {
-  font-size: var(--fs-h1);
-  letter-spacing: -0.02em;
-}
-.partnerLock span {
-  color: #7894ba;
-  font-size: 28px;
-}
-.partnerLock strong {
-  font-size: var(--fs-h1);
-  letter-spacing: -0.02em;
-  color: #9bc6ff;
-}
-.flow {
-  position: absolute;
-  inset: 155px 42px 62px;
-}
-.flowNode {
-  position: absolute;
-  width: 86px;
-  height: 86px;
-  border: 1px solid rgba(139, 192, 255, 0.4);
-  background: rgba(9, 28, 54, 0.86);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  color: #e0edff;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.18);
-}
-.n1 {
-  left: 0;
-  top: 45%;
-}
-.n2 {
-  left: 32%;
-  top: 6%;
-}
-.n3 {
-  right: 22%;
-  top: 55%;
-}
-.n4 {
-  right: 0;
-  top: 14%;
-}
-.flowLine {
-  position: absolute;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(98, 170, 255, 0.15),
-    #62aaff,
-    rgba(98, 170, 255, 0.15)
-  );
-  transform-origin: left;
-}
-.l1 {
-  width: 45%;
-  left: 12%;
-  top: 52%;
-  transform: rotate(-30deg);
-}
-.l2 {
-  width: 42%;
-  left: 42%;
-  top: 25%;
-  transform: rotate(31deg);
-}
-.l3 {
-  width: 31%;
-  left: 70%;
-  top: 61%;
-  transform: rotate(-48deg);
 }
 .partnerCopy {
   padding: 78px 72px;
@@ -1283,7 +1164,7 @@ html[data-motion-enabled="true"] .partnerSignal::after {
 }
 .processLine {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid #cfd6df;
   position: relative;
 }
@@ -1326,7 +1207,7 @@ html[data-motion-enabled="true"] .partnerSignal::after {
   letter-spacing: 0.08em;
 }
 .step h3 {
-  margin: auto 0 14px;
+  margin: 56px 0 14px;
   font-size: 25px;
   letter-spacing: -0.02em;
 }
@@ -1915,12 +1796,15 @@ html[data-motion-enabled="true"] .partnerSignal::after {
     padding: 64px 50px;
   }
   .processLine {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
-  .step:nth-child(3) {
+  .step:nth-child(2) {
     border-right: 0;
   }
-  .step:nth-child(n + 4) {
+  .step:nth-child(odd) {
+    padding-left: 0;
+  }
+  .step:nth-child(n + 3) {
     border-top: 1px solid #dde2e8;
   }
   .aboutGrid {
@@ -2119,10 +2003,7 @@ html[data-motion-enabled="true"] .partnerSignal::after {
     padding-left: 20px;
     border-right: 0;
   }
-  .step:nth-child(3) {
-    border-right: 1px solid #dde2e8;
-  }
-  .step:last-child {
+  .step:nth-child(n + 3) {
     border-bottom: 0;
   }
   .about {
@@ -2315,20 +2196,6 @@ html[data-motion-enabled="true"] .partnerSignal::after {
   }
   .partnerSignal {
     min-height: 450px;
-  }
-  .partnerLock {
-    inset: 28px 24px auto;
-    gap: 10px;
-  }
-  .partnerLock span {
-    font-size: 22px;
-  }
-  .flow {
-    inset: 125px 24px 44px;
-  }
-  .flowNode {
-    width: 70px;
-    height: 70px;
   }
   .partnerCopy {
     padding: 48px 22px;
@@ -3047,14 +2914,6 @@ html[data-motion-paused="true"] *::after {
   .signalTop {
     flex-wrap: wrap;
   }
-  .partnerLock {
-    inset-inline: 24px;
-    flex-wrap: wrap;
-  }
-  .partnerLock b,
-  .partnerLock strong {
-    font-size: 34px;
-  }
   .footerTop {
     grid-template-columns: 1fr;
   }
@@ -3087,13 +2946,6 @@ html[data-motion-paused="true"] *::after {
 @media (max-width: 560px) {
   .signalTop {
     flex-wrap: wrap;
-  }
-  .partnerLock {
-    flex-wrap: wrap;
-  }
-  .partnerLock b,
-  .partnerLock strong {
-    font-size: 34px;
   }
   .partnerCopy h2 {
     font-size: var(--fs-h2);
@@ -3186,4 +3038,218 @@ html[data-motion-paused="true"] *::after {
 }
 .direct span {
   color: var(--muted);
+}
+
+/* Partnership: Check8ge's cycle on a ring. Data, check, proof and
+ * improvement light up in turn as a point of light travels around. */
+.partnerSignal {
+  display: grid;
+  place-items: center;
+  padding: 56px 40px;
+}
+.partnerCycle {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 1;
+}
+.cycleRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cycleRing circle {
+  fill: none;
+}
+.cycleOuter {
+  stroke: rgba(155, 198, 255, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+.cycleTrack {
+  stroke: rgba(155, 198, 255, 0.22);
+  stroke-width: 1.5;
+}
+.cycleSpin {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+}
+.cycleTrail {
+  stroke: #62aaff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 39;
+  opacity: 0.85;
+}
+.cycleRing .cycleDot {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px #62aaff) drop-shadow(0 0 14px #62aaff);
+}
+.cycleRing .cycleNode {
+  fill: var(--dark2);
+  stroke: rgba(155, 198, 255, 0.5);
+  stroke-width: 1.5;
+}
+.cycleCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 44%;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #b3c1d3;
+  transform: translate(-50%, -50%);
+}
+.cycleCheck {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(155, 198, 255, 0.35);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 74, 173, 0.55),
+    rgba(0, 74, 173, 0.15)
+  );
+}
+.cycleCheck::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 17px;
+  width: 13px;
+  height: 24px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.cycleStep {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid rgba(155, 198, 255, 0.26);
+  border-radius: 999px;
+  background: #101a29;
+  color: #dbe6f5;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.cycleStep span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(155, 198, 255, 0.12);
+  color: #9bc6ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+@keyframes cycleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Each step is lit for the quarter of the turn after the light reaches it. */
+@keyframes cycleStep {
+  0%,
+  20% {
+    border-color: #9bc6ff;
+    background: var(--blue);
+    color: #fff;
+    box-shadow:
+      0 0 0 6px rgba(0, 74, 173, 0.25),
+      0 16px 36px -10px rgba(0, 74, 173, 0.8);
+  }
+  27%,
+  94% {
+    border-color: rgba(155, 198, 255, 0.26);
+    background: #101a29;
+    color: #dbe6f5;
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cycleSpin {
+    animation: cycleSpin 8s linear infinite;
+  }
+  .cycleStep {
+    animation: cycleStep 8s ease-in-out infinite;
+  }
+}
+html[data-motion-enabled="true"] .cycleSpin {
+  animation: cycleSpin 8s linear infinite;
+}
+html[data-motion-enabled="true"] .cycleStep {
+  animation: cycleStep 8s ease-in-out infinite;
+}
+html[data-motion-paused="true"] :is(.cycleSpin, .cycleStep) {
+  animation-play-state: paused;
+}
+@media (max-width: 860px) {
+  .partnerSignal {
+    min-height: 0;
+    padding: 48px 24px;
+  }
+}
+@media (max-width: 560px) {
+  .partnerSignal {
+    min-height: 0;
+    padding: 40px 12px;
+  }
+  .cycleStep {
+    gap: 7px;
+    padding: 7px 12px 7px 8px;
+    font-size: 13px;
+  }
+  .cycleStep span {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  .cycleCenter {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .cycleCheck {
+    width: 52px;
+    height: 52px;
+  }
+  .cycleCheck::after {
+    left: 19px;
+    top: 13px;
+    width: 11px;
+    height: 20px;
+  }
+}
+.partnerCard {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  min-height: 720px;
+}
+.partnerCopy {
+  padding: 96px max(48px, calc((100vw - var(--shell)) / 2)) 96px 72px;
+}
+.partnerCopy > * {
+  max-width: 640px;
+}
+@media (max-width: 860px) {
+  .partnerCard {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .partnerCopy {
+    padding: 56px max(24px, calc((100vw - var(--shell)) / 2)) 72px;
+  }
 }
