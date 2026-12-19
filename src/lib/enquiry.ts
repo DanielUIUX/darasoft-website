@@ -5,9 +5,18 @@ export const projectTypes = [
   "Web platform",
   "Mobile app",
   "Online store",
+  "UI/UX design",
   "Improving an existing product",
   "Not sure yet",
 ] as const;
+export type ProjectType = (typeof projectTypes)[number];
+/** `/contact?service=…` preselects the matching project type. */
+export const serviceProjectTypes: Readonly<Record<string, ProjectType>> = {
+  web: "Web platform",
+  mobile: "Mobile app",
+  commerce: "Online store",
+  design: "UI/UX design",
+};
 export type Enquiry = {
   name: string;
   company: string;

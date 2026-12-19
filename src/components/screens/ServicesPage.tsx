@@ -293,7 +293,11 @@ export default function ServicesPage({
             <p className="deliverable">
               {t("User journeys · Prototypes · Final screens · Handover")}
             </p>
-            <p className="directionAlso">
+            <p className="directionAlso directionLinks">
+              <Link href={localizedPath("/contact?service=design", locale)}>
+                {t("Ask about a design project")}
+                {" →"}
+              </Link>
               <Link href={localizedPath("/work", locale)}>
                 {t("See all our design projects")}
                 {" →"}

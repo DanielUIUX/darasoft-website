@@ -1412,12 +1412,21 @@ html[data-motion-enabled="true"] .partnerSignal::after {
 .contactGrid {
   display: grid;
   grid-template-columns: 0.78fr 1.08fr;
-  gap: 96px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "intro form"
+    "aside form";
+  gap: 0 96px;
   align-items: start;
 }
 .contactIntro {
-  position: sticky;
-  top: 132px;
+  grid-area: intro;
+}
+.contactAside {
+  grid-area: aside;
+}
+.contactGrid > .formShell {
+  grid-area: form;
 }
 .contactIntro h2 {
   margin: 20px 0 0;
@@ -2123,12 +2132,18 @@ html[data-motion-enabled="true"] .partnerSignal::after {
     grid-template-columns: 1fr;
     gap: 52px;
   }
+  /* Phones and tablets: intro, then the form, then socials and next steps. */
   .contactGrid {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "intro"
+      "form"
+      "aside";
     gap: 52px;
   }
-  .contactIntro {
-    position: static;
+  .contactAside > .contactSocial {
+    margin-top: 0;
   }
   .formShell {
     padding: 32px;
