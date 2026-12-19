@@ -40,7 +40,7 @@ export default function WorkPage({
         <section
           className="portfolioSelection"
           id="selected-projects"
-          aria-label={t("Selected projects")}
+          aria-label={t("All projects")}
         >
           <ProjectGroups locale={locale} />
         </section>

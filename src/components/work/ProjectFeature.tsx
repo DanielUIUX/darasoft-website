@@ -9,11 +9,14 @@ export function ProjectFeature({
   item,
   headingLevel = 2,
   wide = false,
+  compact = false,
   locale = "en",
 }: {
   item: WorkGridItem;
   /** Large horizontal card, used for Darasoft products. */
   wide?: boolean;
+  /** Small card for dense grids: name and type only. */
+  compact?: boolean;
   /** Depends on where the card sits in the page outline. */
   headingLevel?: 2 | 3 | 4;
   locale?: Locale;
@@ -24,7 +27,7 @@ export function ProjectFeature({
   const href = localizedPath(`/work/${project.slug}`, locale);
   return (
     <article
-      className={`projectCard${wide ? " projectCardWide" : ""}`}
+      className={`projectCard${wide ? " projectCardWide" : ""}${compact ? " projectCardCompact" : ""}`}
       aria-labelledby={`project-${project.slug}`}
       data-reveal
     >
@@ -46,12 +49,16 @@ export function ProjectFeature({
           </span>
         </div>
         <p className="projectCardType">{t(project.type)}</p>
-        <p className="projectCardText">{t(description)}</p>
-        <ul className="projectCardTags" aria-label={t("Capabilities")}>
-          {project.capabilities.map((capability) => (
-            <li key={capability}>{t(capability)}</li>
-          ))}
-        </ul>
+        {!compact && (
+          <>
+            <p className="projectCardText">{t(description)}</p>
+            <ul className="projectCardTags" aria-label={t("Capabilities")}>
+              {project.capabilities.map((capability) => (
+                <li key={capability}>{t(capability)}</li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </article>
   );

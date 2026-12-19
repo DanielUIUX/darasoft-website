@@ -72,11 +72,9 @@
   "Order": "Comandă",
   "Pay": "Plată",
   "Fulfil": "Livrare",
-  "Selected Work | Darasoft": "Proiecte selectate | Darasoft",
   "Projects": "Proiecte",
   "we’ve worked on.": "la care am lucrat.",
   "See the projects": "Vezi proiectele",
-  "Selected projects": "Proiecte selectate",
   "What does your product need to do?": "Ce trebuie să facă produsul tău?",
   "Bring the business context. We’ll help shape the product, the interface and the engineering behind it.": "Spune-ne contextul afacerii. Te ajutăm să conturezi produsul, interfața și soluția tehnică din spate.",
   "A small team. You talk to the people who build your product.": "O echipă mică. Vorbești direct cu oamenii care îți construiesc produsul.",
@@ -334,7 +332,6 @@
   "Another store we built:": "Alt magazin făcut de noi:",
   "Included in every project.": "Incluse în fiecare proiect.",
   "Hosting": "Găzduire",
-  "Darasoft builds web platforms, mobile apps and online stores. Design, testing, hosting and support come with every project.": "Darasoft construiește platforme web, aplicații mobile și magazine online. Designul, testarea, găzduirea și suportul vin cu fiecare proiect.",
   "Online store": "Magazin online",
   "Improving an existing product": "Îmbunătățirea unui produs existent",
   "Not sure yet": "Nu știu încă",
@@ -562,5 +559,12 @@
   "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project.": "Mulțumim, mesajul a fost trimis. Îți răspundem pe e-mail, de obicei cu câteva întrebări despre proiect.",
   "Web platforms · Mobile apps · Online stores · UI/UX design": "Platforme web · Aplicații mobile · Magazine online · Design UI/UX",
   "Testing, hosting and support": "Testare, găzduire și suport",
-  "Ask about a design project": "Cere o ofertă de design"
+  "Ask about a design project": "Cere o ofertă de design",
+  "Projects | Darasoft": "Proiecte | Darasoft",
+  "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.": "Darasoft construiește platforme web, aplicații mobile și magazine online și face design UI/UX separat. Testarea, găzduirea și suportul vin cu fiecare proiect pe care îl construim.",
+  "All projects": "Toate proiectele",
+  "Filter projects": "Filtrează proiectele",
+  "All": "Toate",
+  "Products": "Produse",
+  "Websites and stores": "Site-uri și magazine"
 }

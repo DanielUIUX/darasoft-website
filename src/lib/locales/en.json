@@ -72,11 +72,9 @@
   "Order": "Order",
   "Pay": "Pay",
   "Fulfil": "Fulfil",
-  "Selected Work | Darasoft": "Selected Work | Darasoft",
   "Projects": "Projects",
   "we’ve worked on.": "we’ve worked on.",
   "See the projects": "See the projects",
-  "Selected projects": "Selected projects",
   "What does your product need to do?": "What does your product need to do?",
   "Bring the business context. We’ll help shape the product, the interface and the engineering behind it.": "Bring the business context. We’ll help shape the product, the interface and the engineering behind it.",
   "A small team. You talk to the people who build your product.": "A small team. You talk to the people who build your product.",
@@ -306,7 +304,6 @@
   "Another store we built:": "Another store we built:",
   "Included in every project.": "Included in every project.",
   "Hosting": "Hosting",
-  "Darasoft builds web platforms, mobile apps and online stores. Design, testing, hosting and support come with every project.": "Darasoft builds web platforms, mobile apps and online stores. Design, testing, hosting and support come with every project.",
   "Online store": "Online store",
   "Improving an existing product": "Improving an existing product",
   "Not sure yet": "Not sure yet",
@@ -534,5 +531,12 @@
   "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project.": "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project.",
   "Web platforms · Mobile apps · Online stores · UI/UX design": "Web platforms · Mobile apps · Online stores · UI/UX design",
   "Testing, hosting and support": "Testing, hosting and support",
-  "Ask about a design project": "Ask about a design project"
+  "Ask about a design project": "Ask about a design project",
+  "Projects | Darasoft": "Projects | Darasoft",
+  "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.": "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.",
+  "All projects": "All projects",
+  "Filter projects": "Filter projects",
+  "All": "All",
+  "Products": "Products",
+  "Websites and stores": "Websites and stores"
 }
