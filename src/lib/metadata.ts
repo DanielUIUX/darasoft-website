@@ -67,20 +67,37 @@ export function pageMetadata(path: string, locale: Locale): Metadata {
       alternateLocale: locales
         .filter((language) => language !== locale)
         .map((language) => localeInfo[language].openGraph),
+      ...(project?.cover && {
+        images: [
+          {
+            url: project.cover,
+            width: 1600,
+            height: 1200,
+            alt: project.name,
+          },
+        ],
+      }),
     },
+    ...(project?.cover && {
+      twitter: { card: "summary_large_image", images: [project.cover] },
+    }),
   };
 }
+// The production address wins over the per-deployment URL, so canonical links
+// and share images point at the live site, not at one build.
 const origin =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
 export const rootMetadata: Metadata = {
   metadataBase: new URL(origin),
   robots: { index: false, follow: false },
 };
 export const siteViewport: Viewport = {
-  themeColor: "#f7f7f3",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

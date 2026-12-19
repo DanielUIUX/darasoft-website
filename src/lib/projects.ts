@@ -13,6 +13,8 @@ export type Project = {
   featured?: boolean;
   type: string;
   summary: string;
+  /** Title of the overview section, written for this project. */
+  headline: string;
   /** Short line used on the project cards. */
   cardText: string;
   /** Fallback illustration, used only when there is no cover image. */
@@ -60,6 +62,7 @@ export const projects: readonly Project[] = [
     type: "Transport management platform (TMS)",
     summary:
       "Our own platform for transport companies: orders received by email, in PDF, as an image or in Word become trips.",
+    headline: "One place for orders, trips and the fleet.",
     cardText:
       "Orders, trips, fleet, drivers and documents for transport companies.",
     visual: "transport",
@@ -101,6 +104,7 @@ export const projects: readonly Project[] = [
     type: "Online store and fitting services",
     summary:
       "The online store of the sole Romanian importer of Perfect Level Master tile-levelling systems.",
+    headline: "A store where customers work out what they need.",
     cardText: "Tile-levelling systems and tools, sold online across Romania.",
     visual: "tiles",
     ...images("pin-tiler"),
@@ -139,6 +143,7 @@ export const projects: readonly Project[] = [
     type: "Online store",
     summary:
       "An online store for flower bulbs: lilies, tulips, daffodils, hyacinths, gladioli, dahlias and rose cuttings.",
+    headline: "Ten kinds of bulbs, and bundles customers build themselves.",
     cardText: "Flower bulbs and promotional bundles, delivered across Romania.",
     visual: "botanical",
     ...images("bulbi-de-crini"),
@@ -172,6 +177,7 @@ export const projects: readonly Project[] = [
     type: "Website for a Christian ministry",
     summary:
       "The website of a Christian ministry that works in Romania and the diaspora through music, evangelism and social help.",
+    headline: "Donations, radio and projects, in one place.",
     cardText: "Donations, live radio and the ministry's projects, in one site.",
     visual: "media",
     ...images("eldad"),
@@ -204,6 +210,7 @@ export const projects: readonly Project[] = [
     type: "Online Christian bookshop",
     summary:
       "An online Christian bookshop whose sales support the work of Misiunea Eldad.",
+    headline: "A bookshop whose sales support a ministry.",
     cardText: "Christian books and personalised leather Bibles, sold online.",
     visual: "media",
     ...images("eldad-shop"),
@@ -233,6 +240,7 @@ export const projects: readonly Project[] = [
     type: "Presentation website for a concrete products maker",
     summary:
       "The website of a maker of paving stones, concrete blocks and curbs from Ciprian Porumbescu, Suceava.",
+    headline: "From paving stones to an offer request, in a few clicks.",
     cardText: "Paving stones, blocks and curbs, with quick offer requests.",
     visual: "tiles",
     ...images("terrapav"),
@@ -266,6 +274,7 @@ export const projects: readonly Project[] = [
     type: "Website for a frozen berry supplier",
     summary:
       "The English website of a supplier of IQF frozen and fresh berries for food processors across Europe.",
+    headline: "A supplier website written for industrial buyers.",
     cardText: "Frozen and fresh berries for industrial buyers across Europe.",
     visual: "botanical",
     ...images("blueberrycurrant"),
@@ -301,6 +310,7 @@ export const projects: readonly Project[] = [
     type: "Website design for a crypto platform",
     summary:
       "The design of a presentation website for a platform where people buy, sell and store cryptocurrencies.",
+    headline: "Crypto, explained for people buying it the first time.",
     cardText:
       "A dark website for a crypto platform, made for first-time buyers.",
     visual: "media",
@@ -328,6 +338,7 @@ export const projects: readonly Project[] = [
     type: "Design for a personalised children's books store",
     summary:
       "The design of an online store where parents order books in which their child is the hero, illustrated with AI.",
+    headline: "A store where the child becomes the hero of the book.",
     cardText: "Personalised children's books, illustrated with AI.",
     visual: "media",
     ...designImages("storytimes"),
@@ -354,6 +365,7 @@ export const projects: readonly Project[] = [
     type: "Property listing platform design",
     summary:
       "The design of a real estate platform with property listings, filters and a page for each property.",
+    headline: "Listings that are quick to filter and compare.",
     cardText: "Property listings with filters, for a real estate agency.",
     visual: "media",
     ...designImages("homebag"),
@@ -380,6 +392,7 @@ export const projects: readonly Project[] = [
     type: "Travel agency website design",
     summary:
       "The design of a website for a travel agency, with tours, destinations and a booking search.",
+    headline: "A travel website that starts with the search.",
     cardText: "Tours, destinations and a booking search for a travel agency.",
     visual: "media",
     ...designImages("aventage-travel"),
@@ -406,6 +419,7 @@ export const projects: readonly Project[] = [
     type: "Online learning platform design",
     summary:
       "The design of an online learning platform with courses, instructors and memberships.",
+    headline: "Courses, instructors and plans, easy to compare.",
     cardText: "Courses, instructors and memberships for an online school.",
     visual: "media",
     ...designImages("skillforgehub"),
@@ -431,6 +445,7 @@ export const projects: readonly Project[] = [
     status: "Design project",
     type: "Online watch store design",
     summary: "The design of an online store for premium watches.",
+    headline: "A watch store where the photos do the selling.",
     cardText: "An online store for premium watches, built around the photos.",
     visual: "media",
     ...designImages("luxury-watch"),
@@ -457,6 +472,7 @@ export const projects: readonly Project[] = [
     type: "Electronics store design",
     summary:
       "The design of an online store for laptops, phones, tablets and gadgets.",
+    headline: "Electronics, organised so shoppers find them fast.",
     cardText: "Laptops, phones and gadgets, in a dark online store.",
     visual: "media",
     ...designImages("pc-generations"),
@@ -482,6 +498,7 @@ export const projects: readonly Project[] = [
     status: "Design project",
     type: "Furniture store design",
     summary: "The design of an online furniture store, organised by room.",
+    headline: "Furniture shown in the rooms it belongs in.",
     cardText: "Furniture collections, shown in furnished rooms.",
     visual: "media",
     ...designImages("furniture-shop"),
@@ -516,7 +533,15 @@ export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getNextProject(slug: string) {
+/**
+ * Projects to suggest at the end of a case study: the next ones of the same
+ * kind first (a store after a store, a design after a design), then others.
+ */
+export function getRelatedProjects(slug: string, count = 2) {
   const index = projects.findIndex((project) => project.slug === slug);
-  return projects[(index + 1) % projects.length];
+  const current = projects[index];
+  const after = [...projects.slice(index + 1), ...projects.slice(0, index)];
+  const sameKind = after.filter((project) => project.kind === current?.kind);
+  const others = after.filter((project) => project.kind !== current?.kind);
+  return [...sameKind, ...others].slice(0, count);
 }

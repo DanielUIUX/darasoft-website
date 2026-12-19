@@ -3,9 +3,14 @@ import { type Locale, localizedPath } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
 import { CompanyPage, PageClosing } from "@/components/pages/CompanyPage";
-import { getNextProject, type Project } from "@/lib/projects";
+import { getRelatedProjects, type Project } from "@/lib/projects";
+import { workGrid } from "@/lib/work-grid";
+import { ProjectFeature } from "./ProjectFeature";
 import { ProjectVisual } from "./ProjectVisual";
+import "./work-grid.css";
+import "./project-card.css";
 import "./work.css";
+
 export function CaseStudy({
   project,
   locale = "en",
@@ -15,8 +20,13 @@ export function CaseStudy({
   locale?: Locale;
 }) {
   const t = getTranslator(locale);
-  const next = getNextProject(project.slug);
+  const related = getRelatedProjects(project.slug).map((item) =>
+    workGrid.find((entry) => entry.project.slug === item.slug)!,
+  );
   const isProduct = project.kind === "product";
+  const isDesign = project.kind === "design";
+  const desktop = project.screens?.desktop;
+  const side = project.screens?.mobile ?? project.screens?.page;
   return (
     <CompanyPage route={project.slug} locale={locale}>
       <div className="portfolioPage">
@@ -26,7 +36,7 @@ export function CaseStudy({
             href={localizedPath("/work", locale)}
             data-reveal
           >
-            {t("← All work")}
+            {t("\u2190 All work")}
           </Link>
           <p className="eyebrow" data-reveal>
             {t(project.status)}
@@ -47,7 +57,7 @@ export function CaseStudy({
                       rel="noopener"
                     >
                       {link.label}
-                      <span aria-hidden="true">{"↗"}</span>
+                      <span aria-hidden="true">{"\u2197"}</span>
                     </a>
                   ))}
                 </div>
@@ -55,13 +65,53 @@ export function CaseStudy({
             </div>
           </div>
         </section>
+
         <div className="shell caseMainVisual" data-reveal>
-          <ProjectVisual project={project} detail locale={locale} />
+          {desktop ? (
+            <figure className="caseBrowser">
+              <div className="screenBar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                {project.links?.[0] && <span>{project.links[0].label}</span>}
+              </div>
+              <Image
+                src={desktop}
+                alt={`${t(project.name)}: ${t("desktop version")}`}
+                width={1389}
+                height={868}
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                priority
+              />
+            </figure>
+          ) : (
+            <ProjectVisual project={project} detail locale={locale} />
+          )}
         </div>
+
         <section
           className="shell caseOverview companySection"
           aria-labelledby="overview-title"
         >
+          <div className="caseNarrative">
+            <div data-reveal>
+              <p className="sectionMarker">{t("Overview")}</p>
+              <h2 id="overview-title">{t(project.headline)}</h2>
+              <p>{t(project.overview)}</p>
+            </div>
+            {project.problem && (
+              <div data-reveal>
+                <h3>{t("The business problem")}</h3>
+                <p>{t(project.problem)}</p>
+              </div>
+            )}
+            {project.approach && (
+              <div data-reveal>
+                <h3>{t("Our approach")}</h3>
+                <p>{t(project.approach)}</p>
+              </div>
+            )}
+          </div>
           <aside
             className="caseFacts"
             aria-label={t("Project facts")}
@@ -73,7 +123,7 @@ export function CaseStudy({
                 <dd>{t(project.client ?? project.name)}</dd>
               </div>
               <div>
-                <dt>{t("Darasoft’s role")}</dt>
+                <dt>{t("Darasoft\u2019s role")}</dt>
                 <dd>{t(project.role)}</dd>
               </div>
               {project.stack && (
@@ -101,101 +151,67 @@ export function CaseStudy({
               )}
             </dl>
           </aside>
-          <div className="caseNarrative">
-            <div data-reveal>
-              <p className="sectionMarker">{t("Overview")}</p>
-              <h2 id="overview-title">{t("The project at a glance.")}</h2>
-              <p>{t(project.overview)}</p>
-            </div>
-            {project.problem && (
-              <div data-reveal>
-                <h3>{t("The business problem")}</h3>
-                <p>{t(project.problem)}</p>
-              </div>
-            )}
-            {project.approach && (
-              <div data-reveal>
-                <h3>{t("Our approach")}</h3>
-                <p>{t(project.approach)}</p>
-              </div>
-            )}
-          </div>
         </section>
+
         <section className="caseScope" aria-labelledby="built-title">
-          <div className="shell companySection">
-            <div className="scopeHeading" data-reveal>
-              <h2 id="built-title">{t("What we built.")}</h2>
-            </div>
-            <div className="scopeRows">
-              {project.built.map((item) => (
-                <div className="scopeRow" key={item.title} data-reveal>
-                  <h3>{t(item.title)}</h3>
-                  <p>{t(item.text)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        {project.screens && (
-          <section
-            className="shell companySection caseScreens"
-            aria-labelledby="screens-title"
+          <div
+            className={`shell companySection caseScopeGrid${side ? "" : " caseScopeSolo"}`}
           >
-            <h2 id="screens-title" data-reveal>
-              {t(
-                project.screens.mobile ? "Desktop and mobile." : "The design.",
-              )}
-            </h2>
-            <div className="caseScreensGrid">
-              <figure className="screenDesktop" data-reveal>
-                <div className="screenBar" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </div>
+            <div>
+              <div className="scopeHeading" data-reveal>
+                <h2 id="built-title">
+                  {t(isDesign ? "What we designed." : "What we built.")}
+                </h2>
+              </div>
+              <div className="scopeRows">
+                {project.built.map((item) => (
+                  <div className="scopeRow" key={item.title} data-reveal>
+                    <h3>{t(item.title)}</h3>
+                    <p>{t(item.text)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {side && (
+              <figure
+                className={
+                  project.screens?.mobile ? "screenMobile" : "screenPage"
+                }
+                data-reveal
+              >
                 <Image
-                  src={project.screens.desktop}
-                  alt={`${t(project.name)}: ${t("desktop version")}`}
-                  width={1374}
-                  height={859}
-                  sizes="(max-width: 860px) 100vw, 70vw"
+                  src={side}
+                  alt={`${t(project.name)}: ${t(
+                    project.screens?.mobile
+                      ? "mobile version"
+                      : "more of the page design",
+                  )}`}
+                  width={project.screens?.mobile ? 390 : 656}
+                  height={project.screens?.mobile ? 844 : 1736}
+                  sizes="(max-width: 860px) 70vw, 320px"
                 />
               </figure>
-              {project.screens.mobile && (
-                <figure className="screenMobile" data-reveal>
-                  <Image
-                    src={project.screens.mobile}
-                    alt={`${t(project.name)}: ${t("mobile version")}`}
-                    width={390}
-                    height={844}
-                    sizes="(max-width: 860px) 60vw, 300px"
-                  />
-                </figure>
-              )}
-              {project.screens.page && (
-                <figure className="screenPage" data-reveal>
-                  <Image
-                    src={project.screens.page}
-                    alt={`${t(project.name)}: ${t("more of the page design")}`}
-                    width={656}
-                    height={1736}
-                    sizes="(max-width: 860px) 80vw, 300px"
-                  />
-                </figure>
-              )}
-            </div>
-          </section>
-        )}
-        <nav className="nextProject" aria-label={t("Next project")}>
-          <div className="shell" data-reveal>
-            <p className="sectionMarker">{t("Next project")}</p>
-            <Link href={localizedPath(`/work/${next.slug}`, locale)}>
-              <span>{t(next.name)}</span>
-              <span aria-hidden="true">{"→"}</span>
-            </Link>
-            <p>{t(next.type)}</p>
+            )}
           </div>
-        </nav>
+        </section>
+
+        <section className="caseMore" aria-labelledby="more-title">
+          <div className="projectGroupHead" data-reveal>
+            <h2 id="more-title">{t("More projects")}</h2>
+            <p>{t("Similar work, picked for you.")}</p>
+          </div>
+          <div className="workGrid projectGrid">
+            {related.map((item) => (
+              <ProjectFeature
+                key={item.project.slug}
+                item={item}
+                headingLevel={3}
+                locale={locale}
+              />
+            ))}
+          </div>
+        </section>
+
         <PageClosing title={t("Have a product in mind?")} locale={locale}>
           {t("Tell us about the work your software needs to support.")}
         </PageClosing>
