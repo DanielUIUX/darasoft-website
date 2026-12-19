@@ -298,7 +298,7 @@ export default function ServicesPage({
                 {t("Ask about a design project")}
                 {" →"}
               </Link>
-              <Link href={localizedPath("/work", locale)}>
+              <Link href={localizedPath("/work?filter=design", locale)}>
                 {t("See all our design projects")}
                 {" →"}
               </Link>

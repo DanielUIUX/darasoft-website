@@ -9,6 +9,7 @@ import {
   type WorkGridItem,
 } from "@/lib/work-grid";
 import { ProjectFeature } from "./ProjectFeature";
+import { ProjectFilter } from "./ProjectFilter";
 
 function Group({
   title,
@@ -16,6 +17,7 @@ function Group({
   items,
   level,
   wide = false,
+  compact = false,
   locale,
 }: {
   title: string;
@@ -23,25 +25,31 @@ function Group({
   items: WorkGridItem[];
   level: 2 | 3;
   wide?: boolean;
+  /** Smaller cards, four to a row on desktop. */
+  compact?: boolean;
   locale: Locale;
 }) {
   const t = getTranslator(locale);
   const Heading = `h${level}` as const;
+  const gridClass = wide
+    ? " projectGridSingle"
+    : compact
+      ? " projectGridCompact"
+      : "";
   return (
     <div className="projectGroup">
       <div className="projectGroupHead" data-reveal>
         <Heading>{t(title)}</Heading>
         <p>{t(text)}</p>
       </div>
-      <div
-        className={`workGrid projectGrid${wide ? " projectGridSingle" : ""}`}
-      >
+      <div className={`workGrid projectGrid${gridClass}`}>
         {items.map((item) => (
           <ProjectFeature
             key={item.project.slug}
             item={item}
             headingLevel={(level + 1) as 3 | 4}
             wide={wide}
+            compact={compact}
             locale={locale}
           />
         ))}
@@ -52,7 +60,8 @@ function Group({
 
 /**
  * Darasoft's own products first, then client work. The homepage shows a
- * selection (projects marked `featured`); the Work page shows everything.
+ * selection (projects marked `featured`); the Work page shows everything,
+ * with filters.
  */
 export function ProjectGroups({
   level = 2,
@@ -66,50 +75,75 @@ export function ProjectGroups({
   locale?: Locale;
 }) {
   const t = getTranslator(locale);
+  const products = (
+    <Group
+      title="Our products"
+      text="Built and sold by Darasoft."
+      items={productItems}
+      level={level}
+      wide
+      locale={locale}
+    />
+  );
+  if (selection)
+    return (
+      <>
+        {products}
+        <Group
+          title="Client projects"
+          text="A few of the websites, stores and designs we made for clients."
+          items={featuredItems}
+          level={level}
+          locale={locale}
+        />
+        <div className="projectGroupMore" data-reveal>
+          <Link href={localizedPath("/work", locale)}>
+            {t("See all projects")}
+            <span aria-hidden="true">{"→"}</span>
+          </Link>
+        </div>
+      </>
+    );
   return (
-    <>
-      <Group
-        title="Our products"
-        text="Built and sold by Darasoft."
-        items={productItems}
-        level={level}
-        wide
-        locale={locale}
-      />
-      {selection ? (
-        <>
-          <Group
-            title="Client projects"
-            text="A few of the websites, stores and designs we made for clients."
-            items={featuredItems}
-            level={level}
-            locale={locale}
-          />
-          <div className="projectGroupMore" data-reveal>
-            <Link href={localizedPath("/work", locale)}>
-              {t("See all projects")}
-              <span aria-hidden="true">{"→"}</span>
-            </Link>
-          </div>
-        </>
-      ) : (
-        <>
-          <Group
-            title="Websites we built"
-            text="Websites and online stores we designed and built for clients."
-            items={clientItems}
-            level={level}
-            locale={locale}
-          />
-          <Group
-            title="Design projects"
-            text="Websites and online stores we designed for clients."
-            items={designItems}
-            level={level}
-            locale={locale}
-          />
-        </>
-      )}
-    </>
+    <ProjectFilter
+      label="Filter projects"
+      panels={[
+        {
+          id: "products",
+          label: "Products",
+          count: productItems.length,
+          content: products,
+        },
+        {
+          id: "built",
+          label: "Websites and stores",
+          count: clientItems.length,
+          content: (
+            <Group
+              title="Websites we built"
+              text="Websites and online stores we designed and built for clients."
+              items={clientItems}
+              level={level}
+              locale={locale}
+            />
+          ),
+        },
+        {
+          id: "design",
+          label: "UI/UX design",
+          count: designItems.length,
+          content: (
+            <Group
+              title="Design projects"
+              text="Websites and online stores we designed for clients."
+              items={designItems}
+              level={level}
+              compact
+              locale={locale}
+            />
+          ),
+        },
+      ]}
+    />
   );
 }

@@ -15,10 +15,10 @@ const content = {
   ],
   "/services": [
     "Software Development Services | Darasoft",
-    "Darasoft builds web platforms, mobile apps and online stores. Design, testing, hosting and support come with every project.",
+    "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.",
   ],
   "/work": [
-    "Selected Work | Darasoft",
+    "Projects | Darasoft",
     "Darasoft Transport, our own TMS platform, and the websites, online stores and designs we made for clients such as Pin Tiler, Terrapav, Bulbi de Crini and Kriptomat.",
   ],
   "/about": [

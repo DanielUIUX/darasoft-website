@@ -60,4 +60,8 @@ export const clientMessageKeys = [
   "Enter a valid email address.",
   "Choose a project type.",
   "Tell us about the problem in 10–3,000 characters.",
+  "Filter projects",
+  "All",
+  "Products",
+  "Websites and stores",
 ] as const satisfies readonly MessageKey[];
