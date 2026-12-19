@@ -1,5 +1,6 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale, localizedPath } from "@/lib/i18n";
+import Image from "next/image";
 import Link from "next/link";
 import {
   CompanyPage,
@@ -15,10 +16,64 @@ function projectItem(slug: string) {
   return item;
 }
 
-const directions = [
-  { id: "web", label: "Web platforms" },
-  { id: "mobile", label: "Mobile apps" },
-  { id: "commerce", label: "Online stores" },
+const services = [
+  {
+    id: "web",
+    label: "Web platforms",
+    text: "One place for your team’s records, approvals and reports.",
+  },
+  {
+    id: "mobile",
+    label: "Mobile apps",
+    text: "iOS and Android apps for people who work away from a desk.",
+  },
+  {
+    id: "commerce",
+    label: "Online stores",
+    text: "Stores where product data, stock and payments work together.",
+  },
+  {
+    id: "design",
+    label: "UI/UX design",
+    text: "Interfaces designed on their own, ready for any development team.",
+  },
+] as const;
+
+/** Design-only projects shown as examples in the UI/UX section. */
+const designExamples = [
+  "kriptomat",
+  "storytimes",
+  "homebag",
+  "skillforgehub",
+] as const;
+
+/**
+ * Screenshot of the Darasoft Driver app (390 × 844), in public/work/.
+ * Until there is one, the mobile section shows a text card instead.
+ */
+const driverAppScreen: string | null = null;
+
+const steps = [
+  {
+    title: "Conversation",
+    text: "We listen to what you need, look at what you already have and agree on what the first version should do.",
+    result: "A written scope and proposal.",
+  },
+  {
+    title: "Design",
+    text: "We map the user journeys and design the key screens as a prototype you can click through before any code is written.",
+    result: "A clickable prototype.",
+  },
+  {
+    title: "Development",
+    text: "We build in stages and show you working software along the way, so changes happen early, when they are cheap.",
+    result: "A test version you can use.",
+  },
+  {
+    title: "Launch and support",
+    text: "We launch, watch how the product behaves and keep improving it based on how people use it.",
+    result: "The live product, looked after.",
+  },
 ] as const;
 
 const included = [
@@ -47,6 +102,7 @@ export default function ServicesPage({
 } = {}) {
   const t = getTranslator(locale);
   const bulbi = projectItem("bulbi-de-crini").project;
+  const transport = projectItem("darasoft-transport").project;
   return (
     <CompanyPage route="services" locale={locale}>
       <section className="shell companyHero servicesHero">
@@ -61,22 +117,29 @@ export default function ServicesPage({
         <div className="companyHeroBottom" data-reveal>
           <p>
             {t(
-              "Web platforms, mobile apps and online stores. Design, testing, hosting and support are part of every project.",
+              "Web platforms, mobile apps, online stores and UI/UX design. Testing, hosting and support are part of every project we build.",
             )}
           </p>
           <ProjectLink locale={locale}>
             {t("Tell us what you’re building")}
           </ProjectLink>
         </div>
-        <nav
-          className="serviceJourney directionNav"
-          aria-label={t("What we build")}
-          data-reveal
-        >
-          {directions.map(({ id, label }) => (
-            <a key={id} href={localizedPath(`#${id}`, locale)}>
-              {t(label)}
-              <span aria-hidden="true">{"↓"}</span>
+        <nav className="serviceCards" aria-label={t("Our services")}>
+          {services.map(({ id, label, text }, index) => (
+            <a
+              key={id}
+              href={localizedPath(`#${id}`, locale)}
+              className="serviceCard"
+              data-reveal
+            >
+              <span className="serviceCardNumber">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <strong>{t(label)}</strong>
+              <span className="serviceCardText">{t(text)}</span>
+              <span className="serviceCardArrow" aria-hidden="true">
+                {"↓"}
+              </span>
             </a>
           ))}
         </nav>
@@ -141,13 +204,37 @@ export default function ServicesPage({
               )}
             </p>
           </div>
-          <div className="directionPhone" aria-hidden="true" data-reveal>
-            <div className="directionPhoneScreen">
-              <span>{t("Mobile")}</span>
-              <strong>{t("Works in the field.")}</strong>
-              <span>{t("Capture → Sync")}</span>
-            </div>
-          </div>
+          {driverAppScreen ? (
+            <figure className="directionPhone" data-reveal>
+              <Image
+                src={driverAppScreen}
+                alt={t("The Darasoft Driver app")}
+                width={390}
+                height={844}
+                sizes="300px"
+              />
+            </figure>
+          ) : (
+            <Link
+              className="directionExample"
+              href={localizedPath(`/work/${transport.slug}`, locale)}
+              data-reveal
+            >
+              <span className="directionExampleMarker">
+                {t("A real example")}
+              </span>
+              <strong>{t("Darasoft Driver")}</strong>
+              <span>
+                {t(
+                  "The mobile app drivers use with Darasoft Transport, our platform for transport companies.",
+                )}
+              </span>
+              <span className="directionExampleLink">
+                {t("See Darasoft Transport")}
+                <span aria-hidden="true">{" →"}</span>
+              </span>
+            </Link>
+          )}
         </div>
       </section>
 
@@ -183,6 +270,83 @@ export default function ServicesPage({
             locale={locale}
           />
         </div>
+      </section>
+
+      <section className="companyTint">
+        <div
+          className="shell companySection serviceDirection"
+          id="design"
+          aria-labelledby="design-title"
+        >
+          <div className="directionCopy" data-reveal>
+            <h2 id="design-title">{t("UI/UX design")}</h2>
+            <p className="solutionProblem">
+              {t(
+                "Sometimes you already have developers, or you want to see the product before anyone writes code.",
+              )}
+            </p>
+            <p>
+              {t(
+                "We design the interface on its own: the user journeys, a clickable prototype and the final screens, ready to hand over to your development team or to ours.",
+              )}
+            </p>
+            <p className="deliverable">
+              {t("User journeys · Prototypes · Final screens · Handover")}
+            </p>
+            <p className="directionAlso">
+              <Link href={localizedPath("/work", locale)}>
+                {t("See all our design projects")}
+                {" →"}
+              </Link>
+            </p>
+          </div>
+          <ul className="designExamples" aria-label={t("Design projects")}>
+            {designExamples.map((slug) => {
+              const project = projectItem(slug).project;
+              return (
+                <li key={slug} data-reveal>
+                  <Link href={localizedPath(`/work/${slug}`, locale)}>
+                    {project.cover ? (
+                      <Image
+                        src={project.cover}
+                        alt=""
+                        width={1600}
+                        height={1200}
+                        sizes="(max-width: 860px) 45vw, 22vw"
+                      />
+                    ) : null}
+                    <span>{t(project.name)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        className="shell companySection workflowSection"
+        id="process"
+        aria-labelledby="process-title"
+      >
+        <div className="workflowHead" data-reveal>
+          <p className="sectionMarker">{t("How we work")}</p>
+          <h2 id="process-title">{t("From the first message to launch.")}</h2>
+        </div>
+        <ol className="workflowSteps">
+          {steps.map(({ title, text, result }, index) => (
+            <li key={title} data-reveal>
+              <span className="workflowNumber">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{t(title)}</h3>
+              <p>{t(text)}</p>
+              <p className="workflowResult">
+                <span>{t("You get:")}</span> {t(result)}
+              </p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="companyNavy">
