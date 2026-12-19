@@ -29,7 +29,9 @@ export function SiteFooter({
             />
           </div>
           <p className="footerDescriptor">
-            {t("Web platforms \u00B7 Mobile apps \u00B7 Online stores")}
+            {t(
+              "Web platforms \u00B7 Mobile apps \u00B7 Online stores \u00B7 UI/UX design",
+            )}
           </p>
           <h2 className="footerLead">
             {t("Have a project in mind? Write to us.")}
@@ -65,8 +67,11 @@ export function SiteFooter({
             <Link href={localizedPath("/services#commerce", locale)}>
               {t("Online stores")}
             </Link>
+            <Link href={localizedPath("/services#design", locale)}>
+              {t("UI/UX design")}
+            </Link>
             <Link href={localizedPath("/services#included", locale)}>
-              {t("Design, testing and hosting")}
+              {t("Testing, hosting and support")}
             </Link>
           </div>
           <div className="footerCol">

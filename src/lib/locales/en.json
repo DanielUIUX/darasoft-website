@@ -96,7 +96,6 @@
   "A few lines are enough to start.": "A few lines are enough to start.",
   "Sending...": "Sending...",
   "Send project details": "Send project details",
-  "Thanks, your project details were sent. We’ll get back to you soon.": "Thanks, your project details were sent. We’ll get back to you soon.",
   "Sending your project details…": "Sending your project details…",
   "Prefer email?": "Prefer email?",
   "Please email your project details to": "Please email your project details to",
@@ -481,7 +480,6 @@
   "Darasoft Transport, our own TMS platform, and the websites, online stores and designs we made for clients such as Pin Tiler, Terrapav, Bulbi de Crini and Kriptomat.": "Darasoft Transport, our own TMS platform, and the websites, online stores and designs we made for clients such as Pin Tiler, Terrapav, Bulbi de Crini and Kriptomat.",
   "Darasoft on social media": "Darasoft on social media",
   "Web platforms · Mobile apps · Online stores": "Web platforms · Mobile apps · Online stores",
-  "Design, testing and hosting": "Design, testing and hosting",
   "One place for orders, trips and the fleet.": "One place for orders, trips and the fleet.",
   "A store where customers work out what they need.": "A store where customers work out what they need.",
   "Ten kinds of bulbs, and bundles customers build themselves.": "Ten kinds of bulbs, and bundles customers build themselves.",
@@ -532,5 +530,9 @@
   "A test version you can use.": "A test version you can use.",
   "Launch and support": "Launch and support",
   "We launch, watch how the product behaves and keep improving it based on how people use it.": "We launch, watch how the product behaves and keep improving it based on how people use it.",
-  "The live product, looked after.": "The live product, looked after."
+  "The live product, looked after.": "The live product, looked after.",
+  "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project.": "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project.",
+  "Web platforms · Mobile apps · Online stores · UI/UX design": "Web platforms · Mobile apps · Online stores · UI/UX design",
+  "Testing, hosting and support": "Testing, hosting and support",
+  "Ask about a design project": "Ask about a design project"
 }

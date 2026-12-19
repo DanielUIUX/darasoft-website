@@ -15,11 +15,15 @@ import {
   contactError,
   enquiryAddress,
   projectTypes,
+  serviceProjectTypes,
   validateEnquiry,
+  type ProjectType,
   type EnquiryErrors,
 } from "@/lib/enquiry";
 import "./contact-form.css";
 const subscribe = () => () => {};
+const readSearch = () => window.location.search;
+const noSearch = () => "";
 
 function ProjectTypeSelect({
   id,
@@ -33,9 +37,12 @@ function ProjectTypeSelect({
   const t = useTranslator();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<(typeof projectTypes)[number]>(
-    projectTypes[0],
-  );
+  const search = useSyncExternalStore(subscribe, readSearch, noSearch);
+  const preset =
+    serviceProjectTypes[new URLSearchParams(search).get("service") ?? ""];
+  // null until the visitor picks: the URL preset (or the first type) applies.
+  const [picked, setPicked] = useState<ProjectType | null>(null);
+  const selected = picked ?? preset ?? projectTypes[0];
   const listId = `${id}-options`;
 
   const focusOption = (index: number) => {
@@ -44,8 +51,8 @@ function ProjectTypeSelect({
     options?.[Math.max(0, Math.min(index, options.length - 1))]?.focus();
   };
 
-  const choose = (option: (typeof projectTypes)[number]) => {
-    setSelected(option);
+  const choose = (option: ProjectType) => {
+    setPicked(option);
     setOpen(false);
     requestAnimationFrame(() =>
       rootRef.current
@@ -102,7 +109,7 @@ function ProjectTypeSelect({
       if (!root?.contains(event.target as Node)) setOpen(false);
     };
     const reset = () => {
-      setSelected(projectTypes[0]);
+      setPicked(projectTypes[0]);
       setOpen(false);
     };
     document.addEventListener("pointerdown", close);
@@ -335,7 +342,7 @@ export function ContactForm() {
           >
             {t(
               status === "success" ? (
-                "Thanks, your project details were sent. We’ll get back to you soon."
+                "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project."
               ) : status === "error" ? (
                 contactError
               ) : status === "submitting" ? (

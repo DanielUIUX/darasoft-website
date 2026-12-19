@@ -96,7 +96,6 @@
   "A few lines are enough to start.": "Câteva rânduri sunt suficiente pentru început.",
   "Sending...": "Se trimite...",
   "Send project details": "Trimite detaliile proiectului",
-  "Thanks, your project details were sent. We’ll get back to you soon.": "Mulțumim, detaliile proiectului au fost trimise. Revenim în curând.",
   "Sending your project details…": "Se trimit detaliile proiectului…",
   "Prefer email?": "Preferi să ne scrii?",
   "Please email your project details to": "Trimite detaliile proiectului la",
@@ -509,7 +508,6 @@
   "Darasoft Transport, our own TMS platform, and the websites, online stores and designs we made for clients such as Pin Tiler, Terrapav, Bulbi de Crini and Kriptomat.": "Darasoft Transport, platforma noastră TMS, și site-urile, magazinele online și designurile făcute pentru clienți ca Pin Tiler, Terrapav, Bulbi de Crini și Kriptomat.",
   "Darasoft on social media": "Darasoft pe rețelele sociale",
   "Web platforms · Mobile apps · Online stores": "Platforme web · Aplicații mobile · Magazine online",
-  "Design, testing and hosting": "Design, testare și găzduire",
   "One place for orders, trips and the fleet.": "Un singur loc pentru comenzi, curse și flotă.",
   "A store where customers work out what they need.": "Un magazin în care clientul își calculează singur necesarul.",
   "Ten kinds of bulbs, and bundles customers build themselves.": "Zece tipuri de bulbi și pachete pe care clienții și le alcătuiesc singuri.",
@@ -560,5 +558,9 @@
   "A test version you can use.": "O versiune de test pe care o poți folosi.",
   "Launch and support": "Lansare și suport",
   "We launch, watch how the product behaves and keep improving it based on how people use it.": "Lansăm, urmărim cum se comportă produsul și îl îmbunătățim după cum îl folosesc oamenii.",
-  "The live product, looked after.": "Produsul live, întreținut."
+  "The live product, looked after.": "Produsul live, întreținut.",
+  "Thanks, your message was sent. We’ll reply by email, usually with a few questions about your project.": "Mulțumim, mesajul a fost trimis. Îți răspundem pe e-mail, de obicei cu câteva întrebări despre proiect.",
+  "Web platforms · Mobile apps · Online stores · UI/UX design": "Platforme web · Aplicații mobile · Magazine online · Design UI/UX",
+  "Testing, hosting and support": "Testare, găzduire și suport",
+  "Ask about a design project": "Cere o ofertă de design"
 }

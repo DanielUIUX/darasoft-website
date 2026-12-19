@@ -32,6 +32,9 @@ export function Contact({
             </a>
             <span>{t("Romania \u00B7 Europe \u00B7 Remote")}</span>
           </div>
+        </div>
+        <ContactForm />
+        <div className="contactAside" data-reveal="left">
           <SocialLinks
             label={t("Darasoft on social media")}
             className="contactSocial"
@@ -59,7 +62,6 @@ export function Contact({
             </div>
           )}
         </div>
-        <ContactForm />
       </div>
     </section>
   );
