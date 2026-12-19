@@ -27,6 +27,14 @@ export type Project = {
   /** Desktop screenshot, plus a phone screenshot or the full page design. */
   screens?: { desktop: string; mobile?: string; page?: string };
   links?: readonly ProjectLink[];
+  /** Client logo for the scrolling band on the About page, in public/clients/. */
+  logo?: {
+    src: string;
+    width: number;
+    height: number;
+    /** The logo has white parts (text) that disappear on a light band. */
+    light?: boolean;
+  };
   client?: string;
   role: string;
   stack?: readonly string[];
@@ -97,6 +105,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pin-tiler",
+    logo: { src: "/clients/pin-tiler.svg", width: 300, height: 103 },
     featured: true,
     name: "Pin Tiler",
     kind: "client",
@@ -136,6 +145,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "bulbi-de-crini",
+    logo: { src: "/clients/bulbi-de-crini.png", width: 320, height: 320 },
     featured: true,
     name: "Bulbi de Crini",
     kind: "client",
@@ -171,6 +181,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "eldad",
+    logo: { src: "/clients/eldad.png", width: 400, height: 329 },
     name: "Misiunea Eldad",
     kind: "client",
     status: "Client project",
@@ -204,6 +215,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "eldad-shop",
+    logo: { src: "/clients/eldad-shop.png", width: 500, height: 122 },
     name: "Eldad Shop",
     kind: "client",
     status: "Client project",
@@ -233,6 +245,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "terrapav",
+    logo: { src: "/clients/terrapav.jpg", width: 450, height: 480 },
     name: "Terrapav",
     kind: "client",
     status: "Client project",
@@ -268,6 +281,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "blueberrycurrant",
+    logo: { src: "/clients/blueberrycurrant.png", width: 402, height: 109 },
     name: "BlueberryCurrant",
     kind: "client",
     status: "Client project",
@@ -303,6 +317,12 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "kriptomat",
+    logo: {
+      src: "/clients/kriptomat.png",
+      width: 143,
+      height: 23,
+      light: true,
+    },
     name: "Kriptomat",
     kind: "design",
     status: "Design project",
@@ -332,6 +352,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "storytimes",
+    logo: { src: "/clients/storytimes.png", width: 141, height: 28 },
     name: "StoryTimes",
     kind: "design",
     status: "Design project",
@@ -359,6 +380,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "homebag",
+    logo: { src: "/clients/homebag.png", width: 113, height: 24 },
     name: "HomeBag",
     kind: "design",
     status: "Design project",
@@ -386,6 +408,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "aventage-travel",
+    logo: { src: "/clients/aventage-travel.png", width: 172, height: 13 },
     name: "Aventage Travel",
     kind: "design",
     status: "Design project",
@@ -413,6 +436,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "skillforgehub",
+    logo: { src: "/clients/skillforgehub.png", width: 165, height: 20 },
     name: "SkillForgeHub",
     kind: "design",
     status: "Design project",
@@ -440,6 +464,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "luxury-watch",
+    logo: { src: "/clients/luxury-watch.png", width: 152, height: 18 },
     name: "Luxury Watch",
     kind: "design",
     status: "Design project",
@@ -466,6 +491,12 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "pc-generations",
+    logo: {
+      src: "/clients/pc-generations.png",
+      width: 131,
+      height: 14,
+      light: true,
+    },
     name: "PC Generations",
     kind: "design",
     status: "Design project",
