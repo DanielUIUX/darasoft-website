@@ -40,6 +40,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
           blocks: [
             [
               "Din formularul de contact: numele, adresa de e-mail, compania (opțional), tipul de proiect și mesajul tău.",
+              "Dacă ai venit dintr-un link publicat de noi, de exemplu pe o rețea socială: numele rețelei și al postării. Sunt scrise în adresa linkului; le primim odată cu formularul și nu le salvăm în browser.",
               "Din corespondență: ce ne scrii sau ne spui prin e-mail sau la telefon.",
               "Date tehnice: adresa IP și tipul de browser, pe care serverul care găzduiește site-ul le primește la fiecare vizită. Fără adresa IP, paginile nu pot ajunge la tine.",
             ],
@@ -132,6 +133,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
           blocks: [
             [
               "From the contact form: your name, email address, company (optional), project type and message.",
+              "If you came from a link we published, for example on a social network: the name of the network and of the post. They are written in the link’s address; we receive them with the form and do not save them in your browser.",
               "From correspondence: what you write or tell us by email or phone.",
               "Technical data: your IP address and browser type, which the server hosting the site receives on every visit. Without the IP address, pages cannot reach you.",
             ],
