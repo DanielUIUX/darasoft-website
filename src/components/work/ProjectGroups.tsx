@@ -59,16 +59,16 @@ function Group({
 }
 
 /**
- * Darasoft's own products first, then client work. The homepage shows a
- * selection (projects marked `featured`); the Work page shows everything,
- * with filters.
+ * The Work page shows everything, with filters: Darasoft's own products first,
+ * then client work. The homepage shows the `featured` client projects only,
+ * because its opening scene already presents Darasoft Transport.
  */
 export function ProjectGroups({
   level = 2,
   selection = false,
   locale = "en",
 }: {
-  /** Heading level of the group titles; cards sit one level below. */
+  /** Heading level of the group titles, or of the homepage cards. */
   level?: 2 | 3;
   /** Homepage: featured projects only, with a link to the Work page. */
   selection?: boolean;
@@ -88,14 +88,17 @@ export function ProjectGroups({
   if (selection)
     return (
       <>
-        {products}
-        <Group
-          title="Client projects"
-          text="A few of the websites, stores and designs we made for clients."
-          items={featuredItems}
-          level={level}
-          locale={locale}
-        />
+        <div className="workGrid projectGrid projectGridCompact">
+          {featuredItems.map((item) => (
+            <ProjectFeature
+              key={item.project.slug}
+              item={item}
+              headingLevel={level}
+              compact
+              locale={locale}
+            />
+          ))}
+        </div>
         <div className="projectGroupMore" data-reveal>
           <Link href={localizedPath("/work", locale)}>
             {t("See all projects")}
