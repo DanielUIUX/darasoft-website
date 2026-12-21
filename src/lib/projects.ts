@@ -13,6 +13,8 @@ export type Project = {
   featured?: boolean;
   type: string;
   summary: string;
+  /** Replaces the usual browser tab title and description in search results. */
+  search?: { title: string; description: string };
   /** Title of the overview section, written for this project. */
   headline: string;
   /** Short line used on the project cards. */
@@ -70,6 +72,11 @@ export const projects: readonly Project[] = [
     type: "Transport management platform (TMS)",
     summary:
       "Our own platform for transport companies: orders received by email, in PDF, as an image or in Word become trips.",
+    search: {
+      title: "Darasoft Transport: Software for Transport Companies",
+      description:
+        "Our own software for transport companies (TMS): orders, trips, fleet, drivers and documents in one place, with a mobile app for drivers.",
+    },
     headline: "One place for orders, trips and the fleet.",
     cardText:
       "Orders, trips, fleet, drivers and documents for transport companies.",

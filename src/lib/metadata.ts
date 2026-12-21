@@ -11,11 +11,11 @@ import { projects, getProject } from "./projects";
 import { getServicePage, servicePages } from "./service-pages";
 const content = {
   "/": [
-    "Darasoft | Software development in Romania",
-    "Darasoft designs and builds web platforms, mobile apps and online stores for companies, and supports them after launch.",
+    "Darasoft | Custom Software and App Development",
+    "Darasoft creates web and mobile apps, websites and online stores for companies: design, development, hosting and support, from one team in Romania.",
   ],
   "/services": [
-    "Software Development Services | Darasoft",
+    "Services: Web, Mobile, Stores and Design | Darasoft",
     "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.",
   ],
   "/work": [
@@ -27,7 +27,7 @@ const content = {
     "Darasoft is a software company in Romania. Read how we work, from the first conversation to design, development, testing and support.",
   ],
   "/contact": [
-    "Start a Project | Contact Darasoft",
+    "Contact Darasoft | Start a Project",
     "Tell Darasoft about your software project. Share your goals, current setup and constraints, or contact us directly at contact@dara-soft.com.",
   ],
   "/privacy": [
@@ -58,15 +58,19 @@ export function pageMetadata(path: string, locale: Locale): Metadata {
   const page = content[path as keyof typeof content];
   if (!page && !project && !service) return {};
   const title = project
-    ? `${project.name}: ${t(project.status)} | Darasoft`
+    ? project.search
+      ? t(project.search.title)
+      : `${project.name}: ${t(project.status)} | Darasoft`
     : (service?.metaTitle ?? t(page[0]));
   const summary = project ? t(project.summary) : "";
-  const description = project
-    ? // Short summaries get the card text too, so search results say enough.
-      summary.length < 70
-      ? `${summary} ${t(project.cardText)}`
-      : summary
-    : (service?.metaDescription ?? t(page[1]));
+  const description = project?.search
+    ? t(project.search.description)
+    : project
+      ? // Short summaries get the card text too, so search results say enough.
+        summary.length < 70
+        ? `${summary} ${t(project.cardText)}`
+        : summary
+      : (service?.metaDescription ?? t(page[1]));
   return {
     title,
     description,

@@ -67,6 +67,9 @@ export function SiteFooter({
               {t("Services")}
             </Link>
             <Link href={localizedPath("/work", locale)}>{t("Work")}</Link>
+            <Link href={localizedPath("/work/darasoft-transport", locale)}>
+              {"Darasoft Transport"}
+            </Link>
             <Link href={localizedPath("/about", locale)}>{t("About")}</Link>
             <Link href={localizedPath(contactHref, locale)}>
               {t("Contact")}

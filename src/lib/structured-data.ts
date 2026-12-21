@@ -28,7 +28,7 @@ export function organizationData(locale: Locale) {
     legalName: company.name,
     taxID: company.taxId,
     description: t(
-      "Darasoft designs and builds web platforms, mobile apps and online stores for companies, and supports them after launch.",
+      "Darasoft creates web and mobile apps, websites and online stores for companies: design, development, hosting and support, from one team in Romania.",
     ),
     logo: new URL("/brand/darasoft-logo.png", origin).href,
     image: new URL("/brand/share.jpg", origin).href,
@@ -42,6 +42,14 @@ export function organizationData(locale: Locale) {
       addressCountry: "RO",
     },
     sameAs: socialLinks.map((link) => link.href),
+    brand: {
+      "@type": "Brand",
+      name: "Darasoft Transport",
+      description: t(
+        "Our own software for transport companies (TMS): orders, trips, fleet, drivers and documents in one place, with a mobile app for drivers.",
+      ),
+      url: "https://darasofttrans.com/",
+    },
   };
 }
 

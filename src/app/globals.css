@@ -165,6 +165,15 @@ img {
   font-weight: 600;
   color: #263853;
 }
+.desktopNav a,
+.headerActions .cta {
+  white-space: nowrap;
+}
+@media (max-width: 1320px) {
+  .desktopNav {
+    gap: 22px;
+  }
+}
 .desktopNav a {
   padding: 12px 0;
   position: relative;
