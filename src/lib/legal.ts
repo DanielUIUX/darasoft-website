@@ -72,8 +72,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
             "Nu vindem date personale. Ajung doar la furnizorii care ne ajută să ținem site-ul și e-mailul în funcțiune:",
             [
               "Vercel Inc. (SUA), care găzduiește site-ul.",
-              "Resend (SUA), care trimite către noi mesajele din formular.",
-              "Hostinger (UE), care găzduiește căsuța noastră de e-mail.",
+              "Hostinger (UE), care găzduiește căsuța noastră de e-mail și ne livrează mesajele din formular.",
               "Google Ireland Limited (Irlanda), pentru Google Analytics, doar dacă ți-ai dat acordul. Vezi [cum folosește Google datele](https://policies.google.com/technologies/partner-sites).",
             ],
             "Le putem transmite și autorităților, dacă legea ne obligă.",
@@ -82,7 +81,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
         {
           title: "Transferuri în afara Spațiului Economic European",
           blocks: [
-            "Vercel, Resend și Google pot prelucra date în Statele Unite. Transferurile se fac pe una dintre bazele prevăzute de GDPR: o decizie de adecvare sau clauzele contractuale standard aprobate de Comisia Europeană.",
+            "Vercel și Google pot prelucra date în Statele Unite. Transferurile se fac pe una dintre bazele prevăzute de GDPR: o decizie de adecvare sau clauzele contractuale standard aprobate de Comisia Europeană.",
           ],
         },
         {
@@ -163,8 +162,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
             "We do not sell personal data. It only reaches the providers that help us run the site and our email:",
             [
               "Vercel Inc. (USA), which hosts the site.",
-              "Resend (USA), which delivers the form messages to us.",
-              "Hostinger (EU), which hosts our mailbox.",
+              "Hostinger (EU), which hosts our mailbox and delivers the form messages to us.",
               "Google Ireland Limited (Ireland), for Google Analytics, only if you gave your consent. Google explains [how it uses data](https://policies.google.com/technologies/partner-sites).",
             ],
             "We may also share it with the authorities, if the law requires it.",
@@ -173,7 +171,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
         {
           title: "Transfers outside the European Economic Area",
           blocks: [
-            "Vercel, Resend and Google may process data in the United States. Transfers rely on one of the grounds set out in the GDPR: an adequacy decision or the standard contractual clauses approved by the European Commission.",
+            "Vercel and Google may process data in the United States. Transfers rely on one of the grounds set out in the GDPR: an adequacy decision or the standard contractual clauses approved by the European Commission.",
           ],
         },
         {

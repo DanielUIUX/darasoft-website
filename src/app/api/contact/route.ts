@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer";
 import { contactError, enquiryAddress, validateEnquiry } from "@/lib/enquiry";
 
 export const runtime = "nodejs";
@@ -55,10 +56,11 @@ export async function POST(request: Request) {
   const result = validateEnquiry(input);
   if (!result.valid) return fail(400);
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.CONTACT_FROM_EMAIL?.trim();
+  // Sent through our own mailbox, so replies and copies stay in one place.
+  const user = process.env.SMTP_USER?.trim() || enquiryAddress;
+  const password = process.env.SMTP_PASSWORD;
   const to = process.env.CONTACT_TO_EMAIL?.trim() || enquiryAddress;
-  if (!apiKey || !from) return fail(503);
+  if (!password) return fail(503);
   const { name, company, email, projectType, message } = result.enquiry;
   const fields = [
     ["Name", name],
@@ -75,30 +77,35 @@ export async function POST(request: Request) {
   ].join("\n");
   const html = `<h1>${subject}</h1>${fields.map(([label, value]) => `<p><strong>${label}:</strong><br>${escapeHtml(value).replace(/\r?\n/g, "<br>")}</p>`).join("")}`;
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
+    const receipt = await nodemailer
+      .createTransport({
+        host: process.env.SMTP_HOST?.trim() || "smtp.hostinger.com",
+        port: Number(process.env.SMTP_PORT) || 465,
+        secure: true,
+        auth: { user, pass: password },
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
+      })
+      .sendMail({
+        from: { name: "Darasoft Website", address: user },
+        to,
+        replyTo: { name, address: email },
         subject,
         html,
         text,
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) return fail(502);
-    const receipt = await response.json();
-    if (typeof receipt.id !== "string" || !receipt.id) return fail(502);
+      });
+    if (!receipt.accepted.length) return fail(502);
     return Response.json(
       { success: true },
       { headers: { "Cache-Control": "no-store" } },
     );
-  } catch {
+  } catch (error) {
+    // The code alone (EAUTH, ETIMEDOUT…) says what broke, without the message.
+    console.error(
+      "Contact form email failed:",
+      (error as { code?: string }).code ?? "unknown",
+    );
     return fail(502);
   }
 }
