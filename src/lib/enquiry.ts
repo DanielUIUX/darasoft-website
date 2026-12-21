@@ -16,6 +16,7 @@ export const serviceProjectTypes: Readonly<Record<string, ProjectType>> = {
   mobile: "Mobile app",
   commerce: "Online store",
   design: "UI/UX design",
+  improve: "Improving an existing product",
 };
 export type Enquiry = {
   name: string;

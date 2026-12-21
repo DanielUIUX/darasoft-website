@@ -23,7 +23,7 @@ export function Services({
           </div>
           <p className="bodyMd" data-reveal="right">
             {t(
-              "Design, testing, hosting and support come with each of them. You can also hire us for just one piece.",
+              "Design, testing and launch are part of each of them. You can also hire us for just one piece.",
             )}
           </p>
         </div>

@@ -16,7 +16,11 @@ const content = {
   ],
   "/services": [
     "Services: Web, Mobile, Stores and Design | Darasoft",
-    "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.",
+    "Web platforms, mobile apps, online stores and UI/UX design for companies. See what we build, real projects and how a project runs until launch.",
+  ],
+  "/pricing": [
+    "Pricing: Websites, Online Stores and Apps | Darasoft",
+    "Websites from €1,000, online stores from €1,300, design at €45 per hour and maintenance at €200 per month, VAT included. See what each price covers.",
   ],
   "/work": [
     "Projects | Darasoft",

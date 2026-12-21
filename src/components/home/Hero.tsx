@@ -22,7 +22,7 @@ export function Hero({
             </h1>
             <p className="bodyLg heroText">
               {t(
-                "Darasoft is a software company based in Romania. When orders, approvals and invoices live in WhatsApp, Excel and e-mail, we bring them into one web platform or mobile app, and we look after it once it is live.",
+                "Darasoft is a software company based in Romania. When orders, approvals and invoices live in WhatsApp, Excel and e-mail, we bring them into one web platform or mobile app, and we can look after it once it is live.",
               )}
             </p>
             <div className="heroActions">

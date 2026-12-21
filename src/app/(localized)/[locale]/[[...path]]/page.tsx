@@ -5,6 +5,7 @@ import { getProject } from "@/lib/projects";
 import { getServicePage } from "@/lib/service-pages";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import HomePage from "@/components/screens/HomePage";
+import PricingPage from "@/components/screens/PricingPage";
 import ServiceDetailPage from "@/components/screens/ServiceDetailPage";
 import ServicesPage from "@/components/screens/ServicesPage";
 import WorkPage from "@/components/screens/WorkPage";
@@ -18,6 +19,7 @@ import {
 const pages = {
   "/": HomePage,
   "/services": ServicesPage,
+  "/pricing": PricingPage,
   "/work": WorkPage,
   "/about": AboutPage,
   "/contact": ContactPage,
