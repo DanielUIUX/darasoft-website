@@ -8,12 +8,20 @@ import ServicesPage from "@/components/screens/ServicesPage";
 import WorkPage from "@/components/screens/WorkPage";
 import AboutPage from "@/components/screens/AboutPage";
 import ContactPage from "@/components/screens/ContactPage";
+import {
+  CookiesPage,
+  PrivacyPage,
+  TermsPage,
+} from "@/components/screens/LegalPage";
 const pages = {
   "/": HomePage,
   "/services": ServicesPage,
   "/work": WorkPage,
   "/about": AboutPage,
   "/contact": ContactPage,
+  "/privacy": PrivacyPage,
+  "/cookies": CookiesPage,
+  "/terms": TermsPage,
 };
 type Props = { params: Promise<{ locale: string; path?: string[] }> };
 export const dynamicParams = false;

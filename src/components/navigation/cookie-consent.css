@@ -1,0 +1,116 @@
+.cookieConsent {
+  position: fixed;
+  left: calc(28px + env(safe-area-inset-left, 0px));
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  width: min(420px, calc(100vw - 56px));
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 60px -28px rgba(15, 18, 22, 0.45);
+}
+.cookieConsent:focus {
+  outline: none;
+}
+.cookieConsent p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cookieConsent strong {
+  display: block;
+  padding-right: 32px;
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cookieConsent a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Both buttons look the same on purpose: refusing is as easy as accepting. */
+.cookieConsentActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cookieConsentActions button {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.cookieConsentActions button:hover {
+  background: var(--ink);
+}
+.cookieConsentClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.cookieConsentClose:hover {
+  background: var(--paper2);
+  color: var(--ink);
+}
+.cookieConsent :is(button, a):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+body[data-menu-open="true"] .cookieConsent {
+  display: none;
+}
+.cookieSettings {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cookieSettings:hover {
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .cookieConsent {
+    left: 14px;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 18px 20px 20px;
+  }
+  .cookieConsent p {
+    font-size: 15px;
+  }
+  /* Both sit at the bottom of the screen on phones. */
+  body:has(.cookieConsent) .backToTop {
+    display: none;
+  }
+}

@@ -2,6 +2,7 @@ import { getTranslator } from "@/lib/translations";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { BackToTop } from "@/components/navigation/BackToTop";
+import { CookieSettingsButton } from "@/components/navigation/CookieConsent";
 import { company } from "@/lib/company";
 import { SocialLinks } from "@/components/social/SocialLinks";
 import Link from "next/link";
@@ -106,6 +107,18 @@ export function SiteFooter({
           </div>
         </div>
       </div>
+      <nav className="shell footerLegal" aria-label={t("Legal")}>
+        <Link href={localizedPath("/privacy", locale)}>
+          {t("Privacy policy")}
+        </Link>
+        <Link href={localizedPath("/cookies", locale)}>
+          {t("Cookie policy")}
+        </Link>
+        <Link href={localizedPath("/terms", locale)}>
+          {t("Terms and conditions")}
+        </Link>
+        <CookieSettingsButton />
+      </nav>
       <div className="shell footerBottom">
         <div className="footerStatus">
           <i></i>

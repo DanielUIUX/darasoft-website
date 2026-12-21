@@ -62,4 +62,13 @@ export const clientMessageKeys = [
   "All",
   "Products",
   "Websites and stores",
+  "Cookies",
+  "This site uses cookies",
+  "With your consent, we use Google Analytics cookies to see which pages are useful. No advertising.",
+  "Accept",
+  "Refuse",
+  "Cookie settings",
+  "Cookie policy",
+  "We only use your details to reply.",
+  "Privacy policy",
 ] as const satisfies readonly MessageKey[];

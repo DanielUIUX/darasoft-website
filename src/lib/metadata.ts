@@ -29,6 +29,18 @@ const content = {
     "Start a Project | Contact Darasoft",
     "Tell Darasoft about your software project. Share your goals, current setup and constraints, or contact us directly at contact@dara-soft.com.",
   ],
+  "/privacy": [
+    "Privacy Policy | Darasoft",
+    "What personal data Darasoft receives through this site, what we use it for and what your rights are under the GDPR.",
+  ],
+  "/cookies": [
+    "Cookie Policy | Darasoft",
+    "Which cookies the Darasoft site uses, which ones need your consent and how to change your choice at any time.",
+  ],
+  "/terms": [
+    "Terms and Conditions | Darasoft",
+    "The rules for using the Darasoft site: who we are, what the site offers and which law applies.",
+  ],
 } as const;
 export const publicPaths = [
   ...Object.keys(content),

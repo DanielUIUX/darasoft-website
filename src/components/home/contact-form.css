@@ -136,3 +136,15 @@
   filter: none !important;
   transition: none !important;
 }
+.formShell .formPrivacy {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.formShell .formPrivacy a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
