@@ -36,7 +36,7 @@ export const servicePages: readonly ServicePage[] = [
     examples: ["darasoft-transport", "terrapav", "blueberrycurrant"],
     text: {
       ro: {
-        metaTitle: "Platforme web și site-uri pentru firme | Darasoft",
+        metaTitle: "Creare platforme web și site-uri pentru firme | Darasoft",
         metaDescription:
           "Construim platforme interne, portaluri pentru clienți și site-uri de prezentare. Vezi ce intră în proiect, exemple reale și cum se stabilește prețul.",
         name: "Platforme web",
@@ -157,7 +157,7 @@ export const servicePages: readonly ServicePage[] = [
     examples: ["darasoft-transport"],
     text: {
       ro: {
-        metaTitle: "Dezvoltare aplicații mobile iOS și Android | Darasoft",
+        metaTitle: "Creare aplicații mobile iOS și Android | Darasoft",
         metaDescription:
           "Aplicații iOS și Android pentru clienți sau pentru echipa din teren, care pot merge și fără semnal. Vezi ce intră în proiect și cum se stabilește prețul.",
         name: "Aplicații mobile",

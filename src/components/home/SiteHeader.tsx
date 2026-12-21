@@ -112,6 +112,9 @@ export function SiteHeader({
         <nav className="desktopNav" aria-label={t("Primary navigation")}>
           <Link href={localizedPath("/services", locale)}>{t("Services")}</Link>
           <Link href={localizedPath("/work", locale)}>{t("Work")}</Link>
+          <Link href={localizedPath("/work/darasoft-transport", locale)}>
+            {"Darasoft Transport"}
+          </Link>
           <Link href={localizedPath("/about", locale)}>{t("About")}</Link>
           <Link href={localizedPath("/contact", locale)}>{t("Contact")}</Link>
         </nav>
@@ -170,13 +173,18 @@ export function SiteHeader({
                 <strong>{t("Work")}</strong>
                 <b>{"\u2192"}</b>
               </Link>
-              <Link href={localizedPath("/about", locale)}>
+              <Link href={localizedPath("/work/darasoft-transport", locale)}>
                 <span>{"04"}</span>
+                <strong>{"Darasoft Transport"}</strong>
+                <b>{"\u2192"}</b>
+              </Link>
+              <Link href={localizedPath("/about", locale)}>
+                <span>{"05"}</span>
                 <strong>{t("About")}</strong>
                 <b>{"\u2192"}</b>
               </Link>
               <Link href={localizedPath(contactHref, locale)}>
-                <span>{"05"}</span>
+                <span>{"06"}</span>
                 <strong>{t("Contact")}</strong>
                 <b>{"\u2192"}</b>
               </Link>

@@ -37,12 +37,8 @@
   "A new idea, a process that has become hard to manage or a product that needs work. Tell us about it.": "O idee nouă, un proces greu de gestionat sau un produs care are nevoie de lucru. Povestește-ne despre el.",
   "Start a project": "Începe un proiect",
   "Tell Darasoft about your software project. Share your goals, current setup and constraints, or contact us directly at contact@dara-soft.com.": "Povestește-ne despre proiectul tău software. Spune-ne ce urmărești, cum lucrezi acum și ce limitări ai, sau scrie-ne la contact@dara-soft.com.",
-  "Start a Project | Contact Darasoft": "Începe un proiect | Contact Darasoft",
-  "Darasoft | Software development in Romania": "Darasoft | Dezvoltare software în România",
-  "Darasoft designs and builds web platforms, mobile apps and online stores for companies, and supports them after launch.": "Darasoft proiectează și dezvoltă platforme web, aplicații mobile și magazine online pentru companii și le întreține după lansare.",
   "Web platforms, mobile apps and online stores, designed, built and maintained by one team in Romania.": "Platforme web, aplicații mobile și magazine online, proiectate, dezvoltate și întreținute de o echipă din România.",
   "Skip to content": "Sari la conținut",
-  "Software Development Services | Darasoft": "Servicii de dezvoltare software | Darasoft",
   "Services": "Servicii",
   "Tell us what you’re building": "Spune-ne ce vrei să construiești",
   "Design": "Design",
@@ -552,5 +548,11 @@
   "More about mobile apps": "Mai multe despre aplicații mobile",
   "More about online stores": "Mai multe despre magazine online",
   "More about UI/UX design": "Mai multe despre design UI/UX",
-  "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.": "Platforme web, aplicații mobile, magazine online și design UI/UX pentru firme. Testarea, găzduirea și suportul sunt incluse în proiectele construite de noi."
+  "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.": "Platforme web, aplicații mobile, magazine online și design UI/UX pentru firme. Testarea, găzduirea și suportul sunt incluse în proiectele construite de noi.",
+  "Darasoft | Custom Software and App Development": "Darasoft | Creare aplicații și software la comandă",
+  "Services: Web, Mobile, Stores and Design | Darasoft": "Servicii: aplicații, site-uri și magazine online | Darasoft",
+  "Contact Darasoft | Start a Project": "Contact Darasoft | Începe un proiect",
+  "Darasoft creates web and mobile apps, websites and online stores for companies: design, development, hosting and support, from one team in Romania.": "Darasoft creează aplicații web și mobile, site-uri și magazine online pentru firme: design, dezvoltare, găzduire și suport, cu o singură echipă din România.",
+  "Darasoft Transport: Software for Transport Companies": "Darasoft Transport: program pentru firme de transport",
+  "Our own software for transport companies (TMS): orders, trips, fleet, drivers and documents in one place, with a mobile app for drivers.": "Programul nostru pentru firme de transport (TMS): comenzi, curse, flotă, șoferi și documente la un loc, cu aplicație mobilă pentru șoferi."
 }
