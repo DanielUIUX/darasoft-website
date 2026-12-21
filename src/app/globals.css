@@ -142,7 +142,7 @@ img {
   backdrop-filter: blur(20px) saturate(160%);
 }
 .headerInner {
-  height: 96px;
+  height: 82px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -1074,80 +1074,6 @@ img {
   border-radius: 4px;
 }
 
-/* partnership */
-/* Full width: the dark band runs edge to edge. */
-.partner {
-  padding: 0;
-  background: var(--navy);
-}
-.partnerCard {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  min-height: 640px;
-  background: var(--navy);
-  color: #fff;
-  overflow: hidden;
-  position: relative;
-}
-.partnerSignal {
-  position: relative;
-  min-height: 640px;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    radial-gradient(circle at 46% 45%, rgba(0, 74, 173, 0.34), transparent 36%),
-    var(--dark2);
-  background-size:
-    48px 48px,
-    48px 48px,
-    auto,
-    auto;
-  overflow: hidden;
-}
-.partnerCopy {
-  padding: 78px 72px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.partnerCopy .eyebrow {
-  color: rgba(255, 255, 255, 0.62);
-}
-.partnerCopy h2 {
-  margin: 20px 0 0;
-  font-size: var(--fs-h1);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-.partnerCopy p {
-  margin: 28px 0 0;
-  color: #b3c1d3;
-  max-width: 650px;
-  font-size: 18px;
-  line-height: 1.72;
-}
-.partnerChips {
-  margin-top: 32px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.partnerChips span {
-  font-size: 16px;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #e7eef8;
-}
-.partnerCopy a {
-  margin-top: 38px;
-  width: max-content;
-  font-size: 18px;
-  font-weight: 700;
-  border-bottom: 1px solid #527db8;
-  padding-bottom: 5px;
-}
-
 /* process */
 .process {
   padding: var(--section-y) 0;
@@ -1571,15 +1497,9 @@ img {
     box-shadow 0.45s var(--ease-fluid),
     background 0.45s var(--ease-fluid);
 }
-.headerInner {
-  transition: height 0.55s var(--ease-fluid);
-}
 .siteHeader.scrolled {
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 12px 42px rgba(13, 34, 65, 0.07);
-}
-.siteHeader.scrolled .headerInner {
-  height: 82px;
 }
 
 /* continuous text rails */
@@ -1684,25 +1604,6 @@ img {
   transform: translate3d(0, var(--halo-y, 0px), 0);
   will-change: transform;
 }
-.partnerSignal {
-  --spot-x: 50%;
-  --spot-y: 50%;
-}
-.partnerSignal::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(
-    420px circle at var(--spot-x) var(--spot-y),
-    rgba(94, 171, 255, 0.13),
-    transparent 58%
-  );
-  pointer-events: none;
-}
-.partnerSignal > * {
-  z-index: 1;
-}
 
 /* service rows feel less static */
 .serviceItem {
@@ -1726,10 +1627,10 @@ img {
 
 /* process line fills with viewport progress */
 .processLine::before {
+  width: 100%;
+  transform: scaleX(var(--process-progress, 0));
+  transform-origin: 0 50%;
   animation: none !important;
-  width: var(--process-progress, 0%);
-  transform: none;
-  transition: width 0.12s linear;
 }
 
 /* footer ticker becomes a true rail */
@@ -1791,9 +1692,6 @@ img {
   }
   .case:nth-child(even) {
     grid-template-columns: 1.28fr minmax(280px, 0.72fr);
-  }
-  .partnerCopy {
-    padding: 64px 50px;
   }
   .processLine {
     grid-template-columns: repeat(2, 1fr);
@@ -1911,7 +1809,6 @@ img {
   .positioning,
   .services,
   .work,
-  .partner,
   .process,
   .contact {
     padding-top: 92px;
@@ -1978,17 +1875,6 @@ img {
   }
   .propertyMap {
     grid-template-columns: 180px 1fr;
-  }
-  .partnerCard {
-    grid-template-columns: 1fr;
-  }
-  .partnerSignal {
-    min-height: 500px;
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-  .partnerCopy {
-    padding: 58px 34px;
   }
   .processLine {
     grid-template-columns: 1fr 1fr;
@@ -2194,12 +2080,6 @@ img {
   .watchCrown {
     right: calc(50% - 119px);
   }
-  .partnerSignal {
-    min-height: 450px;
-  }
-  .partnerCopy {
-    padding: 48px 22px;
-  }
   .processLine {
     grid-template-columns: 1fr;
   }
@@ -2241,9 +2121,6 @@ img {
 }
 
 @media (max-width: 860px) {
-  .siteHeader.scrolled .headerInner {
-    height: 72px;
-  }
   .motionRailSet {
     min-height: 86px;
   }
@@ -2773,7 +2650,6 @@ h4,
 .textLink,
 .caseLink,
 .servicesFooter a,
-.partnerCopy a,
 .mobileMenuCta {
   font-size: 18px;
   font-weight: 700;
@@ -2815,7 +2691,6 @@ section[id] {
 .heroGrid > *,
 .servicesHead > *,
 .workHeader > *,
-.partnerCard > *,
 .aboutGrid > *,
 .contactGrid > *,
 .footerTop > *,
@@ -2855,21 +2730,6 @@ section[id] {
 }
 .js .motionReveal.is-in {
   will-change: auto;
-}
-.motionControl {
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  background: none;
-  color: #b4c8e4;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-html[data-motion-paused="true"] *,
-html[data-motion-paused="true"] *::before,
-html[data-motion-paused="true"] *::after {
-  animation-play-state: paused !important;
 }
 /* Let the JS stagger run consistently, including browsers supporting view timelines. */
 .js .motionReveal {
@@ -2947,10 +2807,6 @@ html[data-motion-paused="true"] *::after {
   .signalTop {
     flex-wrap: wrap;
   }
-  .partnerCopy h2 {
-    font-size: var(--fs-h2);
-    overflow-wrap: anywhere;
-  }
   .browserBar {
     padding-inline: 14px;
     gap: 12px;
@@ -2983,7 +2839,7 @@ html[data-motion-paused="true"] *::after {
     transform: none !important;
   }
   html:not([data-motion-enabled="true"]) .processLine::before {
-    width: 100%;
+    transform: none;
   }
 }
 
@@ -3040,216 +2896,35 @@ html[data-motion-paused="true"] *::after {
   color: var(--muted);
 }
 
-/* Partnership: Check8ge's cycle on a ring. Data, check, proof and
- * improvement light up in turn as a point of light travels around. */
-.partnerSignal {
+/* Legal details under the footer logo */
+.footerCompany {
   display: grid;
-  place-items: center;
-  padding: 56px 40px;
-}
-.partnerCycle {
-  position: relative;
-  width: min(460px, 100%);
-  aspect-ratio: 1;
-}
-.cycleRing {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.cycleRing circle {
-  fill: none;
-}
-.cycleOuter {
-  stroke: rgba(155, 198, 255, 0.14);
-  stroke-width: 1;
-  stroke-dasharray: 2 7;
-}
-.cycleTrack {
-  stroke: rgba(155, 198, 255, 0.22);
-  stroke-width: 1.5;
-}
-.cycleSpin {
-  transform-box: view-box;
-  transform-origin: 200px 200px;
-}
-.cycleTrail {
-  stroke: #62aaff;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 14 86;
-  stroke-dashoffset: 39;
-  opacity: 0.85;
-}
-.cycleRing .cycleDot {
-  fill: #fff;
-  filter: drop-shadow(0 0 6px #62aaff) drop-shadow(0 0 14px #62aaff);
-}
-.cycleRing .cycleNode {
-  fill: var(--dark2);
-  stroke: rgba(155, 198, 255, 0.5);
-  stroke-width: 1.5;
-}
-.cycleCenter {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  width: 44%;
-  text-align: center;
+  gap: 4px;
+  max-width: 520px;
+  margin-top: 22px;
   font-size: 15px;
-  line-height: 1.35;
-  color: #b3c1d3;
-  transform: translate(-50%, -50%);
+  font-style: normal;
+  line-height: 1.55;
+  color: #93a6c0;
 }
-.cycleCheck {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  border: 1px solid rgba(155, 198, 255, 0.35);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(0, 74, 173, 0.55),
-    rgba(0, 74, 173, 0.15)
-  );
-}
-.cycleCheck::after {
-  content: "";
-  position: absolute;
-  left: 24px;
-  top: 17px;
-  width: 13px;
-  height: 24px;
-  border: solid #fff;
-  border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
-}
-.cycleStep {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 12px;
-  border: 1px solid rgba(155, 198, 255, 0.26);
-  border-radius: 999px;
-  background: #101a29;
-  color: #dbe6f5;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
-}
-.cycleStep span {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(155, 198, 255, 0.12);
-  color: #9bc6ff;
-  font-size: 12px;
+.footerCompany strong {
   font-weight: 700;
+  color: #dce7f5;
 }
-@keyframes cycleSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-/* Each step is lit for the quarter of the turn after the light reaches it. */
-@keyframes cycleStep {
-  0%,
-  20% {
-    border-color: #9bc6ff;
-    background: var(--blue);
-    color: #fff;
-    box-shadow:
-      0 0 0 6px rgba(0, 74, 173, 0.25),
-      0 16px 36px -10px rgba(0, 74, 173, 0.8);
-  }
-  27%,
-  94% {
-    border-color: rgba(155, 198, 255, 0.26);
-    background: #101a29;
-    color: #dbe6f5;
-    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cycleSpin {
-    animation: cycleSpin 8s linear infinite;
-  }
-  .cycleStep {
-    animation: cycleStep 8s ease-in-out infinite;
-  }
-}
-html[data-motion-enabled="true"] .cycleSpin {
-  animation: cycleSpin 8s linear infinite;
-}
-html[data-motion-enabled="true"] .cycleStep {
-  animation: cycleStep 8s ease-in-out infinite;
-}
-html[data-motion-paused="true"] :is(.cycleSpin, .cycleStep) {
-  animation-play-state: paused;
+/* Keeps the last line clear of the back to top button. */
+.footerBottom {
+  padding-right: 84px;
 }
 @media (max-width: 860px) {
-  .partnerSignal {
-    min-height: 0;
-    padding: 48px 24px;
+  .footerBottom {
+    padding-right: 64px;
   }
-}
-@media (max-width: 560px) {
-  .partnerSignal {
-    min-height: 0;
-    padding: 40px 12px;
+  /* Phones: a solid header instead of blurring the page on every frame. */
+  .siteHeader,
+  .siteHeader.scrolled {
+    background: #fff;
   }
-  .cycleStep {
-    gap: 7px;
-    padding: 7px 12px 7px 8px;
-    font-size: 13px;
-  }
-  .cycleStep span {
-    width: 22px;
-    height: 22px;
-    font-size: 11px;
-  }
-  .cycleCenter {
-    gap: 10px;
-    font-size: 13px;
-  }
-  .cycleCheck {
-    width: 52px;
-    height: 52px;
-  }
-  .cycleCheck::after {
-    left: 19px;
-    top: 13px;
-    width: 11px;
-    height: 20px;
-  }
-}
-.partnerCard {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: 100%;
-  min-height: 720px;
-}
-.partnerCopy {
-  padding: 96px max(48px, calc((100vw - var(--shell)) / 2)) 96px 72px;
-}
-.partnerCopy > * {
-  max-width: 640px;
-}
-@media (max-width: 860px) {
-  .partnerCard {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-  }
-  .partnerCopy {
-    padding: 56px max(24px, calc((100vw - var(--shell)) / 2)) 72px;
+  .siteHeader::before {
+    backdrop-filter: none;
   }
 }

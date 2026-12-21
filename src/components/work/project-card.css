@@ -145,11 +145,6 @@
     transform: translateX(4px);
   }
 }
-html[data-motion-paused="true"] .projectCardVisual .portfolioCanvas > div,
-html[data-motion-paused="true"] .projectCardVisual .portfolioPhoto img {
-  transition: none;
-  transform: none;
-}
 @media (max-width: 767px) {
   .workGrid.projectGrid {
     grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,79 @@
+/* Partnership: Check8ge's real product, on the same grey as their image. */
+.partner {
+  padding-block: clamp(72px, 8vw, 120px);
+  border-block: 1px solid var(--line);
+  background: #fafafa;
+}
+.partnerInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.partnerInner > * {
+  min-width: 0;
+}
+.partnerLogos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 24px;
+}
+.partnerLogos img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+.partnerLogos span {
+  font-size: 22px;
+  color: var(--muted);
+}
+.partnerInner h2 {
+  margin: 36px 0 0;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.partnerText {
+  max-width: 52ch;
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.partnerLink {
+  display: inline-block;
+  margin-top: 30px;
+  padding-block: 8px;
+  border-bottom: 2px solid #f59e0b;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.partnerLink:hover {
+  border-color: var(--ink);
+}
+.partnerShot {
+  margin: 0;
+}
+.partnerShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 960px) {
+  .partnerInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .partnerLogos {
+    gap: 12px 14px;
+  }
+  .partnerLogos img {
+    height: 30px;
+  }
+}

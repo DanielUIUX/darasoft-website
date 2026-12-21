@@ -9,3 +9,11 @@ export type TeamMember = {
 // Add verified team profiles here; the page never generates placeholder people.
 // The Team section stays hidden while this list is empty.
 export const teamMembers: readonly TeamMember[] = [];
+
+/** Legal details of the company, as published on darasofttrans.com. */
+export const company = {
+  name: "Darasoft SRL",
+  taxId: "54453817",
+  registration: "J2026023312005",
+  phone: { label: "+40 761 433 331", href: "tel:+40761433331" },
+} as const;

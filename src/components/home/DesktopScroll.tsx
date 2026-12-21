@@ -30,10 +30,11 @@ export function DesktopScroll() {
       if (disposed || current !== generation) return;
       instance = new Lenis({
         autoRaf: true,
-        lerp: 0.18,
+        // Share of the distance left that is covered per frame: lower glides more.
+        lerp: 0.1,
         smoothWheel: true,
         syncTouch: false,
-        // The shared gate above honors the OS unless the visitor explicitly opts in.
+        // The shared gate above already honors the system setting.
         respectReducedMotion: false,
         orientation: "vertical",
         gestureOrientation: "vertical",
@@ -52,10 +53,18 @@ export function DesktopScroll() {
       instance?.scrollTo(0, { immediate: true, force: true });
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     };
+    const onTop = (event: Event) => {
+      if (!instance) return;
+      event.preventDefault();
+      instance.scrollTo(0, {
+        duration: 1.4,
+        easing: (t) => 1 - (1 - t) ** 4,
+      });
+    };
     desktop.addEventListener("change", onChange);
     reduced.addEventListener("change", onChange);
     document.addEventListener("darasoft:menu", onChange);
-    document.addEventListener("darasoft:motion", onChange);
+    document.addEventListener("darasoft:top", onTop);
     document.addEventListener("darasoft:route", onRoute);
     void configure();
     return () => {
@@ -66,7 +75,7 @@ export function DesktopScroll() {
       desktop.removeEventListener("change", onChange);
       reduced.removeEventListener("change", onChange);
       document.removeEventListener("darasoft:menu", onChange);
-      document.removeEventListener("darasoft:motion", onChange);
+      document.removeEventListener("darasoft:top", onTop);
       document.removeEventListener("darasoft:route", onRoute);
     };
   }, []);
