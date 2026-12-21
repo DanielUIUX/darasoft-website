@@ -1,14 +1,13 @@
 import type { NextConfig } from "next";
+import { siteRedirects } from "./src/lib/redirects";
 const config: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   devIndicators: false,
-  // Solutions was merged into Services.
+  // The site has two root layouts, so the 404 page needs its own document.
+  experimental: { globalNotFound: true },
   async redirects() {
-    return [
-      { source: "/solutions", destination: "/services", permanent: true },
-      { source: "/ro/solutions", destination: "/ro/services", permanent: true },
-    ];
+    return siteRedirects;
   },
 };
 export default config;

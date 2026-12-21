@@ -1,0 +1,63 @@
+.notFound {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+}
+.notFoundLogo {
+  justify-self: start;
+  padding-block: 18px;
+}
+.notFoundLogo img {
+  display: block;
+  width: 190px;
+  height: auto;
+}
+.notFoundBody {
+  align-self: center;
+  padding-block: 40px 14vh;
+}
+.notFoundCode {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.notFoundBody h1 {
+  margin: 0;
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.notFoundBody h1 + p {
+  max-width: 46ch;
+  margin: 26px 0 0;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.notFoundBody nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 34px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.notFoundBody nav a:not(.cta) {
+  padding-block: 10px;
+}
+.notFoundBody nav a:not(.cta):hover {
+  color: var(--blue);
+}
+.notFoundEnglish {
+  margin: 56px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+.notFoundEnglish a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
