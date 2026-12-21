@@ -38,7 +38,7 @@ The fullscreen menu includes focus containment, Escape, focus restoration, backg
 ## Deferred / release blockers
 
 - Home, Services, Solutions, Work, About, Contact and project case studies are available in English and Romanian.
-- Contact delivery is implemented via server-side Resend HTTP API. A verified sender and API key must be configured before sending; otherwise visitors receive an honest error with the direct email fallback.
+- Contact delivery goes through the Hostinger mailbox over SMTP. The mailbox password must be configured before sending; otherwise visitors receive an honest error with the direct email fallback.
 - Preview metadata retains noindex, nofollow. Localized canonical and hreflang links use the configured preview/local origin. Sitemap and production indexing remain deferred.
 - Real case-study screenshots and claims need verification before publication. Local responsive checks do not establish field Core Web Vitals.
 - The folder was not initialized as a Git repository. No remote was created.
@@ -53,13 +53,14 @@ Homepage and `/contact` reuse `Contact` and `ContactForm`, including the Homepag
 
 Configure server-only variables in `.env.local` for development or in the preview deployment environment:
 
-- `RESEND_API_KEY`: a Resend API key with email sending permission.
+- `SMTP_PASSWORD`: the password of the sending mailbox. Required.
+- `SMTP_USER`: the sending mailbox, defaults to `contact@dara-soft.com`.
 - `CONTACT_TO_EMAIL`: recipient, defaults to `contact@dara-soft.com`.
-- `CONTACT_FROM_EMAIL`: a sender verified with Resend, for example `Darasoft Website <website@dara-soft.com>` after verification. No sender is assumed.
+- `SMTP_HOST` and `SMTP_PORT`: only for another provider or a local test; they default to `smtp.hostinger.com` and `465` (TLS).
 
-Restart the server after changing environment variables. Never prefix these variables with `NEXT_PUBLIC_` or commit credentials. No Resend package is required: delivery uses server-side HTTP fetch with a timeout.
+Restart the server after changing environment variables. Never prefix these variables with `NEXT_PUBLIC_` or commit credentials. Delivery uses `nodemailer` on the server, with timeouts.
 
-The endpoint validates input and body size, rejects a filled honeypot and sends escaped HTML plus plain text with the visitor's email as Reply-To. Missing configuration returns a generic error, never success. The UI confirms only after Resend accepts the request and returns an email ID; this does not prove inbox delivery. No enquiry is stored by this application. Verify actual delivery with the configured sender before production use.
+The endpoint validates input and body size, rejects a filled honeypot and sends escaped HTML plus plain text with the visitor's email as Reply-To. Missing configuration returns a generic error, never success. The UI confirms only after the mail server accepts the message; this does not prove inbox delivery. No enquiry is stored by this application. Verify actual delivery with the configured sender before production use.
 
 ## English and Romanian
 
