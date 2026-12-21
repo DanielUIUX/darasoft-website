@@ -4,6 +4,7 @@ import { type Locale, localizedPath } from "@/lib/i18n";
 import { BackToTop } from "@/components/navigation/BackToTop";
 import { CookieSettingsButton } from "@/components/navigation/CookieConsent";
 import { company } from "@/lib/company";
+import { servicePath } from "@/lib/service-pages";
 import { SocialLinks } from "@/components/social/SocialLinks";
 import Link from "next/link";
 import Image from "next/image";
@@ -73,16 +74,16 @@ export function SiteFooter({
           </div>
           <div className="footerCol">
             <span>{t("Capabilities")}</span>
-            <Link href={localizedPath("/services#web", locale)}>
+            <Link href={localizedPath(servicePath("web"), locale)}>
               {t("Web platforms")}
             </Link>
-            <Link href={localizedPath("/services#mobile", locale)}>
+            <Link href={localizedPath(servicePath("mobile"), locale)}>
               {t("Mobile apps")}
             </Link>
-            <Link href={localizedPath("/services#commerce", locale)}>
+            <Link href={localizedPath(servicePath("commerce"), locale)}>
               {t("Online stores")}
             </Link>
-            <Link href={localizedPath("/services#design", locale)}>
+            <Link href={localizedPath(servicePath("design"), locale)}>
               {t("UI/UX design")}
             </Link>
             <Link href={localizedPath("/services#included", locale)}>

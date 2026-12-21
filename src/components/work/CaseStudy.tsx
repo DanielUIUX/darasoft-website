@@ -3,6 +3,8 @@ import { type Locale, localizedPath } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
 import { CompanyPage, PageClosing } from "@/components/pages/CompanyPage";
+import { StructuredData } from "@/components/pages/StructuredData";
+import { breadcrumbData, projectData } from "@/lib/structured-data";
 import { getRelatedProjects, type Project } from "@/lib/projects";
 import { workGrid } from "@/lib/work-grid";
 import { ProjectFeature } from "./ProjectFeature";
@@ -29,6 +31,19 @@ export function CaseStudy({
   const side = project.screens?.mobile ?? project.screens?.page;
   return (
     <CompanyPage route={project.slug} locale={locale}>
+      <StructuredData
+        items={[
+          projectData(project, locale),
+          breadcrumbData(
+            [
+              { name: "Darasoft", path: "/" },
+              { name: t("Projects"), path: "/work" },
+              { name: t(project.name), path: `/work/${project.slug}` },
+            ],
+            locale,
+          ),
+        ]}
+      />
       <div className="portfolioPage">
         <section className="shell companyHero caseHero">
           <Link

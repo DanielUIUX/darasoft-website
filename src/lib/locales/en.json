@@ -477,7 +477,6 @@
   "Testing, hosting and support": "Testing, hosting and support",
   "Ask about a design project": "Ask about a design project",
   "Projects | Darasoft": "Projects | Darasoft",
-  "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.": "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.",
   "All projects": "All projects",
   "Filter projects": "Filter projects",
   "All": "All",
@@ -517,5 +516,13 @@
   "With your consent, we use Google Analytics cookies to see which pages are useful. No advertising.": "With your consent, we use Google Analytics cookies to see which pages are useful. No advertising.",
   "Accept": "Accept",
   "Refuse": "Refuse",
-  "This site uses cookies": "This site uses cookies"
+  "This site uses cookies": "This site uses cookies",
+  "← All services": "← All services",
+  "Other services": "Other services",
+  "Frequently asked questions": "Frequently asked questions",
+  "More about web platforms": "More about web platforms",
+  "More about mobile apps": "More about mobile apps",
+  "More about online stores": "More about online stores",
+  "More about UI/UX design": "More about UI/UX design",
+  "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.": "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build."
 }

@@ -1,6 +1,7 @@
 import { getTranslator } from "@/lib/translations";
 import { type Locale, localizedPath } from "@/lib/i18n";
 import { directions, type Direction } from "@/lib/home";
+import { servicePath } from "@/lib/service-pages";
 import Link from "next/link";
 export function Services({
   locale = "en",
@@ -46,6 +47,7 @@ export function Services({
   );
 }
 function ServiceRow({
+  service,
   title,
   description,
   locale = "en",
@@ -55,7 +57,11 @@ function ServiceRow({
   const t = getTranslator(locale);
   return (
     <article className="serviceItem">
-      <h3>{t(title)}</h3>
+      <h3>
+        <Link href={localizedPath(servicePath(service), locale)}>
+          {t(title)}
+        </Link>
+      </h3>
       <p>{t(description)}</p>
     </article>
   );
