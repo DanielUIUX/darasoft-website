@@ -42,6 +42,7 @@ const content = {
     "The rules for using the Darasoft site: who we are, what the site offers and which law applies.",
   ],
 } as const;
+const shareImage = "/brand/share.jpg";
 export const publicPaths = [
   ...Object.keys(content),
   ...projects.map((project) => `/work/${project.slug}`),
@@ -79,34 +80,34 @@ export function pageMetadata(path: string, locale: Locale): Metadata {
       alternateLocale: locales
         .filter((language) => language !== locale)
         .map((language) => localeInfo[language].openGraph),
-      ...(project?.cover && {
-        images: [
-          {
-            url: project.cover,
-            width: 1600,
-            height: 1200,
-            alt: project.name,
-          },
-        ],
-      }),
+      images: [
+        project?.cover
+          ? { url: project.cover, width: 1600, height: 1200, alt: project.name }
+          : { url: shareImage, width: 1200, height: 630, alt: "Darasoft" },
+      ],
     },
-    ...(project?.cover && {
-      twitter: { card: "summary_large_image", images: [project.cover] },
-    }),
+    twitter: {
+      card: "summary_large_image",
+      images: [project?.cover ?? shareImage],
+    },
   };
 }
 // The production address wins over the per-deployment URL, so canonical links
 // and share images point at the live site, not at one build.
-const origin =
+export const origin =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000");
+/** Search engines may index the site only at its own address. */
+export const isLive =
+  new URL(origin).hostname === "dara-soft.com" &&
+  process.env.VERCEL_ENV !== "preview";
 export const rootMetadata: Metadata = {
   metadataBase: new URL(origin),
-  robots: { index: false, follow: false },
+  robots: { index: isLive, follow: isLive },
 };
 export const siteViewport: Viewport = {
   themeColor: "#ffffff",
