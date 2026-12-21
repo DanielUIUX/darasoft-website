@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { priceSentence } from "./pricing";
 
 /**
  * One page per service, plus the questions on the Services page. The texts
@@ -41,7 +42,7 @@ export const servicePages: readonly ServicePage[] = [
           "Construim platforme interne, portaluri pentru clienți și site-uri de prezentare. Vezi ce intră în proiect, exemple reale și cum se stabilește prețul.",
         name: "Platforme web",
         title: "Platforme web și site-uri pentru firme.",
-        lead: "Construim platforme interne, portaluri pentru clienți și site-uri de prezentare. Le proiectăm, le dezvoltăm, le găzduim și le întreținem cu aceeași echipă.",
+        lead: "Construim platforme interne, portaluri pentru clienți și site-uri de prezentare. Le proiectăm, le dezvoltăm și le lansăm cu aceeași echipă, iar dacă vrei, le și întreținem.",
         fitTitle: "Când ai nevoie de o platformă web",
         fit: [
           "Aceleași date sunt scrise în mai multe fișiere Excel și nimeni nu știe care e varianta bună.",
@@ -72,8 +73,7 @@ export const servicePages: readonly ServicePage[] = [
         questions: [
           {
             question: "Cât costă o platformă web?",
-            answer:
-              "Depinde de câte procese acoperă, câte roluri are și la ce programe se leagă. După prima discuție primești o propunere scrisă cu ce intră în proiect, etapele și costul, înainte să începem.",
+            answer: `${priceSentence("website", "ro")} La o platformă, costul depinde de câte procese acoperă, câte roluri are și la ce programe se leagă, iar după prima discuție primești o propunere scrisă. Vezi și pagina de prețuri.`,
           },
           {
             question: "Putem începe cu ceva mic?",
@@ -98,7 +98,7 @@ export const servicePages: readonly ServicePage[] = [
           "We build internal platforms, client portals and company websites. See what a project includes, real examples and how the price is set.",
         name: "Web platforms",
         title: "Web platforms and websites for companies.",
-        lead: "We build internal platforms, client portals and company websites. The same team designs, develops, hosts and maintains them.",
+        lead: "We build internal platforms, client portals and company websites. The same team designs, develops and launches them, and can maintain them if you want.",
         fitTitle: "When you need a web platform",
         fit: [
           "The same data sits in several spreadsheets and nobody knows which one is right.",
@@ -129,8 +129,7 @@ export const servicePages: readonly ServicePage[] = [
         questions: [
           {
             question: "How much does a web platform cost?",
-            answer:
-              "It depends on how many processes it covers, how many roles it has and what software it connects to. After the first conversation you get a written proposal with the scope, the stages and the cost, before we start.",
+            answer: `${priceSentence("website", "en")} For a platform, the cost depends on how many processes it covers, how many roles it has and what software it connects to, and you get a written proposal after the first conversation. See the pricing page too.`,
           },
           {
             question: "Can we start small?",
@@ -283,7 +282,7 @@ export const servicePages: readonly ServicePage[] = [
           "Construim magazine online cu plată cu cardul, livrare și un panou pe care îl folosești singur. Vezi magazine reale făcute de noi și ce intră în proiect.",
         name: "Magazine online",
         title: "Magazine online construite după cum vinzi.",
-        lead: "Proiectăm și construim magazinul, pregătim produsele și îl întreținem după lansare. Comenzile, produsele și prețurile le administrezi singur.",
+        lead: "Proiectăm și construim magazinul, pregătim produsele și, dacă vrei, îl întreținem după lansare. Comenzile, produsele și prețurile le administrezi singur.",
         fitTitle: "Când ai nevoie de un magazin nou",
         fit: [
           "Vinzi prin mesaje sau la telefon și pierzi comenzi.",
@@ -314,13 +313,12 @@ export const servicePages: readonly ServicePage[] = [
         questions: [
           {
             question: "Cât costă un magazin online?",
-            answer:
-              "Depinde de numărul de produse, de plată și livrare și de funcțiile speciale de care ai nevoie. După prima discuție primești o propunere scrisă cu ce intră în proiect, etapele și costul.",
+            answer: `${priceSentence("store", "ro")} Costul final depinde de numărul de produse și de funcțiile speciale de care ai nevoie și îl primești într-o propunere scrisă, înainte să începem.`,
           },
           {
             question: "Pe ce platformă construiți magazinele?",
             answer:
-              "Magazinele făcute până acum pentru clienți sunt în WordPress cu WooCommerce, pe care le poți administra singur. Dacă ai nevoie de ceva ce WooCommerce nu face bine, îți spunem și propunem altceva.",
+              "Alegem împreună: WordPress cu WooCommerce sau cod scris de la zero. Magazinele făcute până acum pentru clienți sunt în WooCommerce. Codul propriu merită când ai nevoie de ceva ce WooCommerce nu face bine.",
           },
           {
             question: "Pot să adaug singur produse?",
@@ -329,8 +327,7 @@ export const servicePages: readonly ServicePage[] = [
           },
           {
             question: "Vă ocupați de magazin și după lansare?",
-            answer:
-              "Da. Îl ținem la zi, rezolvăm problemele și îl îmbunătățim. Ne ocupăm așa de Pin Tiler și de Bulbi de Crini.",
+            answer: `Da, printr-un abonament separat. ${priceSentence("maintenance", "ro")} Ținem magazinul la zi, rezolvăm problemele și facem modificări mici. Ne ocupăm deja de Pin Tiler și de Bulbi de Crini.`,
           },
         ],
       },
@@ -340,7 +337,7 @@ export const servicePages: readonly ServicePage[] = [
           "We build online stores with card payment, delivery and an admin you can run yourself. See real stores we made and what a project includes.",
         name: "Online stores",
         title: "Online stores built around how you sell.",
-        lead: "We design and build the store, prepare the products and look after it after launch. You manage orders, products and prices yourself.",
+        lead: "We design and build the store, prepare the products and, if you want, look after it after launch. You manage orders, products and prices yourself.",
         fitTitle: "When you need a new store",
         fit: [
           "You sell through messages or by phone, and lose orders.",
@@ -371,13 +368,12 @@ export const servicePages: readonly ServicePage[] = [
         questions: [
           {
             question: "How much does an online store cost?",
-            answer:
-              "It depends on the number of products, on payment and delivery and on the special features you need. After the first conversation you get a written proposal with the scope, the stages and the cost.",
+            answer: `${priceSentence("store", "en")} The final cost depends on the number of products and the special features you need, and you get it in a written proposal before we start.`,
           },
           {
             question: "Which platform do you build stores on?",
             answer:
-              "The stores we have made for clients so far run on WordPress with WooCommerce, which you can manage yourself. If you need something WooCommerce doesn’t do well, we tell you and suggest another option.",
+              "We choose together: WordPress with WooCommerce, or code written from scratch. The stores we have made for clients so far run on WooCommerce. Custom code is worth it when you need something WooCommerce doesn’t do well.",
           },
           {
             question: "Can I add products myself?",
@@ -386,8 +382,7 @@ export const servicePages: readonly ServicePage[] = [
           },
           {
             question: "Do you look after the store after launch?",
-            answer:
-              "Yes. We keep it up to date, fix problems and improve it. We do this for Pin Tiler and Bulbi de Crini.",
+            answer: `Yes, through a separate subscription. ${priceSentence("maintenance", "en")} We keep the store up to date, fix problems and make small changes. We already look after Pin Tiler and Bulbi de Crini.`,
           },
         ],
       },
@@ -435,8 +430,7 @@ export const servicePages: readonly ServicePage[] = [
         questions: [
           {
             question: "Cât costă designul unei aplicații?",
-            answer:
-              "Depinde de câte ecrane și câte trasee diferite are. După prima discuție primești o propunere scrisă cu ce intră în proiect, etapele și costul.",
+            answer: `${priceSentence("design", "ro")} Totalul depinde de câte ecrane și câte trasee diferite are aplicația, iar după prima discuție primești o propunere scrisă.`,
           },
           {
             question: "Lucrați doar pe design, fără dezvoltare?",
@@ -487,8 +481,7 @@ export const servicePages: readonly ServicePage[] = [
         questions: [
           {
             question: "How much does it cost to design an app?",
-            answer:
-              "It depends on how many screens and different journeys it has. After the first conversation you get a written proposal with the scope, the stages and the cost.",
+            answer: `${priceSentence("design", "en")} The total depends on how many screens and different journeys the app has, and you get a written proposal after the first conversation.`,
           },
           {
             question: "Do you take on design without development?",
@@ -521,8 +514,7 @@ export const generalQuestions: Record<Locale, readonly Question[]> = {
     },
     {
       question: "Ce se întâmplă după lansare?",
-      answer:
-        "Găzduirea, monitorizarea și suportul fac parte din proiectele pe care le construim. Ținem produsul la zi, investigăm problemele și planificăm următoarele schimbări după cum îl folosesc oamenii.",
+      answer: `Poți administra produsul singur. Dacă vrei să ne ocupăm noi de el, ai un abonament separat. ${priceSentence("maintenance", "ro")}`,
     },
     {
       question: "Lucrați și cu firme din afara României?",
@@ -548,8 +540,7 @@ export const generalQuestions: Record<Locale, readonly Question[]> = {
     },
     {
       question: "What happens after launch?",
-      answer:
-        "Hosting, monitoring and support are part of the projects we build. We keep the product up to date, investigate problems and plan the next changes based on how people use it.",
+      answer: `You can run the product yourself. If you want us to look after it, there is a separate subscription. ${priceSentence("maintenance", "en")}`,
     },
     {
       question: "Do you work with companies outside Romania?",

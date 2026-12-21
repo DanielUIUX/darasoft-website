@@ -66,6 +66,7 @@ export function SiteFooter({
             <Link href={localizedPath("/services", locale)}>
               {t("Services")}
             </Link>
+            <Link href={localizedPath("/pricing", locale)}>{t("Pricing")}</Link>
             <Link href={localizedPath("/work", locale)}>{t("Work")}</Link>
             <Link href={localizedPath("/work/darasoft-transport", locale)}>
               {"Darasoft Transport"}
@@ -90,7 +91,7 @@ export function SiteFooter({
               {t("UI/UX design")}
             </Link>
             <Link href={localizedPath("/services#included", locale)}>
-              {t("Testing, hosting and support")}
+              {t("Testing, hosting and maintenance")}
             </Link>
           </div>
           <div className="footerCol">

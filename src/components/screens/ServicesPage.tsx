@@ -74,8 +74,8 @@ const included = [
     text: "We set up environments, automatic deployments and monitoring, plus a plan for what happens if something goes wrong.",
   },
   {
-    title: "Support after launch",
-    text: "We keep dependencies up to date, investigate problems and use real feedback to plan the next changes.",
+    title: "Maintenance",
+    text: "After launch we can keep the product up to date, fix problems and make small changes, through a separate monthly subscription.",
   },
 ] as const;
 
@@ -104,7 +104,7 @@ export default function ServicesPage({
         <div className="companyHeroBottom" data-reveal>
           <p>
             {t(
-              "Web platforms, mobile apps, online stores and UI/UX design. Testing, hosting and support are part of every project we build.",
+              "Web platforms, mobile apps, online stores and UI/UX design. Testing and launch are part of every project, and maintenance is a separate subscription.",
             )}
           </p>
           <ProjectLink locale={locale}>
@@ -369,7 +369,7 @@ export default function ServicesPage({
           aria-labelledby="included-title"
         >
           <h2 id="included-title" data-reveal>
-            {t("Included in every project.")}
+            {t("What we take care of.")}
           </h2>
           <div className="includedList">
             {included.map(({ title, text }) => (

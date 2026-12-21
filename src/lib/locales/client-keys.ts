@@ -4,6 +4,7 @@ export const clientMessageKeys = [
   "Darasoft",
   "Primary navigation",
   "Services",
+  "Pricing",
   "Work",
   "About",
   "Contact",

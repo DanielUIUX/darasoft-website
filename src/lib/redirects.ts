@@ -12,7 +12,6 @@ const moved: Record<string, string> = {
   "/testimonials": "/about",
   "/contact-us": "/contact",
   "/privacy-policy": "/privacy",
-  "/pricing": "/services",
   "/faqs": "/services",
   "/ai-features": "/services",
   "/web-development": "/services/web-platforms",

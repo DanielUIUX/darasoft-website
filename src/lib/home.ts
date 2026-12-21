@@ -4,8 +4,8 @@ export type Direction = {
   title: string;
   description: string;
 };
-// The three things Darasoft is hired for. Design, testing, hosting and
-// support are part of each one, so they are not listed separately.
+// The three things Darasoft is hired for. Design and testing are part of each
+// one, so they are not listed separately.
 export const directions: readonly Direction[] = [
   {
     service: "web",

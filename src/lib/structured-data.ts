@@ -3,6 +3,7 @@ import { enquiryAddress } from "./enquiry";
 import { localizedPath, type Locale } from "./i18n";
 import { origin } from "./metadata";
 import type { Project } from "./projects";
+import type { PricedOffer } from "./pricing";
 import type { Question } from "./service-pages";
 import { socialLinks } from "./social";
 import { getTranslator } from "./translations";
@@ -74,6 +75,34 @@ export function serviceData(
     description: service.description,
     url: absolute(service.path, locale),
     provider,
+  };
+}
+
+/** A price from the Pricing page: a starting price, or one per hour or month. */
+export function priceData(offer: PricedOffer, locale: Locale) {
+  const text = offer.text[locale];
+  return {
+    ...serviceData(
+      { name: text.name, description: text.summary, path: "/pricing" },
+      locale,
+    ),
+    offers: {
+      "@type": "Offer",
+      priceSpecification: {
+        "@type":
+          offer.unit === "from"
+            ? "PriceSpecification"
+            : "UnitPriceSpecification",
+        priceCurrency: "EUR",
+        valueAddedTaxIncluded: true,
+        ...(offer.unit === "from"
+          ? { minPrice: offer.amount }
+          : {
+              price: offer.amount,
+              unitCode: offer.unit === "hour" ? "HUR" : "MON",
+            }),
+      },
+    },
   };
 }
 

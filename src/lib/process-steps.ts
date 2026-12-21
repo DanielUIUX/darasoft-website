@@ -16,8 +16,8 @@ export const processSteps = [
     result: "A test version you can use.",
   },
   {
-    title: "Launch and support",
-    text: "We launch, watch how the product behaves and keep improving it based on how people use it.",
-    result: "The live product, looked after.",
+    title: "Launch",
+    text: "We launch the product and check that everything works. After that we can look after it, through a maintenance subscription.",
+    result: "The live product.",
   },
 ] as const;

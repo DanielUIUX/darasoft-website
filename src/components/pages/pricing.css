@@ -1,0 +1,185 @@
+/* Pricing page */
+.companyPage .pricingHero h1 {
+  margin-bottom: 28px;
+}
+.companyPage .pricingHero .pricingVat {
+  flex-shrink: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.priceCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 64px;
+}
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+.companyPage .priceCard h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.companyPage .priceCard p {
+  margin-bottom: 0;
+}
+.companyPage .priceCard .priceSummary {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.companyPage .priceCard .priceAmount {
+  padding-block: 28px 24px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.2;
+}
+.priceAmount strong {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  margin-inline: 2px;
+}
+.priceAmount small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.companyPage .priceCard h3 {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.companyPage .priceCard ul {
+  margin: 10px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.companyPage .priceCard li {
+  position: relative;
+  margin-block: 10px;
+  padding-left: 24px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.priceCard li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+.companyPage .priceCard .priceFor {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.priceFor span {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+.priceAction {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 15px 18px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+.priceAction:hover {
+  background: var(--navy);
+}
+.priceAction:focus-visible,
+.quotedList a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+/* Rows line up across the cards: heading, price, list, audience, button. */
+@media (min-width: 1101px) {
+  .priceCard {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+.quotedLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px 8%;
+  align-items: start;
+}
+.companyPage .quotedList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.companyPage .quotedList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+.companyPage .quotedList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.companyPage .quotedList h3 {
+  margin-bottom: 6px;
+  font-size: 21px;
+}
+.companyPage .quotedList p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.quotedList a {
+  flex-shrink: 0;
+  padding-block: 8px;
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 700;
+}
+@media (max-width: 1100px) {
+  .priceCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .priceCards {
+    margin-top: 40px;
+  }
+  .quotedLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .priceCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .priceCard {
+    padding: 24px 20px;
+  }
+  .companyPage .quotedList li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
