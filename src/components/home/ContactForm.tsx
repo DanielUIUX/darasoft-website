@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { localizedPath } from "@/lib/i18n";
 import { useLocale, useTranslator } from "@/components/i18n/LocaleProvider";
 
@@ -356,6 +357,12 @@ export function ContactForm() {
                 </>
               ),
             )}
+          </p>
+          <p className="formPrivacy">
+            {t("We only use your details to reply.")}{" "}
+            <Link href={localizedPath("/privacy", locale)}>
+              {t("Privacy policy")}
+            </Link>
           </p>
           <noscript>
             <p className="bodyMd">
