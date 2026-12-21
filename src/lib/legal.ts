@@ -44,6 +44,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
               "Date tehnice: adresa IP și tipul de browser, pe care serverul care găzduiește site-ul le primește la fiecare vizită. Fără adresa IP, paginile nu pot ajunge la tine.",
             ],
             "Numele, adresa de e-mail și mesajul sunt necesare ca să îți putem răspunde.",
+            "Numărăm vizitele fără cookie-uri, cu Vercel Web Analytics: pagina deschisă, site-ul de pe care ai venit, țara, regiunea și orașul aproximativ, tipul de dispozitiv, sistemul de operare și browserul. Vizitatorii sunt deosebiți printr-un cod calculat din cererea trimisă de browser, care se șterge după 24 de ore. Statisticile nu arată cine ești.",
             "Doar dacă accepți cookie-urile de statistică, Google Analytics primește și: paginile pe care le vizitezi, cât stai pe ele, site-ul de pe care ai venit, orașul sau regiunea aproximativă, tipul de dispozitiv și de browser și un cod generat la întâmplare, care recunoaște browserul la următoarea vizită. Nu primește numele, e-mailul sau mesajul tău. Site-ul nu are publicitate.",
           ],
         },
@@ -53,6 +54,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
             [
               "Ca să îți răspundem și să îți facem o ofertă: demersuri la cererea ta, înainte de încheierea unui contract (art. 6 alin. 1 lit. b GDPR) sau, dacă ne scrii în numele unei firme, interesul nostru legitim de a răspunde solicitării (lit. f).",
               "Ca să ținem site-ul și formularul în siguranță: interesul nostru legitim (lit. f).",
+              "Ca să numărăm vizitele și să vedem ce pagini sunt deschise, fără cookie-uri, cu Vercel Web Analytics: interesul nostru legitim de a ști cum este folosit site-ul (lit. f). Te poți opune scriindu-ne.",
               "Ca să vedem ce pagini sunt utile și să îmbunătățim site-ul, cu Google Analytics: acordul tău (lit. a). Îl poți retrage oricând din „Setări cookie-uri”, din subsolul paginii, iar restul site-ului merge la fel.",
               "Ca să respectăm legea, de exemplu în contabilitate, dacă ajungem să lucrăm împreună: obligație legală (lit. c).",
             ],
@@ -71,7 +73,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
           blocks: [
             "Nu vindem date personale. Ajung doar la furnizorii care ne ajută să ținem site-ul și e-mailul în funcțiune:",
             [
-              "Vercel Inc. (SUA), care găzduiește site-ul.",
+              "Vercel Inc. (SUA), care găzduiește site-ul și numără vizitele.",
               "Hostinger (UE), care găzduiește căsuța noastră de e-mail și ne livrează mesajele din formular.",
               "Google Ireland Limited (Irlanda), pentru Google Analytics, doar dacă ți-ai dat acordul. Vezi [cum folosește Google datele](https://policies.google.com/technologies/partner-sites).",
             ],
@@ -134,6 +136,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
               "Technical data: your IP address and browser type, which the server hosting the site receives on every visit. Without the IP address, pages cannot reach you.",
             ],
             "We need your name, email address and message to be able to reply.",
+            "We count visits without cookies, with Vercel Web Analytics: the page opened, the site you came from, your approximate country, region and city, the type of device, the operating system and the browser. Visitors are told apart by a code calculated from the request your browser sends, which is discarded after 24 hours. The statistics do not show who you are.",
             "Only if you accept statistics cookies, Google Analytics also receives: the pages you visit, how long you stay on them, the site you came from, your approximate city or region, the type of device and browser, and a randomly generated code that recognises the browser on your next visit. It does not receive your name, email or message. The site has no advertising.",
           ],
         },
@@ -143,6 +146,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
             [
               "To reply and prepare an offer: steps taken at your request before a contract (Art. 6(1)(b) GDPR) or, if you write on behalf of a company, our legitimate interest in answering the request (Art. 6(1)(f)).",
               "To keep the site and the form secure: our legitimate interest (Art. 6(1)(f)).",
+              "To count visits and see which pages are opened, without cookies, with Vercel Web Analytics: our legitimate interest in knowing how the site is used (Art. 6(1)(f)). You can object by writing to us.",
               "To see which pages are useful and improve the site, with Google Analytics: your consent (Art. 6(1)(a)). You can withdraw it at any time from “Cookie settings” at the bottom of the page; the rest of the site works the same.",
               "To comply with the law, for example in accounting, if we end up working together: legal obligation (Art. 6(1)(c)).",
             ],
@@ -161,7 +165,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
           blocks: [
             "We do not sell personal data. It only reaches the providers that help us run the site and our email:",
             [
-              "Vercel Inc. (USA), which hosts the site.",
+              "Vercel Inc. (USA), which hosts the site and counts visits.",
               "Hostinger (EU), which hosts our mailbox and delivers the form messages to us.",
               "Google Ireland Limited (Ireland), for Google Analytics, only if you gave your consent. Google explains [how it uses data](https://policies.google.com/technologies/partner-sites).",
             ],
@@ -238,6 +242,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
               "Durată: 13 luni de la ultima vizită",
               "Furnizor: Google Ireland Limited",
             ],
+            "Separat, numărăm vizitele cu Vercel Web Analytics, care nu folosește cookie-uri și nu salvează nimic în browser. Detaliile sunt în [Politica de confidențialitate](/privacy).",
           ],
         },
         {
@@ -293,6 +298,7 @@ export const legal: Record<LegalSlug, Record<Locale, LegalDocument>> = {
               "Duration: 13 months from your last visit",
               "Provider: Google Ireland Limited",
             ],
+            "Separately, we count visits with Vercel Web Analytics, which uses no cookies and saves nothing in your browser. The details are in the [Privacy policy](/privacy).",
           ],
         },
         {

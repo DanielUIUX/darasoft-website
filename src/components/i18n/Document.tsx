@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Schibsted_Grotesk } from "next/font/google";
 import type { Locale } from "@/lib/i18n";
 import { dictionaries } from "@/lib/translations";
@@ -33,6 +34,8 @@ export function Document({
           <CookieConsent />
           <RouteScrollReset />
         </LocaleProvider>
+        {/* Page counts without cookies; the privacy policy describes them. */}
+        <Analytics />
       </body>
     </html>
   );
