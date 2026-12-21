@@ -18,9 +18,7 @@ export function SelectedWork({
             </h2>
           </div>
           <p className="bodyMd" data-reveal="right">
-            {t(
-              "Our own transport platform, plus websites, online stores and designs we made for clients.",
-            )}
+            {t("Websites, online stores and designs we made for clients.")}
           </p>
         </div>
       </div>
