@@ -51,7 +51,6 @@ export function DesktopScroll() {
     };
     const onRoute = () => {
       instance?.scrollTo(0, { immediate: true, force: true });
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     };
     const onTop = (event: Event) => {
       if (!instance) return;

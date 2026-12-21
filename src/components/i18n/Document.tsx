@@ -24,11 +24,12 @@ export function Document({
     clientMessageKeys.map((key) => [key, dictionaries[locale][key]]),
   );
   return (
-    <html lang={locale} className={sans.variable}>
+    // Tells Next.js to skip the CSS smooth scrolling when the page changes.
+    <html lang={locale} className={sans.variable} data-scroll-behavior="smooth">
       <body id="top">
         <LocaleProvider locale={locale} messages={messages}>
-          <RouteScrollReset />
           {children}
+          <RouteScrollReset />
         </LocaleProvider>
       </body>
     </html>
