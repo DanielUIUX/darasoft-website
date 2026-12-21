@@ -505,7 +505,6 @@
   "Testing, hosting and support": "Testare, găzduire și suport",
   "Ask about a design project": "Cere o ofertă de design",
   "Projects | Darasoft": "Proiecte | Darasoft",
-  "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.": "Darasoft construiește platforme web, aplicații mobile și magazine online și face design UI/UX separat. Testarea, găzduirea și suportul vin cu fiecare proiect pe care îl construim.",
   "All projects": "Toate proiectele",
   "Filter projects": "Filtrează proiectele",
   "All": "Toate",
@@ -545,5 +544,13 @@
   "With your consent, we use Google Analytics cookies to see which pages are useful. No advertising.": "Cu acordul tău, folosim cookie-uri Google Analytics ca să vedem ce pagini sunt utile. Fără publicitate.",
   "Accept": "Accept",
   "Refuse": "Refuz",
-  "This site uses cookies": "Acest site folosește cookie-uri"
+  "This site uses cookies": "Acest site folosește cookie-uri",
+  "← All services": "← Toate serviciile",
+  "Other services": "Alte servicii",
+  "Frequently asked questions": "Întrebări frecvente",
+  "More about web platforms": "Mai multe despre platforme web",
+  "More about mobile apps": "Mai multe despre aplicații mobile",
+  "More about online stores": "Mai multe despre magazine online",
+  "More about UI/UX design": "Mai multe despre design UI/UX",
+  "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.": "Platforme web, aplicații mobile, magazine online și design UI/UX pentru firme. Testarea, găzduirea și suportul sunt incluse în proiectele construite de noi."
 }

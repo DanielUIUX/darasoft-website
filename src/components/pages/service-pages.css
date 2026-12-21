@@ -1,0 +1,168 @@
+/* Service pages and frequently asked questions */
+.serviceBack {
+  display: inline-block;
+  margin-bottom: 35px;
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 700;
+}
+.companyPage .serviceHero h1 {
+  max-width: 16ch;
+}
+.serviceFit,
+.questionsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px 8%;
+  align-items: start;
+}
+.companyPage .serviceFit ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.companyPage .serviceFit li {
+  margin: 0;
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  line-height: 1.5;
+}
+.companyPage .serviceFit li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.serviceOffer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+  margin-top: 24px;
+}
+.serviceOffer article {
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.companyPage .serviceOffer h3 {
+  margin-bottom: 14px;
+}
+.companyPage .serviceOffer p {
+  margin-bottom: 0;
+  font-size: 17px;
+}
+.workGrid.serviceExamples {
+  width: auto;
+  padding: 0;
+  border: 0;
+  margin-top: 16px;
+}
+.workGrid.serviceExamplesSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1100px) {
+  .workGrid.serviceExamples:not(.serviceExamplesSingle) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.questionsList {
+  border-bottom: 1px solid var(--line);
+}
+.questionsList details {
+  border-top: 1px solid var(--line);
+}
+.questionsList summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.questionsList summary::-webkit-details-marker {
+  display: none;
+}
+.questionsList summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--blue);
+  font-size: 28px;
+  line-height: 1;
+}
+.questionsList details[open] summary::after {
+  content: "−";
+}
+.companyPage .questionsList h3 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.questionsList summary:hover h3 {
+  color: var(--blue);
+}
+.questionsList summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.companyPage .questionsList p {
+  margin: 0;
+  padding: 0 52px 28px 0;
+  color: var(--muted);
+}
+.serviceOthers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 32px;
+  padding-block: 28px;
+  border-block: 1px solid var(--line);
+}
+.companyPage .serviceOthers p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+.companyPage .serviceOthers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.companyPage .serviceOthers li {
+  margin: 0;
+}
+.serviceOthers a {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--blue);
+  font-weight: 700;
+}
+@media (max-width: 1100px) {
+  .serviceOffer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .serviceFit,
+  .questionsLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .serviceOffer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .companyPage .serviceFit li {
+    font-size: 18px;
+  }
+  .companyPage .questionsList h3 {
+    font-size: 19px;
+  }
+  .companyPage .questionsList p {
+    padding-right: 0;
+  }
+}

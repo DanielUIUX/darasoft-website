@@ -8,6 +8,10 @@ import {
   ProjectLink,
 } from "@/components/pages/CompanyPage";
 import { ProjectFeature } from "@/components/work/ProjectFeature";
+import { Questions } from "@/components/pages/Questions";
+import { StructuredData } from "@/components/pages/StructuredData";
+import { generalQuestions, servicePath } from "@/lib/service-pages";
+import { questionsData } from "@/lib/structured-data";
 import { workGrid } from "@/lib/work-grid";
 import { processSteps } from "@/lib/process-steps";
 
@@ -85,6 +89,9 @@ export default function ServicesPage({
   const transport = projectItem("darasoft-transport").project;
   return (
     <CompanyPage route="services" locale={locale}>
+      <StructuredData
+        items={[questionsData(generalQuestions[locale], locale)]}
+      />
       <section className="shell companyHero servicesHero">
         <p className="eyebrow" data-reveal>
           {t("Services")}
@@ -150,6 +157,12 @@ export default function ServicesPage({
           <p className="deliverable">
             {t("Web applications · APIs · Business platforms")}
           </p>
+          <p className="directionAlso">
+            <Link href={localizedPath(servicePath("web"), locale)}>
+              {t("More about web platforms")}
+              {" →"}
+            </Link>
+          </p>
         </div>
         <div className="directionProject workGrid">
           <ProjectFeature
@@ -182,6 +195,12 @@ export default function ServicesPage({
               {t(
                 "Native & cross-platform · Offline workflows · Device integrations",
               )}
+            </p>
+            <p className="directionAlso">
+              <Link href={localizedPath(servicePath("mobile"), locale)}>
+                {t("More about mobile apps")}
+                {" →"}
+              </Link>
             </p>
           </div>
           {driverAppScreen ? (
@@ -242,6 +261,12 @@ export default function ServicesPage({
               {" →"}
             </Link>
           </p>
+          <p className="directionAlso">
+            <Link href={localizedPath(servicePath("commerce"), locale)}>
+              {t("More about online stores")}
+              {" →"}
+            </Link>
+          </p>
         </div>
         <div className="directionProject workGrid">
           <ProjectFeature
@@ -274,6 +299,10 @@ export default function ServicesPage({
               {t("User journeys · Prototypes · Final screens · Handover")}
             </p>
             <p className="directionAlso directionLinks">
+              <Link href={localizedPath(servicePath("design"), locale)}>
+                {t("More about UI/UX design")}
+                {" →"}
+              </Link>
               <Link href={localizedPath("/contact?service=design", locale)}>
                 {t("Ask about a design project")}
                 {" →"}
@@ -352,6 +381,8 @@ export default function ServicesPage({
           </div>
         </div>
       </section>
+
+      <Questions questions={generalQuestions[locale]} locale={locale} />
 
       <PageClosing
         title={t("Need a whole team, or one missing skill?")}

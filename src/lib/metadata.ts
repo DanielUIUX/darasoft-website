@@ -8,6 +8,7 @@ import {
   type Locale,
 } from "./i18n";
 import { projects, getProject } from "./projects";
+import { getServicePage, servicePages } from "./service-pages";
 const content = {
   "/": [
     "Darasoft | Software development in Romania",
@@ -15,7 +16,7 @@ const content = {
   ],
   "/services": [
     "Software Development Services | Darasoft",
-    "Darasoft builds web platforms, mobile apps and online stores, and designs UI/UX on its own. Testing, hosting and support come with every project we build.",
+    "Web platforms, mobile apps, online stores and UI/UX design for companies. Testing, hosting and support come with every project we build.",
   ],
   "/work": [
     "Projects | Darasoft",
@@ -45,17 +46,27 @@ const content = {
 const shareImage = "/brand/share.jpg";
 export const publicPaths = [
   ...Object.keys(content),
+  ...servicePages.map((service) => `/services/${service.slug}`),
   ...projects.map((project) => `/work/${project.slug}`),
 ];
 export function pageMetadata(path: string, locale: Locale): Metadata {
   const t = getTranslator(locale),
-    project = path.startsWith("/work/") ? getProject(path.slice(6)) : undefined;
+    project = path.startsWith("/work/") ? getProject(path.slice(6)) : undefined,
+    service = path.startsWith("/services/")
+      ? getServicePage(path.slice(10))?.text[locale]
+      : undefined;
   const page = content[path as keyof typeof content];
-  if (!page && !project) return {};
+  if (!page && !project && !service) return {};
   const title = project
     ? `${project.name}: ${t(project.status)} | Darasoft`
-    : t(page[0]);
-  const description = project ? t(project.summary) : t(page[1]);
+    : (service?.metaTitle ?? t(page[0]));
+  const summary = project ? t(project.summary) : "";
+  const description = project
+    ? // Short summaries get the card text too, so search results say enough.
+      summary.length < 70
+      ? `${summary} ${t(project.cardText)}`
+      : summary
+    : (service?.metaDescription ?? t(page[1]));
   return {
     title,
     description,

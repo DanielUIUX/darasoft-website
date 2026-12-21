@@ -10,6 +10,8 @@ import { Services } from "@/components/home/Services";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Partnership } from "@/components/home/Partnership";
 import { Process } from "@/components/home/Process";
+import { StructuredData } from "@/components/pages/StructuredData";
+import { organizationData, websiteData } from "@/lib/structured-data";
 import { Contact } from "@/components/home/Contact";
 export default function HomePage({
   locale = "en",
@@ -25,6 +27,7 @@ export default function HomePage({
       <div className="scrollProgress" id="scrollProgress" aria-hidden="true" />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
+        <StructuredData items={[organizationData(locale), websiteData()]} />
         <Hero locale={locale} />
         <SelectedWork locale={locale} />
         <Services locale={locale} />

@@ -3,6 +3,8 @@ import { type Locale, localizedPath } from "@/lib/i18n";
 import Image from "next/image";
 import Link from "next/link";
 import { CompanyPage } from "@/components/pages/CompanyPage";
+import { StructuredData } from "@/components/pages/StructuredData";
+import { organizationData } from "@/lib/structured-data";
 import { teamMembers } from "@/lib/company";
 import { clientProjects, designProjects } from "@/lib/projects";
 import { productItems } from "@/lib/work-grid";
@@ -33,6 +35,7 @@ export default function AboutPage({
   const t = getTranslator(locale);
   return (
     <CompanyPage route="about" locale={locale}>
+      <StructuredData items={[organizationData(locale)]} />
       <div className="aboutPage">
         <section className="shell companyHero">
           <p className="eyebrow" data-reveal>
