@@ -1,10 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function RouteScrollReset() {
   const pathname = usePathname();
+  const shown = useRef(pathname);
 
   useEffect(() => {
     const previousRestoration = history.scrollRestoration;
@@ -16,6 +17,10 @@ export function RouteScrollReset() {
   }, []);
 
   useEffect(() => {
+    // The first page is left alone: on a slow phone the visitor may already
+    // be scrolling by the time this code runs.
+    if (shown.current === pathname) return;
+    shown.current = pathname;
     if (window.location.hash) return;
 
     const reset = () => {

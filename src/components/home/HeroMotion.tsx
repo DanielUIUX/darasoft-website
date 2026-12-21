@@ -298,12 +298,19 @@ export function HeroMotion() {
 
     const inView = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) schedule();
+      // Leaving draws once more, so a fast scroll never freezes it half way.
+      schedule();
     });
     inView.observe(scene);
     let width = window.innerWidth;
     let height = window.innerHeight;
-    window.addEventListener("scroll", schedule, options);
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (visible) schedule();
+      },
+      options,
+    );
     window.addEventListener(
       "resize",
       () => {
@@ -318,7 +325,6 @@ export function HeroMotion() {
       },
       options,
     );
-    document.addEventListener("darasoft:motion", sync, options);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     reduced.addEventListener("change", sync, options);
     document.fonts?.ready.then(() => {

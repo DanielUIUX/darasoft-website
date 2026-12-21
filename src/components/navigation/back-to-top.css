@@ -1,0 +1,59 @@
+/* Same round arrow as the project cards. */
+.backToTop {
+  position: fixed;
+  right: calc(28px + env(safe-area-inset-right, 0px));
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: 0 12px 30px -14px rgba(15, 18, 22, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-fluid),
+    visibility 0.3s,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.backToTop.isVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+body[data-menu-open="true"] .backToTop {
+  opacity: 0;
+  visibility: hidden;
+}
+.backToTop:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .backToTop:hover {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+}
+@media (max-width: 860px) {
+  .backToTop {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 46px;
+    height: 46px;
+  }
+}

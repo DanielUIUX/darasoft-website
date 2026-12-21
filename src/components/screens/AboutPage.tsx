@@ -180,7 +180,17 @@ export default function AboutPage({
           <ClientMarquee
             built={clientProjects}
             designed={designProjects}
-            partners={[{ name: "Check8ge", href: "https://check8ge.com/" }]}
+            partners={[
+              {
+                name: "Check8ge",
+                href: "https://check8ge.com/",
+                logo: {
+                  src: "/partners/check8ge.png",
+                  width: 777,
+                  height: 176,
+                },
+              },
+            ]}
             locale={locale}
           />
         </section>

@@ -253,8 +253,3 @@
     transform: translate3d(3px, -3px, 0);
   }
 }
-html[data-motion-paused="true"] .workGrid .portfolioCanvas > div,
-html[data-motion-paused="true"] .workGrid .companyAction > span {
-  transform: none;
-  transition: none;
-}

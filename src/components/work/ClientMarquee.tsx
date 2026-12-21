@@ -19,7 +19,11 @@ function logoClass(logo: Logo) {
 }
 
 /** A company we work with, not a client: links to its own site. */
-export type Partner = { name: string; href: string };
+export type Partner = {
+  name: string;
+  href: string;
+  logo: { src: string; width: number; height: number };
+};
 
 function Row({
   items,
@@ -50,7 +54,13 @@ function Row({
             aria-label={`${t(partner.name)}, ${t("partner")}`}
             title={t(partner.name)}
           >
-            <span className="marqueeWordmark">{t(partner.name)}</span>
+            <Image
+              src={partner.logo.src}
+              width={partner.logo.width}
+              height={partner.logo.height}
+              alt=""
+              unoptimized
+            />
             <span className="marqueeBadge">{t("Partner")}</span>
           </a>
         </li>

@@ -4,18 +4,15 @@
 }
 .motion-ready .motionReveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  filter: blur(3px);
+  transform: translate3d(0, 20px, 0);
   transition:
     opacity 0.85s var(--ease-fluid),
-    transform 0.85s var(--ease-fluid),
-    filter 0.85s var(--ease-fluid);
+    transform 0.85s var(--ease-fluid);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .motion-ready .motionReveal.is-in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 html.lenis {
   scroll-behavior: auto;

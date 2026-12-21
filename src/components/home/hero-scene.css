@@ -1,6 +1,6 @@
 /* Homepage hero: five loose threads become the Darasoft symbol, then a product. */
 .hero.heroScene {
-  --header: 97px;
+  --header: 83px;
   margin-top: calc(var(--header) * -1);
   padding: 0;
   overflow: visible;

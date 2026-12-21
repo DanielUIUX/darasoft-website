@@ -1,7 +1,8 @@
 import { getTranslator } from "@/lib/translations";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { type Locale, localizedPath } from "@/lib/i18n";
-import { MotionControl } from "./MotionControl";
+import { BackToTop } from "@/components/navigation/BackToTop";
+import { company } from "@/lib/company";
 import { SocialLinks } from "@/components/social/SocialLinks";
 import Link from "next/link";
 import Image from "next/image";
@@ -33,6 +34,19 @@ export function SiteFooter({
               "Web platforms \u00B7 Mobile apps \u00B7 Online stores \u00B7 UI/UX design",
             )}
           </p>
+          <address className="footerCompany">
+            <strong>{company.name}</strong>
+            <span>
+              {t("Tax ID (CUI)")} {company.taxId}
+              {" \u00B7 "}
+              {t("Trade Register no.")} {company.registration}
+            </span>
+            <span>
+              {t(
+                "Registered office: Valea Borcutului 154, Bistri\u021Ba-N\u0103s\u0103ud county, 425302, Romania",
+              )}
+            </span>
+          </address>
           <h2 className="footerLead">
             {t("Have a project in mind? Write to us.")}
           </h2>
@@ -79,6 +93,7 @@ export function SiteFooter({
             <a href={localizedPath("mailto:contact@dara-soft.com", locale)}>
               {t("contact@dara-soft.com")}
             </a>
+            <a href={company.phone.href}>{company.phone.label}</a>
             <a href={localizedPath("https://check8ge.com/", locale)}>
               {t("Check8ge \u2197")}
             </a>
@@ -97,13 +112,11 @@ export function SiteFooter({
           <span>{t("Made in Romania by the Darasoft team.")}</span>
         </div>
         <div className="footerLinks">
-          <a href={localizedPath("#top", locale)}>{t("\u2191 Top")}</a>
           <LanguageSwitcher className="footerLanguages" />
-          <span>{t("Darasoft SRL \u00B7 Romania")}</span>
           <span>{t("\u00A9 2026 Darasoft")}</span>
-          <MotionControl />
         </div>
       </div>
+      <BackToTop />
     </footer>
   );
 }

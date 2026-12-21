@@ -1,24 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
-import { isMotionReduced, isMotionStopped } from "@/lib/motion";
+import { isMotionStopped } from "@/lib/motion";
 
 /** Progressive enhancement: content and CSS rails work before hydration. */
 export function HomepageMotion() {
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finePointer = window.matchMedia("(pointer: fine)");
     const controller = new AbortController();
     const options = { passive: true, signal: controller.signal };
     const header = document.getElementById("siteHeader");
     const progress = document.getElementById("scrollProgress");
-    const partner = document.querySelector<HTMLElement>(".partnerSignal");
     const process = document.querySelector<HTMLElement>(".processLine");
-    const cases = Array.from(document.querySelectorAll<HTMLElement>(".case"));
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".heroCopy>*,.siteHeader .logoLink,.desktopNav>a,.headerActions,.positioningLine,.serviceItem,.case,.step,.aboutItem,.servicesHead>*,.workHeader>*,.processHead>*,.partnerCard,.contactIntro,.formShell,.footerTop>*,.servicesFooter,[data-reveal]",
+        ".heroCopy>*,.siteHeader .logoLink,.desktopNav>a,.headerActions,.positioningLine,.serviceItem,.step,.aboutItem,.servicesHead>*,.workHeader>*,.processHead>*,.contactIntro,.formShell,.footerTop>*,.servicesFooter,[data-reveal]",
       ),
     );
     // Animate a group or its children, never both nested together.
@@ -58,31 +55,34 @@ export function HomepageMotion() {
     let motionActive: boolean | undefined;
 
     let scrollFrame = 0;
-    function updateScroll() {
-      scrollFrame = 0;
-      header?.classList.toggle("scrolled", window.scrollY > 34);
-      const height = window.innerHeight;
-      const maximum = Math.max(1, root.scrollHeight - height);
-      if (progress)
-        progress.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / maximum))})`;
-      if (isMotionStopped()) return;
-      cases.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const y = Math.max(
-          -18,
-          Math.min(
-            18,
-            (-(rect.top + rect.height / 2 - height / 2) / height) * 30,
-          ),
-        );
-        card.style.setProperty("--case-y", `${y}px`);
-      });
+    // Page geometry, read only when the page changes size, never on scroll.
+    let height = 1;
+    let maximum = 1;
+    let processTop = 0;
+    let processLength = 1;
+    function measure() {
+      height = window.innerHeight;
+      maximum = Math.max(1, root.scrollHeight - height);
       if (process) {
         const rect = process.getBoundingClientRect();
-        process.style.setProperty(
-          "--process-progress",
-          `${Math.max(0, Math.min(1, (height - rect.top) / (height + rect.height * 0.25))) * 100}%`,
-        );
+        processTop = rect.top + window.scrollY;
+        processLength = height + rect.height * 0.25;
+      }
+      scheduleScroll();
+    }
+    function updateScroll() {
+      scrollFrame = 0;
+      const y = window.scrollY;
+      header?.classList.toggle("scrolled", y > 34);
+      if (progress)
+        progress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maximum))})`;
+      if (process && !isMotionStopped()) {
+        const done = Math.max(
+          0,
+          Math.min(1, (height - processTop + y) / processLength),
+        ).toFixed(3);
+        if (done !== process.style.getPropertyValue("--process-progress"))
+          process.style.setProperty("--process-progress", done);
       }
     }
     function scheduleScroll() {
@@ -90,7 +90,7 @@ export function HomepageMotion() {
     }
     function syncMotion() {
       const active = !isMotionStopped();
-      root.classList.toggle("js", !isMotionReduced());
+      root.classList.toggle("js", active);
       root.classList.add("page-ready");
       root.classList.toggle("motion-ready", active);
       if (active !== motionActive) {
@@ -115,39 +115,21 @@ export function HomepageMotion() {
         }
         motionActive = active;
       }
-      if (!active) {
-        cases.forEach((card) => card.style.removeProperty("--case-y"));
-      }
       updateScroll();
     }
-    partner?.addEventListener(
-      "pointermove",
-      (event) => {
-        if (isMotionStopped() || !finePointer.matches) return;
-        const rect = partner.getBoundingClientRect();
-        partner.style.setProperty(
-          "--spot-x",
-          `${((event.clientX - rect.left) / rect.width) * 100}%`,
-        );
-        partner.style.setProperty(
-          "--spot-y",
-          `${((event.clientY - rect.top) / rect.height) * 100}%`,
-        );
-      },
-      options,
-    );
     window.addEventListener("scroll", scheduleScroll, options);
-    window.addEventListener("resize", scheduleScroll, options);
+    window.addEventListener("resize", measure, options);
+    const resized = new ResizeObserver(measure);
+    resized.observe(document.body);
     document.addEventListener("visibilitychange", syncMotion, {
       signal: controller.signal,
     });
-    document.addEventListener("darasoft:motion", syncMotion, {
-      signal: controller.signal,
-    });
     reduced.addEventListener("change", syncMotion);
+    measure();
     syncMotion();
     return () => {
       controller.abort();
+      resized.disconnect();
       reduced.removeEventListener("change", syncMotion);
       cancelAnimationFrame(scrollFrame);
       reveal.disconnect();

@@ -1,5 +1,5 @@
 /* Client logos on a continuous band. Pauses on hover and keyboard focus,
-   with the site's motion switch, and for reduced motion. */
+   and for reduced motion. */
 .clientMarquee {
   display: grid;
   gap: 12px;
@@ -91,8 +91,7 @@
   border-radius: 12px;
 }
 .marqueeRow:hover .marqueeTrack,
-.marqueeRow:focus-within .marqueeTrack,
-html[data-motion-paused="true"] .marqueeTrack {
+.marqueeRow:focus-within .marqueeTrack {
   animation-play-state: paused;
 }
 /* Square logos need more height to read at the same visual weight. */
@@ -165,12 +164,13 @@ html[data-motion-paused="true"] .marqueeTrack {
   }
 }
 
-/* Partners: a wordmark in the brand blue with a small label. */
+/* Partners: their logo in its own colours, with a small label. */
 .marqueeList .marqueePartner {
   gap: 10px;
 }
-.marqueePartner .marqueeWordmark {
-  color: var(--blue);
+.marqueeList .marqueePartner img {
+  height: 38px;
+  filter: none;
   opacity: 1;
 }
 .marqueeBadge {
