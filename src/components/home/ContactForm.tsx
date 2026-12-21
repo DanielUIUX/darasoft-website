@@ -21,6 +21,7 @@ import {
   type ProjectType,
   type EnquiryErrors,
 } from "@/lib/enquiry";
+import { visitSource } from "@/components/navigation/VisitSource";
 import "./contact-form.css";
 const subscribe = () => () => {};
 const readSearch = () => window.location.search;
@@ -216,7 +217,11 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...result.enquiry, website: data.website }),
+        body: JSON.stringify({
+          ...result.enquiry,
+          ...visitSource(),
+          website: data.website,
+        }),
         signal: AbortSignal.timeout(15000),
       });
       const responseBody = await response.json();

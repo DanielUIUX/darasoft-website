@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/next";
 import { Schibsted_Grotesk } from "next/font/google";
 import type { Locale } from "@/lib/i18n";
 import { dictionaries } from "@/lib/translations";
 import { clientMessageKeys } from "@/lib/locales/client-keys";
 import { LocaleProvider } from "./LocaleProvider";
 import { CookieConsent } from "@/components/navigation/CookieConsent";
+import { VisitSource } from "@/components/navigation/VisitSource";
 import { RouteScrollReset } from "@/components/navigation/RouteScrollReset";
 import "@/app/globals.css";
 import "./locale.css";
@@ -35,7 +35,7 @@ export function Document({
           <RouteScrollReset />
         </LocaleProvider>
         {/* Page counts without cookies; the privacy policy describes them. */}
-        <Analytics />
+        <VisitSource />
       </body>
     </html>
   );

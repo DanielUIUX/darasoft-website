@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { contactError, enquiryAddress, validateEnquiry } from "@/lib/enquiry";
+import { readSource, sourceName } from "@/lib/source";
 
 export const runtime = "nodejs";
 const fail = (status: number) =>
@@ -62,12 +63,14 @@ export async function POST(request: Request) {
   const to = process.env.CONTACT_TO_EMAIL?.trim() || enquiryAddress;
   if (!password) return fail(503);
   const { name, company, email, projectType, message } = result.enquiry;
+  const { sursa, clip } = input as Record<string, unknown>;
   const fields = [
     ["Name", name],
     ["Company", company || "Not provided"],
     ["Email", email],
     ["Project type", projectType],
     ["Message", message],
+    ["Source", sourceName(readSource(sursa, clip))],
   ];
   const subject = "New Darasoft project enquiry";
   const text = [
