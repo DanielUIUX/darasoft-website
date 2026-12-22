@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CompanyPage } from "@/components/pages/CompanyPage";
 import { StructuredData } from "@/components/pages/StructuredData";
 import { organizationData } from "@/lib/structured-data";
-import { teamMembers } from "@/lib/company";
+import { partnerLogos, teamMembers } from "@/lib/company";
 import { clientProjects, designProjects } from "@/lib/projects";
 import { productItems } from "@/lib/work-grid";
 import { ProjectFeature } from "@/components/work/ProjectFeature";
@@ -183,17 +183,7 @@ export default function AboutPage({
           <ClientMarquee
             built={clientProjects}
             designed={designProjects}
-            partners={[
-              {
-                name: "Check8ge",
-                href: "https://check8ge.com/",
-                logo: {
-                  src: "/partners/check8ge.png",
-                  width: 777,
-                  height: 176,
-                },
-              },
-            ]}
+            partners={partnerLogos}
             locale={locale}
           />
         </section>

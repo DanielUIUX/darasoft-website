@@ -51,7 +51,7 @@ function Row({
             target="_blank"
             rel="noopener"
             tabIndex={hidden ? -1 : undefined}
-            aria-label={`${t(partner.name)}, ${t("partner")}`}
+            aria-label={t(partner.name)}
             title={t(partner.name)}
           >
             <Image
@@ -61,7 +61,6 @@ function Row({
               alt=""
               unoptimized
             />
-            <span className="marqueeBadge">{t("Partner")}</span>
           </a>
         </li>
       ))}
@@ -113,7 +112,7 @@ export function ClientMarquee({
 }: {
   built: readonly Project[];
   designed: readonly Project[];
-  /** Shown first in the top band, marked as partners. */
+  /** Shown first in the top band. */
   partners?: readonly Partner[];
   locale?: Locale;
 }) {

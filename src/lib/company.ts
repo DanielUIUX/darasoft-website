@@ -17,3 +17,12 @@ export const company = {
   registration: "J2026023312005",
   phone: { label: "+40 761 433 331", href: "tel:+40761433331" },
 } as const;
+
+/** Companies we work with, shown beside our clients in the logo band. */
+export const partnerLogos = [
+  {
+    name: "Check8ge",
+    href: "https://check8ge.com/",
+    logo: { src: "/partners/check8ge.png", width: 777, height: 176 },
+  },
+] as const;

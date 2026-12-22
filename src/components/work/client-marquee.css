@@ -164,21 +164,9 @@
   }
 }
 
-/* Partners: their logo in its own colours, with a small label. */
-.marqueeList .marqueePartner {
-  gap: 10px;
-}
+/* Partners: their logo in its own colours. */
 .marqueeList .marqueePartner img {
   height: 38px;
   filter: none;
   opacity: 1;
-}
-.marqueeBadge {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
 }
