@@ -14,9 +14,7 @@ export function Process({
           <div data-reveal="">
             <p className="eyebrow">{t("How we work")}</p>
             <h2 className="sectionTitle">
-              {t(
-                "A small team. You talk to the people who build your product.",
-              )}
+              {t("You talk to the people who build your product.")}
             </h2>
           </div>
           <p className="bodyMd" data-reveal="right">

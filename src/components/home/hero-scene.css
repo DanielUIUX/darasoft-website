@@ -1,314 +1,214 @@
-/* Homepage hero: five loose threads become the Darasoft symbol, then a product. */
+/* Homepage hero: a silent film fills the screen behind one short headline. */
 .hero.heroScene {
   --header: 83px;
+  --night: #070b13;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
   margin-top: calc(var(--header) * -1);
   padding: 0;
-  overflow: visible;
-  background: var(--paper);
+  overflow: clip;
+  background: var(--night);
+  color: #fff;
 }
 .hero.heroScene::before {
   content: none;
 }
-.heroStage {
-  position: relative;
-  overflow: clip;
-}
-.heroScene .heroGrid {
-  position: static;
-  min-height: 100svh;
-  padding-block: calc(var(--header) + 24px) 32px;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: clamp(40px, 6vw, 96px);
-  align-items: center;
-}
-.heroScene .heroCopy {
-  position: relative;
-  z-index: 1;
-  padding: 0;
-}
-.heroScene h1.display {
-  font-size: var(--fs-display);
-}
-.heroScene h1 .blue::after {
-  content: none;
-}
-.heroScene .heroText {
-  max-width: 600px;
-  margin-top: 30px;
-  line-height: 1.6;
-}
-.heroScene .heroActions {
-  margin-top: 30px;
-}
-.heroScene .heroFacts {
-  width: max-content;
-  flex-wrap: nowrap;
-  margin-top: clamp(24px, 5svh, 52px);
-}
-
-/* Threads */
-.threadSlot {
-  width: 100%;
-  max-width: min(480px, 62svh);
-  aspect-ratio: 133 / 113;
-  justify-self: center;
-}
-.threads {
-  display: block;
+.heroPoster img,
+.heroVideo,
+.heroShade {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+}
+.heroPoster img,
+.heroVideo {
+  max-width: none;
+  object-fit: cover;
+}
+.heroVideo {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.heroVideo[data-ready="true"] {
+  opacity: 1;
+}
+/* Dark only where the header and the copy sit; the screens stay clear. */
+.heroShade {
+  background:
+    linear-gradient(180deg, rgba(7, 11, 19, 0.75), transparent 130px),
+    radial-gradient(
+      ellipse 62% 85% at 0% 100%,
+      rgba(7, 11, 19, 0.92) 0%,
+      rgba(7, 11, 19, 0.72) 45%,
+      transparent 100%
+    );
   pointer-events: none;
 }
-.thread {
-  fill: none;
-  stroke: var(--blue);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.threadBody,
-.threadNodeDot {
-  fill: var(--blue);
-}
-.threadChannel {
-  stroke: var(--paper);
-  stroke-linecap: butt;
-}
-.threadNodeRing {
-  fill: var(--paper);
-}
-.threadLabel {
-  fill: #fff;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-rendering: geometricPrecision;
-}
-/* Labels exist only while the threads move; at rest the symbol stays clean. */
-.threadLabel:not([data-inside]),
-[data-mode="static"] .threadLabel {
-  display: none;
-}
-.threadLabel[data-inside="false"] {
-  fill: var(--ink);
-  stroke: var(--paper);
-  stroke-width: 7px;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .heroScene:not([data-mode]) .threads {
-    visibility: hidden;
-  }
-}
-
-/* Pinned scene, only when there is room for it */
-.heroScene[data-mode="pinned"] {
-  height: 430vh;
-}
-.heroScene[data-mode="pinned"] .heroStage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-}
-.heroScene[data-mode="pinned"] .threads {
+.heroPause {
   position: absolute;
-  inset: 0;
-}
-.heroScene[data-mode="pinned"] .heroProduct {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding-block: calc(var(--header) + 12px) 24px;
-}
-
-/* Product */
-.heroProduct {
+  right: 32px;
+  bottom: 32px;
+  z-index: 1;
   display: grid;
-  align-items: center;
-  background: var(--blue);
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(7, 11, 19, 0.55);
   color: #fff;
-  padding-block: clamp(48px, 8vw, 96px);
+  cursor: pointer;
+  transition: background 0.25s ease;
 }
-.heroProductInner {
-  margin: 0 auto;
-  max-width: 1240px;
+.heroPause:hover {
+  background: rgba(7, 11, 19, 0.85);
 }
-.heroProduct h2 {
-  margin: 0 0 clamp(18px, 3svh, 30px);
-  font-size: var(--fs-h2);
-  font-weight: 700;
+.heroPause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Copy: one line of thought, one action */
+.heroScene .heroCopy a {
+  pointer-events: auto;
+}
+.heroScene .heroCopy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 30px;
+  padding: calc(var(--header) + 24px) 0 clamp(36px, 7svh, 72px);
+  pointer-events: none;
+}
+.heroScene .heroCopy h1 {
+  max-width: 11em;
+  margin: 0;
+  font-size: clamp(44px, 5vw, 80px);
+  font-weight: 600;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
-
-/* Laptop heights: the whole copy has to fit the pinned stage. */
-@media (min-width: 1024px) and (max-height: 820px) {
-  .heroScene .heroGrid {
-    padding-block: calc(var(--header) + 12px) 16px;
-  }
-  .heroScene h1.display {
-    font-size: var(--fs-h1);
-  }
-  .heroScene .heroText {
-    margin-top: 18px;
-    line-height: 1.5;
-  }
-  .heroScene .heroActions,
-  .heroScene .heroFacts {
-    margin-top: 20px;
-  }
+.heroScene .heroActions {
+  gap: 28px;
+  margin-top: 0;
+}
+.heroWorkLink {
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.25s ease;
+}
+.heroWorkLink:hover {
+  text-decoration-color: #fff;
+}
+.heroScene .heroActions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
-@media (max-width: 1023px) {
-  .threadSlot {
-    max-width: 480px;
+/* Portrait screens: title, film, action, one under the other */
+@media (max-aspect-ratio: 1/1) {
+  .heroPoster img,
+  .heroVideo {
+    /* The room between the headline and the action. */
+    inset: calc(var(--header) + 108px) 0 auto;
+    height: calc(100svh - var(--header) - 108px - 132px);
+    mask-image: linear-gradient(
+      180deg,
+      transparent,
+      #000 16%,
+      #000 80%,
+      transparent
+    );
   }
-  .heroScene .heroGrid {
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 64px;
-    padding-block: calc(var(--header) + 48px) 72px;
+  .heroShade {
+    background: linear-gradient(
+      0deg,
+      var(--night) 10%,
+      rgba(7, 11, 19, 0.72) 19%,
+      transparent 32%
+    );
   }
-  .heroScene h1.display {
-    font-size: var(--fs-display);
+  .heroScene .heroCopy {
+    justify-content: space-between;
+    padding: calc(var(--header) + 24px) 0 max(28px, env(safe-area-inset-bottom));
   }
-  .heroScene .heroFacts {
-    width: 100%;
+  .heroScene .heroCopy h1 {
+    font-size: clamp(38px, 10.6vw, 56px);
+  }
+  .heroScene .heroActions {
+    gap: 6px;
+  }
+  .heroPause {
+    right: 16px;
+    bottom: max(22px, env(safe-area-inset-bottom));
   }
 }
 @media (max-width: 560px) {
   .hero.heroScene {
     --header: 75px;
   }
-}
-
-/* Phones and small screens: the symbol stays mid-screen while it forms. */
-.threadTrack,
-.threadSticky {
-  display: contents;
-}
-.heroScene[data-mode="flow"] .threadTrack {
-  display: block;
-  height: 360svh;
-}
-.heroScene[data-mode="flow"] .heroGrid {
-  padding-bottom: 0;
-}
-.heroScene[data-mode="flow"] .threadSticky {
-  position: sticky;
-  top: 0;
-  display: grid;
-  place-items: center;
-  height: 100svh;
-}
-
-/* Product: the Darasoft Transport dashboard, revealed from inside the symbol */
-.heroProductHead {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: clamp(18px, 3svh, 32px);
-}
-.heroProductMarker {
-  margin: 0 0 12px;
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.7);
-}
-.heroProduct h2 {
-  margin: 0;
-}
-.heroProductText {
-  max-width: 56ch;
-  margin: 12px 0 0;
-  font-size: 18px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
-}
-.heroProductLink {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--blue);
-  font-size: 17px;
-  font-weight: 700;
-  transition: background 0.25s ease;
-}
-.heroProductLink:hover {
-  background: #eaf1ff;
-}
-.heroProductLink:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-/* Sized so the whole screenshot fits the pinned stage under the heading. */
-.heroShot {
-  width: min(100%, calc((100svh - 330px) * 1.6));
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 50px 100px -40px rgba(4, 20, 50, 0.7);
-}
-.heroShot .screenBar {
-  align-items: center;
-}
-.heroShot .screenBar span {
-  margin-left: 14px;
-  font-size: 13px;
-  line-height: 10px;
-  color: var(--muted);
-}
-.heroShot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-/* Phones and tablets: the same reveal, inside the sticky box. */
-.heroScene[data-mode="flow"] .threads {
-  position: absolute;
-  inset: 0;
-}
-.heroScene[data-mode="flow"] .heroProduct {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  z-index: 2;
-  width: 100vw;
-  margin-left: -50vw;
-  padding-block: calc(var(--header) + 16px) 24px;
-}
-/* Without the scene (reduced motion, no script) it is a plain block. */
-.heroScene:not([data-mode="pinned"]):not([data-mode="flow"]) .heroProduct {
-  grid-column: 1 / -1;
-  border-radius: 24px;
-}
-@media (max-width: 767px) {
-  .heroProductHead {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-  .heroProductText {
-    font-size: 16px;
-  }
-  .heroProductLink {
-    min-height: 46px;
-    font-size: 16px;
-  }
-  .heroShot {
-    border-radius: 10px;
+  .heroWorkLink {
+    align-self: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .heroProductLink {
-    transition: none;
+  .heroVideo {
+    display: none;
+  }
+}
+
+/* The header sits on the dark film, then returns to white below it. */
+@media (scripting: enabled) {
+  :root:not([data-hero-past]) body:has(.heroScene) .siteHeader {
+    background: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+  :root:not([data-hero-past]) body:has(.heroScene) .siteHeader::before {
+    backdrop-filter: none;
+  }
+  /* Once the headline scrolls underneath, the header needs its own ground. */
+  :root:not([data-hero-past]) body:has(.heroScene) .siteHeader.scrolled {
+    background: rgba(7, 11, 19, 0.94);
+  }
+  :root:not([data-hero-past]) body:has(.heroScene) .siteHeader.open {
+    background: #0f1216;
+  }
+  :root:not([data-hero-past]) body:has(.heroScene) .siteHeader .logo {
+    content: url("/brand/darasoft-logo-on-dark.png");
+  }
+  :root:not([data-hero-past]) body:has(.heroScene) .siteHeader {
+    .desktopNav,
+    .language,
+    .mobileHeaderLang a {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .language a[aria-current="page"] {
+      color: #fff;
+    }
+    .desktopNav a::after {
+      background: #fff;
+    }
+    .menuButton {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+    }
+    .menuLabel {
+      color: #fff;
+    }
+    .menuGlyph i {
+      background: #fff;
+    }
   }
 }

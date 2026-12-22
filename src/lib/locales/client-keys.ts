@@ -1,6 +1,8 @@
 import type { MessageKey } from "../translations";
 export const clientMessageKeys = [
   "Darasoft home",
+  "Pause the video",
+  "Play the video",
   "Darasoft",
   "Primary navigation",
   "Services",

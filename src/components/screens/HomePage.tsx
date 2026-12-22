@@ -6,6 +6,9 @@ import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { HomepageMotion } from "@/components/home/HomepageMotion";
 import { Hero } from "@/components/home/Hero";
+import { ClientMarquee } from "@/components/work/ClientMarquee";
+import { partnerLogos } from "@/lib/company";
+import { clientProjects, designProjects } from "@/lib/projects";
 import { Services } from "@/components/home/Services";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Partnership } from "@/components/home/Partnership";
@@ -29,6 +32,14 @@ export default function HomePage({
       <main id="main" tabIndex={-1}>
         <StructuredData items={[organizationData(locale), websiteData()]} />
         <Hero locale={locale} />
+        <section aria-label={t("Clients and partners")}>
+          <ClientMarquee
+            built={clientProjects}
+            designed={designProjects}
+            partners={partnerLogos}
+            locale={locale}
+          />
+        </section>
         <SelectedWork locale={locale} />
         <Services locale={locale} />
         <Process locale={locale} />
