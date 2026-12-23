@@ -75,7 +75,11 @@ export function CookieConsent() {
         </Link>
       </p>
       <div className="cookieConsentActions">
-        <button type="button" onClick={() => choose("refused")}>
+        <button
+          type="button"
+          className="cookieConsentRefuse"
+          onClick={() => choose("refused")}
+        >
           {t("Refuse")}
         </button>
         <button type="button" onClick={() => choose("accepted")}>
