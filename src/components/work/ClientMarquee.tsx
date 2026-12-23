@@ -39,8 +39,9 @@ function Row({
   locale: Locale;
 }) {
   const t = getTranslator(locale);
-  // The list is drawn twice so the band can loop without a gap. The copy is
-  // hidden from screen readers and keyboard focus.
+  // The list is drawn four times and the band moves by one list (see
+  // clientMarquee in the CSS), so it loops without a gap even on very wide
+  // screens. The copies are hidden from screen readers and keyboard focus.
   const copy = (hidden: boolean) => (
     <ul className="marqueeList" aria-hidden={hidden || undefined}>
       {partners.map((partner) => (
@@ -97,6 +98,8 @@ function Row({
     >
       <div className="marqueeTrack">
         {copy(false)}
+        {copy(true)}
+        {copy(true)}
         {copy(true)}
       </div>
     </div>
