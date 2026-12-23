@@ -1,5 +1,5 @@
-/* Client logos on a continuous band. Pauses on hover and keyboard focus,
-   and for reduced motion. */
+/* Client logos on a continuous band. Never stops for the mouse; pauses only
+   for keyboard focus, and stands still for reduced motion. */
 .clientMarquee {
   display: grid;
   gap: 12px;
@@ -90,8 +90,7 @@
   outline-offset: -6px;
   border-radius: 12px;
 }
-.marqueeRow:hover .marqueeTrack,
-.marqueeRow:focus-within .marqueeTrack {
+.marqueeRow:has(:focus-visible) .marqueeTrack {
   animation-play-state: paused;
 }
 /* Square logos need more height to read at the same visual weight. */
@@ -118,7 +117,7 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-25%, 0, 0);
   }
 }
 @media (max-width: 767px) {
