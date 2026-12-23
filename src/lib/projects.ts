@@ -499,8 +499,8 @@ export const projects: readonly Project[] = [
   {
     slug: "pc-generations",
     logo: {
-      src: "/clients/pc-generations.png",
-      width: 131,
+      src: "/clients/pc-generations.svg",
+      width: 127,
       height: 14,
       light: true,
     },

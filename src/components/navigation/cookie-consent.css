@@ -32,7 +32,8 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* Both buttons look the same on purpose: refusing is as easy as accepting. */
+/* Refuse is outlined, but the same size and as readable as Accept: refusing
+   stays one click, as easy as accepting. */
 .cookieConsentActions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -53,6 +54,18 @@
 }
 .cookieConsentActions button:hover {
   background: var(--ink);
+}
+.cookieConsentActions .cookieConsentRefuse {
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.cookieConsentActions .cookieConsentRefuse:hover {
+  background: var(--blue);
+  color: #fff;
 }
 .cookieConsentClose {
   position: absolute;

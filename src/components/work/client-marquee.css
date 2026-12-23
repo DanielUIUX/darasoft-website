@@ -164,9 +164,7 @@
   }
 }
 
-/* Partners: their logo in its own colours. */
+/* Partners: wide logo, a little shorter than the default. */
 .marqueeList .marqueePartner img {
   height: 38px;
-  filter: none;
-  opacity: 1;
 }
