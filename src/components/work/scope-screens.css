@@ -1,0 +1,92 @@
+/* Case study: phone screens that follow the "What we built" rows. */
+.scopeScreen p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  color: #d1ddef;
+}
+
+@media (min-width: 861px) {
+  /* One phone: the screens are stacked and only the current one shows. */
+  .scopeScreens {
+    display: grid;
+  }
+  .scopeScreen {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0s 0.5s;
+  }
+  .scopeScreen.was-active {
+    z-index: 1;
+    opacity: 1;
+    transition: none;
+  }
+  .scopeScreen.is-active {
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 0.5s var(--ease-fluid);
+  }
+  .scopeScreen p {
+    display: none;
+  }
+
+  /* The row whose screen is on the phone. */
+  .scopeRows[data-follow] .scopeRow {
+    position: relative;
+  }
+  .scopeRows[data-follow] .scopeRow h3 {
+    opacity: 0.6;
+    transition: opacity 0.35s;
+  }
+  .scopeRows[data-follow] .scopeRow.is-current h3 {
+    opacity: 1;
+  }
+  .scopeRows[data-follow] .scopeRow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-fluid);
+  }
+  .scopeRows[data-follow] .scopeRow.is-current::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 860px) {
+  /* Every screen in a row; the next one shows at the edge, so it reads as swipeable. */
+  .caseScopeGrid > .scopeScreens {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    justify-self: stretch;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .scopeScreens::-webkit-scrollbar {
+    display: none;
+  }
+  .scopeScreen {
+    flex: 0 0 min(62%, 260px);
+    scroll-snap-align: center;
+  }
+  .scopeScreen:first-child {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scopeScreen,
+  .scopeRows[data-follow] .scopeRow h3,
+  .scopeRows[data-follow] .scopeRow::after {
+    transition: none !important;
+  }
+}

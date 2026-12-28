@@ -44,7 +44,11 @@ export type Project = {
   overview: string;
   problem?: string;
   approach?: string;
-  built: readonly { title: string; text: string }[];
+  /**
+   * `screen`: a phone screenshot of that part of the site, in public/work/.
+   * When every row has one, the phone next to the list follows the rows.
+   */
+  built: readonly { title: string; text: string; screen?: string }[];
 };
 
 const images = (slug: string) => ({
@@ -135,18 +139,22 @@ export const projects: readonly Project[] = [
       {
         title: "The store",
         text: "Six product categories, from levelling systems to cleaning and storage, with product variants, favourites and a customer account.",
+        screen: "/work/pin-tiler-screen-1.jpg",
       },
       {
         title: "Quantity calculator",
         text: "A calculator that works out how many levelling clips a job needs, before the customer adds them to the cart.",
+        screen: "/work/pin-tiler-screen-2.jpg",
       },
       {
         title: "Payment and delivery",
         text: "Card payment (Visa or Mastercard) or cash on delivery, with the delivery cost shown before the order is placed.",
+        screen: "/work/pin-tiler-screen-3.jpg",
       },
       {
         title: "Fitting services",
         text: "A separate page with the fitting portfolio and a contact form for jobs in Timișoara and the surrounding area.",
+        screen: "/work/pin-tiler-screen-4.jpg",
       },
     ],
   },
@@ -175,14 +183,17 @@ export const projects: readonly Project[] = [
       {
         title: "The catalogue",
         text: "Ten categories, from lily bulbs to rose cuttings, plus promotional bundles that customers put together themselves.",
+        screen: "/work/bulbi-de-crini-screen-1.jpg",
       },
       {
         title: "Ordering",
         text: "Card payment, free delivery for orders over 500 lei and a notice that says when today's orders ship.",
+        screen: "/work/bulbi-de-crini-screen-2.jpg",
       },
       {
         title: "Customer accounts",
         text: "Accounts with Google and Facebook login, a wishlist and product comparison.",
+        screen: "/work/bulbi-de-crini-screen-3.jpg",
       },
     ],
   },
@@ -209,14 +220,17 @@ export const projects: readonly Project[] = [
       {
         title: "Donations",
         text: "A donation page for each cause, such as food or firewood, and a link for redirecting 3.5% of income tax to the ministry.",
+        screen: "/work/eldad-screen-1.jpg",
       },
       {
         title: "Radio and app",
         text: "A live player for Radio Eldad, and links to the ministry's mobile app on Google Play and the App Store.",
+        screen: "/work/eldad-screen-2.jpg",
       },
       {
         title: "Media and projects",
         text: "Pages for the ministry's media, projects, media services and events.",
+        screen: "/work/eldad-screen-3.jpg",
       },
     ],
   },
@@ -243,10 +257,12 @@ export const projects: readonly Project[] = [
       {
         title: "The catalogue",
         text: "Books grouped by author and by reader (families, teenagers, children), biographies, gifts, personalised leather Bibles and Bible covers.",
+        screen: "/work/eldad-shop-screen-1.jpg",
       },
       {
         title: "Shopping",
         text: "Search, a wishlist, product comparison, customer accounts and free delivery for orders over 300 lei.",
+        screen: "/work/eldad-shop-screen-2.jpg",
       },
     ],
   },
@@ -275,14 +291,17 @@ export const projects: readonly Project[] = [
       {
         title: "The products",
         text: "The range of paving stones, concrete blocks and curbs, with photos of finished work.",
+        screen: "/work/terrapav-screen-1.jpg",
       },
       {
         title: "Offer requests",
         text: "Buttons for requesting an offer that lead straight to the contact details: phone, email and address.",
+        screen: "/work/terrapav-screen-2.jpg",
       },
       {
         title: "How they work",
         text: "A three-step section that explains how the company works with its clients.",
+        screen: "/work/terrapav-screen-3.jpg",
       },
     ],
   },
@@ -311,14 +330,17 @@ export const projects: readonly Project[] = [
       {
         title: "The catalogue",
         text: "Frozen and fresh products, packed in 10, 15 and 20 kg cartons and on pallets.",
+        screen: "/work/blueberrycurrant-screen-1.jpg",
       },
       {
         title: "Quote requests",
         text: "Buttons for requesting a quote across the site, with a custom offer promised within 24 hours.",
+        screen: "/work/blueberrycurrant-screen-2.jpg",
       },
       {
         title: "For industrial buyers",
         text: "Pages that explain who the company supplies and where its products are used, plus answers to common questions.",
+        screen: "/work/blueberrycurrant-screen-3.jpg",
       },
     ],
   },
