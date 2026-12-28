@@ -1,0 +1,96 @@
+/* Case study: the project's site scrolls inside a browser window or a phone. */
+.caseScroll {
+  /* Where the frame rests while the site scrolls: just below the site header. */
+  --case-top: 112px;
+}
+.caseScrollView {
+  position: relative;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  background: #fff;
+}
+.caseScrollStrip {
+  will-change: transform;
+}
+.caseScroll .caseScrollStrip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+/* Tiles overlap by a pixel, so rounding never opens a line between them. */
+.caseScrollStrip img + img {
+  margin-top: -1px;
+}
+.caseScrollThumb {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  z-index: 2;
+  width: 5px;
+  min-height: 28px;
+  border-radius: 3px;
+  background: rgba(13, 26, 45, 0.38);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.caseScroll[data-mode="pinned"] .caseScrollThumb {
+  opacity: 1;
+}
+
+/* Small screens: the phone layout of the site, in a phone. */
+.caseScrollPhone {
+  display: none;
+  margin: 0 auto;
+  width: min(100%, 320px);
+}
+.caseScrollPhone .caseScrollView {
+  aspect-ratio: 390 / 844;
+  border-radius: 30px;
+}
+.caseScroll .caseScrollBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+@media (max-width: 899px) {
+  .caseScroll {
+    --case-top: 88px;
+  }
+  .caseScrollDesktop {
+    display: none;
+  }
+  .caseScrollPhone {
+    display: block;
+  }
+  .caseScrollThumb {
+    right: 4px;
+    width: 4px;
+  }
+}
+
+.caseScroll[data-mode="pinned"] [data-case-frame] {
+  position: sticky;
+  top: var(--case-top);
+}
+.caseScroll[data-mode="pinned"] .caseScrollPhone {
+  /* As tall as fits under the header, and never wider than a phone. */
+  width: min(100%, 320px, (100svh - var(--case-top) - 40px) * 390 / 844 + 20px);
+}
+.caseScroll[data-mode="pinned"] .caseScrollDesktop {
+  /* The whole window stays on screen: header, address bar, page, a margin. */
+  width: min(100%, 1200px, (100svh - var(--case-top) - 37px - 28px) * 1.6);
+}
+/* The distance the visitor scrolls while the frame stays in place. */
+.caseScroll[data-mode="pinned"]::after {
+  content: "";
+  display: block;
+  height: var(--case-run, 0px);
+}

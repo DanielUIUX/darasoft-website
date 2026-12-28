@@ -8,7 +8,10 @@ import { breadcrumbData, projectData } from "@/lib/structured-data";
 import { getRelatedProjects, type Project } from "@/lib/projects";
 import { workGrid } from "@/lib/work-grid";
 import { ProjectFeature } from "./ProjectFeature";
+import { CaseScroll, type CapturedPage } from "./CaseScroll";
 import { ProjectVisual } from "./ProjectVisual";
+import { ScopeScreens } from "./ScopeScreens";
+import pageTiles from "@/lib/work-pages.json";
 import "./work-grid.css";
 import "./project-card.css";
 import "./work.css";
@@ -28,7 +31,18 @@ export function CaseStudy({
   const isProduct = project.kind === "product";
   const isDesign = project.kind === "design";
   const desktop = project.screens?.desktop;
+  /** Full-page captures exist for the sites that are live. */
+  const captured = (pageTiles as Record<string, CapturedPage | undefined>)[
+    project.slug
+  ];
   const side = project.screens?.mobile ?? project.screens?.page;
+  /** One phone screen per row: the phone then follows the list. */
+  const rowScreens = project.built.every((item) => item.screen)
+    ? project.built.map((item) => ({
+        src: item.screen!,
+        title: t(item.title),
+      }))
+    : undefined;
   return (
     <CompanyPage route={project.slug} locale={locale}>
       <StructuredData
@@ -82,7 +96,14 @@ export function CaseStudy({
         </section>
 
         <div className="shell caseMainVisual" data-reveal>
-          {desktop ? (
+          {captured ? (
+            <CaseScroll
+              page={captured}
+              alt={`${t(project.name)}: ${t("desktop version")}`}
+              mobileAlt={`${t(project.name)}: ${t("mobile version")}`}
+              address={project.links?.[0]?.label}
+            />
+          ) : desktop ? (
             <figure className="caseBrowser">
               <div className="screenBar" aria-hidden="true">
                 <i />
@@ -170,7 +191,7 @@ export function CaseStudy({
 
         <section className="caseScope" aria-labelledby="built-title">
           <div
-            className={`shell companySection caseScopeGrid${side ? "" : " caseScopeSolo"}`}
+            className={`shell companySection caseScopeGrid${side || rowScreens ? "" : " caseScopeSolo"}`}
           >
             <div>
               <div className="scopeHeading" data-reveal>
@@ -180,14 +201,21 @@ export function CaseStudy({
               </div>
               <div className="scopeRows">
                 {project.built.map((item) => (
-                  <div className="scopeRow" key={item.title} data-reveal>
+                  <div
+                    className="scopeRow"
+                    key={item.title}
+                    data-reveal
+                    data-scope-row={rowScreens ? "" : undefined}
+                  >
                     <h3>{t(item.title)}</h3>
                     <p>{t(item.text)}</p>
                   </div>
                 ))}
               </div>
             </div>
-            {side && (
+            {rowScreens ? (
+              <ScopeScreens screens={rowScreens} name={t(project.name)} />
+            ) : side ? (
               <figure
                 className={
                   project.screens?.mobile ? "screenMobile" : "screenPage"
@@ -206,7 +234,7 @@ export function CaseStudy({
                   sizes="(max-width: 860px) 70vw, 320px"
                 />
               </figure>
-            )}
+            ) : null}
           </div>
         </section>
 
